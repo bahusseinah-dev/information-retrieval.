@@ -354,6 +354,45 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
     </div>
     <p class="eq">معطيات + معالجة + سياق = <span>معلومات</span></p>
   </div>
+
+  <style>
+  .flow{display:grid;gap:10px}
+  .st{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+  .st>b{display:grid;place-items:center;min-height:56px;border-radius:10px;background:var(--teal);color:#fff;font-size:18px;font-weight:800;text-align:center}
+  .st>div{padding:14px 16px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700}
+  .raw{direction:ltr;text-align:left;font-size:clamp(17px,2.6vw,21px)!important;letter-spacing:.02em}
+  .st.off{display:none}
+  .st.info>b{background:var(--claret)}
+  .st.info>div{border-color:var(--claret)}
+  .big2{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--claret);line-height:1.2}
+  .calc{display:block;margin-top:6px;font-size:15px;font-weight:600;opacity:.85}
+  .go2{justify-self:center;min-height:48px;padding:0 26px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--teal);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .go2:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .go2.red{border-color:var(--claret);color:var(--claret)}
+  .go2[hidden]{display:none}
+  .down2{justify-self:center;color:var(--teal);font-size:24px;font-weight:800;line-height:1}
+  .down2[hidden]{display:none}
+  @media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}.st>b{min-height:40px}}
+  .again{justify-self:center;border:0;background:none;color:var(--teal);font:700 16px Cairo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+  .again[hidden]{display:none}
+  </style>
+  <div class="blk">
+    <p class="h3">مثال: من معطيات إلى معلومة</p>
+    <div class="flow">
+      <div class="st"><b>المعطيات</b><div class="raw">Yes, Yes, No, Yes, No, Yes, No, Yes</div></div>
+      <p class="note" id="noctx" style="margin:0"><b>ملاحظة:</b> هذه معطيات ليس لها معنى، لأنها دون سياق.</p>
+
+      <button class="go2" id="b1" type="button">أضف السياق</button>
+      <span class="down2" id="a1" hidden aria-hidden="true">↓</span>
+      <div class="st off" id="s1"><b>السياق</b><div>استبيان عن الأسعار:<br>هل ستشتري المنتج X بالسعر Y؟</div></div>
+
+      <button class="go2 red" id="b2" type="button" hidden>تتحول</button>
+      <span class="down2" id="a2" hidden aria-hidden="true">↓</span>
+      <div class="st info off" id="s2"><b>المعلومة</b><div><span class="big2">63%</span>سيشترون المنتج X بالسعر Y<span class="calc">المعالجة: عدّينا الـ Yes ← 5 من أصل 8 ← 5 ÷ 8 = 62.5% ≈ 63%</span></div></div>
+
+      <button class="again" id="b3" type="button" hidden>أعد المثال من الأول</button>
+    </div>
+  </div>
 </section>
 
 <script>
@@ -418,6 +457,21 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
     const on = b.getAttribute('aria-pressed') !== 'true';
     b.setAttribute('aria-pressed', on);
     b.classList.toggle(b.dataset.q === '1' ? 'q' : 'c', on);
+  });
+
+  const $ = id => document.getElementById(id);
+  $('b1').addEventListener('click', () => {
+    $('b1').hidden = true; $('a1').hidden = false; $('s1').classList.remove('off');
+    $('b2').hidden = false; $('b2').focus();
+  });
+  $('b2').addEventListener('click', () => {
+    $('b2').hidden = true; $('a2').hidden = false; $('s2').classList.remove('off');
+    $('b3').hidden = false;
+  });
+  $('b3').addEventListener('click', () => {
+    ['a1', 'a2', 'b2', 'b3'].forEach(i => $(i).hidden = true);
+    ['s1', 's2'].forEach(i => $(i).classList.add('off'));
+    $('b1').hidden = false; $('b1').focus();
   });
 
   const rv = document.getElementById('reveal');
