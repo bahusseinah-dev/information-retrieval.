@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظم البحث عن المعلومات - المحاضرة الثالثة</title>
+<meta name="claude:search" content="موقع دراسة تفاعلي للمحاضرة الثالثة من مادة نظم البحث عن المعلومات: الفهرس المقلوب (Inverted Index) وبناؤه خطوة خطوة ومعالجة الاستعلام AND بخوارزمية التقاطع. صفحة عربية فيها أزرار شرح وجداول محسوبة ومحاكاة للخوارزمية وتمرين.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181c);--ink:light-dark(#1a1817,#f2f2f2);--teal:light-dark(#0d7680,#4fc3cc);--line:light-dark(#e3e3e3,#33363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.title{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:24px 16px;text-align:center}
+.title h1{margin:0;font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.15}
+.title .sep{width:2px;align-self:stretch;background:var(--line)}
+.title p{margin:0;font-size:clamp(20px,3.4vw,28px);font-weight:600;line-height:1.4}
+.title p b{display:block;color:var(--teal);font-weight:800}
+@media(max-width:640px){.title .sep{display:none}.title{flex-direction:column}}
+
+
+.sec{max-width:820px;margin:0 auto;padding:140px 20px 80px}
+.sec h2{margin:0 0 36px;font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--teal);text-align:center}
+.idea{margin:0 0 28px}
+.idea p{margin:0 0 14px;font-size:clamp(19px,2.6vw,22px);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none}
+.two li{padding:20px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:var(--teal)}
+.so{margin:0;padding:18px 20px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:clamp(18px,2.4vw,21px);font-weight:600}
+.so b{color:var(--teal)}
+
+
+  .def{margin:90px 0 0}
+  .quote{margin:0 0 26px;padding:22px;border:2px solid var(--line);border-radius:12px;font-size:clamp(20px,2.8vw,24px);font-weight:800;line-height:1.7}
+  .lead{margin:0 0 6px;font-size:20px;font-weight:700}
+  .tip{margin:0 0 16px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .parts{display:grid;gap:12px}
+  .part button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:12px 18px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 19px Cairo,sans-serif;text-align:start;cursor:pointer}
+  .part button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-size:16px}
+  .part button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .part button[aria-expanded=true]{background:var(--teal);color:#fff}
+  .part button[aria-expanded=true] span{background:#fff;color:var(--teal)}
+  .part>div{display:none;margin:8px 0 4px;padding:14px 18px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:18px;font-weight:600}
+  .part>div.open{display:block}
+  .cycle-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal);text-align:center}
+  .cycle{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+  .cycle li{flex:1;display:grid;place-items:center;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+  .cycle li.arr{flex:none;align-self:center;padding:0;border:0;font-size:26px;color:var(--teal)}
+  @media(max-width:600px){.cycle{flex-direction:column}.cycle li.arr{transform:rotate(-90deg)}}
+  
+
+  .goal{margin:90px 0 0}
+  .rel{color:var(--claret,#990f3d);font-weight:900}
+  :root{--claret:light-dark(#990f3d,#ff6f9b)}
+  .gl{display:grid;gap:10px;margin:0 0 18px;padding:18px 20px;border:2px solid var(--teal);border-radius:12px}
+  .gl p{margin:0;font-size:clamp(19px,2.6vw,22px);font-weight:700}
+  .gl b{color:var(--teal);font-weight:800}
+  .note{margin:0 0 30px;font-size:17px;font-weight:600}
+  .note b{color:var(--claret)}
+  
+
+  .kinds{margin:90px 0 0}
+  .sub2{margin:-8px 0 26px;font-size:18px;font-weight:600}
+  .part dl{margin:0;display:grid;gap:6px}
+  .part dt{display:inline;font-weight:800;color:var(--teal)}
+  .part dd{display:inline;margin:0}
+  .scope-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal)}
+  .bars{display:grid;gap:12px;margin:0 0 30px}
+  .bar{display:grid;gap:4px}
+  .bar div{height:30px;border-radius:8px;background:var(--teal)}
+  .bar p{margin:0;font-size:18px;font-weight:700}
+  .bar p b{font-weight:800}
+  
+
+  .jobs{margin:90px 0 0}
+  .jobs .cycle{margin-bottom:30px}
+  .jobs .note{margin:24px 0}
+  
+
+  .minute{margin:90px 0 0;text-align:center}
+  .minute h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px);font-weight:800}
+  .minute .yr{margin:0 0 26px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .big{margin:0 0 22px;padding:26px 16px;border:3px solid var(--teal);border-radius:14px}
+  .big b{display:block;font-size:clamp(44px,9vw,72px);font-weight:900;line-height:1.1;color:var(--teal)}
+  .big span{font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .smalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}
+  .smalls li{padding:16px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+  .smalls b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--teal)}
+  @media(max-width:600px){.smalls{grid-template-columns:minmax(0,1fr)}}
+  .minute .so{text-align:start}
+  
+
+  .vs{margin:90px 0 0}
+  .vs h3{margin:0 0 24px;font-size:clamp(22px,3.4vw,28px);font-weight:800;text-align:center}
+  .vs h3 .s{color:var(--teal)}.vs h3 .r{color:var(--claret)}
+  .rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+  .rule p{margin:0;padding:22px 14px;border-radius:14px;color:#fff;text-align:center;font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .rule p b{display:block;font-size:clamp(24px,3.6vw,30px);font-weight:900}
+  .rule .s{background:var(--teal)}.rule .r{background:var(--claret)}
+  .cmp{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 34px}
+  .cmp div{padding:12px 14px;border-radius:10px;font-size:17px;font-weight:600}
+  .cmp .h{color:#fff;font-weight:800;text-align:center}
+  .cmp .k{display:grid;place-items:center;background:light-dark(#f0f1f2,#24272c);font-weight:800}
+  .cmp .s{border:2px solid var(--teal)}.cmp .r{border:2px solid var(--claret)}
+  .cmp .h.s{background:var(--teal)}.cmp .h.r{background:var(--claret)}
+  .cmp .blank{padding:0}
+  @media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .k{grid-column:1/-1;margin-top:6px}.cmp .blank{display:none}}
+  .demo{margin:0 0 30px;padding:20px;border:2px solid var(--line);border-radius:14px}
+  .bar-s{display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid var(--teal);border-radius:999px;font-size:18px;font-weight:600}
+  .bar-s svg{flex:none;width:22px;height:22px;color:var(--teal)}
+  .bar-s span{flex:1}
+  .demo small{display:block;margin:6px 0 14px;color:var(--teal);font-size:15px;font-weight:700;text-align:center}
+  .reveal{display:block;margin:0 auto;min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .reveal:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+  .reveal[aria-expanded=true]{background:var(--claret);color:#fff}
+  .back{display:none;margin:14px 0 0;padding:18px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+  .back.open{display:block}
+  .back p{margin:0 0 10px;font-size:17px;font-weight:700}
+  .back ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+  .back li{padding:6px 16px;border-radius:999px;background:#fff;color:var(--claret,#990f3d);font-size:18px;font-weight:800}
+  
+
+.sec2{padding-top:200px}
+.blk{margin:90px 0 0}
+.blk:first-of-type{margin-top:0}
+.h3{margin:0 0 22px;font-size:clamp(24px,3.6vw,30px);font-weight:800;color:var(--teal)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.duo>div{padding:18px;border:2px solid var(--teal);border-radius:12px}
+.duo b{display:block;margin:0 0 4px;font-size:21px;font-weight:800;color:var(--teal)}
+.duo p{margin:0;font-size:17px;font-weight:600}
+.duo .r{border-color:var(--claret)}.duo .r b{color:var(--claret)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.ask{margin:26px 0 0;padding:24px 16px;border:3px dashed var(--claret);border-radius:14px;text-align:center}
+.ask b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--claret)}
+.ask span{font-size:16px;font-weight:600}
+.hl{color:var(--claret);font-weight:900}
+.side{margin:-12px 0 26px;font-size:17px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.three li{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+.three small{display:block;font-size:14px;font-weight:600}
+.pair-t{margin:30px 0 12px;font-size:20px;font-weight:800}
+.ex{display:block;margin-top:8px;font-size:15px;font-weight:600;opacity:.85}
+.cls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.cls button{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 17px Cairo,sans-serif;cursor:pointer;text-align:start}
+.cls button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cls button small{display:none;font-size:15px;font-weight:600}
+.cls button.q{border-color:var(--teal);background:var(--teal);color:#fff}
+.cls button.c{border-color:var(--claret);background:var(--claret);color:#fff}
+.cls button.q small,.cls button.c small{display:block}
+.stu{width:100%;margin:0 0 8px;border-collapse:separate;border-spacing:6px;font-size:17px;text-align:center}
+.stu th{padding:8px;border-radius:8px;color:#fff;font-weight:800}
+.stu th small{display:block;font-size:14px;font-weight:600}
+.stu th.n{background:var(--claret)}.stu th.g{background:var(--teal)}
+.stu td{padding:8px;border:2px solid var(--line);border-radius:8px;font-weight:600}
+.mini{margin:0 0 10px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.eq{margin:26px 0 0;padding:26px 14px;border-radius:14px;background:var(--teal);color:#fff;text-align:center;font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.5}
+.eq span{color:light-dark(#ffe3dc,#ffd0dd)}
+
+
+  .flow{display:grid;gap:10px}
+  .st{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+  .st>b{display:grid;place-items:center;min-height:56px;border-radius:10px;background:var(--teal);color:#fff;font-size:18px;font-weight:800;text-align:center}
+  .st>div{padding:14px 16px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700}
+  .raw{direction:ltr;text-align:left;font-size:clamp(17px,2.6vw,21px)!important;letter-spacing:.02em}
+  .st.off{display:none}
+  .st.info>b{background:var(--claret)}
+  .st.info>div{border-color:var(--claret)}
+  .big2{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--claret);line-height:1.2}
+  .calc{display:block;margin-top:6px;font-size:15px;font-weight:600;opacity:.85}
+  .go2{justify-self:center;min-height:48px;padding:0 26px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--teal);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .go2:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .go2.red{border-color:var(--claret);color:var(--claret)}
+  .go2[hidden]{display:none}
+  .down2{justify-self:center;color:var(--teal);font-size:24px;font-weight:800;line-height:1}
+  .down2[hidden]{display:none}
+  @media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}.st>b{min-height:40px}}
+  .again{justify-self:center;border:0;background:none;color:var(--teal);font:700 16px Cairo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+  .again[hidden]{display:none}
+  
+
+.phases{display:grid;grid-template-columns:1fr 4fr 1fr;gap:10px;margin:0 0 12px}
+.ph{display:grid;gap:8px;align-content:start}
+.ph>p{margin:0;padding:6px;border-radius:8px;background:light-dark(#f0f1f2,#24272c);text-align:center;font-size:15px;font-weight:800}
+.ph ol{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.ph li{flex:1 1 6em;padding:10px 6px;border:2px solid var(--teal);border-radius:10px;text-align:center;font-size:16px;font-weight:800}
+.ph li span{display:block;color:var(--teal);font-size:14px}
+@media(max-width:700px){.phases{grid-template-columns:minmax(0,1fr)}}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.where div{padding:14px 10px;border-radius:12px;color:#fff;text-align:center;font-size:16px;font-weight:700}
+.where b{display:block;font-size:19px;font-weight:900}
+.where .r{background:var(--claret)}.where .s{background:var(--teal)}.where .g{background:light-dark(#5b5f63,#4a4e55)}
+@media(max-width:600px){.where{grid-template-columns:minmax(0,1fr)}}
+.part blockquote{margin:0 0 10px;padding:10px 14px;border-radius:8px;background:var(--bg);font-weight:700}
+
+
+.cmp small{display:block;margin-top:6px;direction:ltr;text-align:left;font-size:13px;font-weight:500;opacity:.8}
+.cut{margin:-24px 0 30px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.acr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.acr li{padding:14px 10px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:15px;font-weight:700}
+.acr b{display:block;direction:ltr;font-size:22px;font-weight:900;color:var(--teal)}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.grp div{padding:14px 10px;border-radius:12px;background:light-dark(#eef7f8,#1d2a2d);text-align:center;font-size:15px;font-weight:700}
+.grp b{display:block;margin-bottom:4px;font-size:19px;font-weight:900;color:var(--teal)}
+@media(max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part .k2{display:inline-block;direction:ltr;margin-inline-start:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:15px}
+.part button[aria-expanded=true] .k2{background:#fff;color:var(--teal)}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+
+
+.def2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.def2 div{padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+.def2 b{display:block;margin-bottom:6px;color:var(--teal);font-size:15px}
+@media(max-width:600px){.def2{grid-template-columns:minmax(0,1fr)}}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:0;list-style:none;direction:ltr}
+.logos li{padding:10px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:800}
+.logos li.d{border-color:var(--teal);color:var(--teal)}
+.dg{margin:0 0 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.dg.scroll{overflow-x:auto}
+.dg svg{display:block;width:100%;height:auto;direction:ltr;font-family:Cairo,sans-serif}
+.dg.scroll svg{min-width:760px}
+.dg .band{fill:light-dark(#f6f7f8,#1c1f23);stroke:light-dark(#c9ccd0,#3a3e45);stroke-dasharray:8 6;stroke-width:2}
+.dg .bandt{fill:light-dark(#5b5f63,#a9adb3);font-size:17px;font-weight:800}
+.dg .nd{cursor:pointer}
+.dg .nd .sh{fill:var(--bg);stroke:var(--teal);stroke-width:2.5}
+.dg .nd .sh2{fill:var(--bg);stroke:var(--teal);stroke-width:2;opacity:.7}
+.dg .nd .en{fill:var(--ink);font-size:17px;font-weight:800}
+.dg .nd .ar{fill:light-dark(#5b5f63,#a9adb3);font-size:14px;font-weight:600}
+.dg .nd .num{fill:var(--teal)}.dg .nd .numt{fill:#fff;font-size:14px;font-weight:800}
+.dg .nd.on .sh,.dg .nd.on .sh2{fill:var(--claret);stroke:var(--claret)}
+.dg .nd.on .en,.dg .nd.on .ar{fill:#fff}
+.dg .nd.on .num{fill:#fff}.dg .nd.on .numt{fill:var(--claret)}
+.dg .nd.done .sh{fill:light-dark(#e3f1f2,#1d2a2d)}
+.dg .nd:focus-visible .sh{stroke-width:5}
+.dg .ed{stroke-width:2.5;fill:none;transition:opacity .3s,stroke-width .3s}
+.dg .ed.i{stroke:var(--teal)}.dg .ed.q{stroke:var(--claret)}
+.dg .mki{fill:var(--teal)}.dg .mkq{fill:var(--claret)}
+.dg .edl{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.dg .edl.i{fill:var(--teal)}.dg .edl.q{fill:var(--claret)}
+.dg.sel .ed{opacity:.18}.dg.sel .edl{opacity:.25}
+.dg.sel .ed.on{opacity:1;stroke-width:4.5}.dg.sel .edl.on{opacity:1}
+.dg.sel .ed.done{opacity:.6}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;font-size:15px;font-weight:700}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{display:inline-block;width:30px;height:4px;border-radius:2px}
+.swipe{display:none;margin:0 0 8px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+@media(max-width:820px){.swipe{display:block}}
+.stepbox{min-height:110px;margin:0 0 12px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:18px;font-weight:600}
+.stepbox>b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
+.ctr{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.ctr button{min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 17px Cairo,sans-serif;cursor:pointer}
+.ctr button.main{background:var(--claret);color:#fff}
+.ctr button:disabled{opacity:.4;cursor:default}
+.ctr button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.map2 .k{direction:ltr}
+.path{display:grid;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.path li{padding:12px 16px;border:2px solid var(--line);border-radius:10px;font-size:17px;font-weight:600}
+.path b{color:var(--teal)}
+.path code{direction:ltr;unicode-bidi:isolate;font:700 15px Cairo,sans-serif;color:var(--claret)}
+
+.sec{padding-top:140px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.five li{padding:16px 6px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.five b{display:block;font-size:19px;font-weight:800;color:var(--teal)}
+.five small{font-size:14px;font-weight:600}
+@media(max-width:700px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shift{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.shift>div{flex:1;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.shift>div.r{border-color:var(--claret);background:var(--claret);color:#fff}
+.shift small{display:block;font-size:14px;font-weight:700;opacity:.8}
+.shift b{font-size:clamp(19px,2.8vw,24px);font-weight:900}
+.shift>span{font-size:28px;font-weight:900;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chips button{min-height:48px;padding:8px 16px;border:2px solid var(--claret);border-radius:999px;background:var(--bg);color:var(--claret);font:700 16px Cairo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--claret);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+#semq button{direction:ltr}
+.nlu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.nlu[hidden]{display:none}
+.nlu>div{padding:16px 10px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+.nlu small{display:block;font-size:14px;font-weight:700;opacity:.85}
+.nlu b{font-size:24px;font-weight:900}
+.nlu .ex{display:block;margin-top:4px;font-size:14px;font-weight:600}
+@media(max-width:600px){.nlu{grid-template-columns:minmax(0,1fr)}}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.ops>div{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:17px;font-weight:700}
+.ops b{display:block;direction:ltr;font-size:26px;font-weight:900;color:var(--teal)}
+.ops span{display:block;font-size:15px;opacity:.8}
+.ops small{display:block;font-size:14px;font-weight:600;opacity:.8}
+.nest{margin:0 0 20px;padding:14px;border:3px solid var(--teal);border-radius:16px}
+.nest>span{display:block;margin:0 0 10px;font-size:18px;font-weight:800;color:var(--teal)}
+.nest>div{margin:0 auto;max-width:360px;padding:16px;border-radius:12px;background:var(--claret);color:#fff;text-align:center;font-size:19px;font-weight:800}
+.nest small{display:block;font-size:14px;font-weight:600}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.qt{display:grid;gap:10px;margin:0 0 24px}
+.qt>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 16px;border:2px solid var(--line);border-radius:12px}
+.qt p{margin:0;font-size:17px;font-weight:700}
+code{direction:ltr;unicode-bidi:isolate;font:700 15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--claret)}
+.qt code{padding:4px 10px;border-radius:8px;background:light-dark(#fbeef2,#2c1d22)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px;direction:ltr}
+.cards>div{padding:12px 10px;border:2px solid #e8964a;border-radius:10px 10px 22px 10px;text-align:center;font-size:15px;line-height:1.5;transition:background .3s}
+.cards b{display:block;margin-bottom:4px;font-size:15px;text-decoration:underline}
+.cards>div.hit{background:#ffe34d;border-color:#1a1817;color:#1a1817}
+.cards mark{background:none;color:var(--claret);font-weight:900}
+.cards>div.hit mark{color:#990f3d}
+.cards>div.dim{opacity:.45}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mx{width:100%;min-width:560px;border-collapse:collapse;margin:0 0 10px;font-size:15px;text-align:center;direction:ltr}
+.mx th,.mx td{padding:7px 6px;border:1px solid var(--line)}
+.mx thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800;font-size:14px}
+.mx tbody th{background:light-dark(#e3f1f2,#1d2a2d);font-weight:800;text-align:left}
+.mx td.one{font-weight:900;color:var(--teal)}
+.mx tr.sel th,.mx tr.sel td{outline:3px solid var(--claret);outline-offset:-3px}
+.mx tr.res td,.mx tr.res th{background:var(--claret);color:#fff;font-weight:900}
+.mx td.hitc{background:#ffe34d;color:#1a1817}
+.qb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qb label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.qb select{min-height:48px;padding:6px 10px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px Cairo,sans-serif;direction:ltr}
+.qb select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.qb{grid-template-columns:minmax(0,1fr)}}
+.calc2{min-height:90px;margin:0 0 14px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:17px;font-weight:600}
+.calc2 .line{display:block;margin:4px 0;direction:ltr;text-align:left;font:700 16px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.calc2 .line em{font-style:normal;color:var(--claret);font-weight:900}
+.formula{margin:0 0 18px;padding:18px;border-radius:12px;background:var(--teal);color:#fff;text-align:center;direction:ltr;font:700 clamp(20px,3.6vw,28px) "Times New Roman",serif}
+.vennw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin:0 0 24px}
+@media(max-width:800px){.vennw{grid-template-columns:minmax(0,1fr)}}
+.vennw .dg{margin:0}
+.dg .vc{fill:none;stroke:var(--ink);stroke-width:2}
+.dg .vf{fill:#8db734}
+.dg .vl{font-size:15px;font-weight:800;fill:var(--ink)}
+.dg .vk{font-size:20px;font-weight:900;fill:var(--ink)}
+.dg .vhl{fill:var(--claret);opacity:0;transition:opacity .3s}
+.dg .vhl.on{opacity:.55}
+.tt{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.tt th,.tt td{padding:6px;border:1px solid var(--line)}
+.tt thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800}
+.tt tbody tr{cursor:pointer}
+.tt tbody tr:focus-visible{outline:3px solid var(--claret);outline-offset:-3px}
+.tt tr.y td:last-child{background:#8db734;color:#fff;font-weight:900}
+.tt tr.on td{background:light-dark(#fbeef2,#2c1d22)}
+.tt tr.on.y td:last-child{background:#8db734}
+.tt .why{text-align:left;direction:ltr;font:600 14px ui-monospace,Menlo,monospace;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;direction:ltr;font-size:18px;font-weight:700}
+.sim>div{padding-left:14px;border-left:3px solid var(--claret)}
+.sim p{margin:4px 0}
+.sim b{color:var(--claret);font-size:22px}
+.sim small{display:block;direction:rtl;text-align:left;font-size:14px;font-weight:600;opacity:.8}
+.given{margin:0 0 16px;padding:16px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:700}
+.given p{margin:4px 0}
+.steps2{display:grid;gap:10px;margin:0 0 20px;padding-inline-start:24px;font-size:17px;font-weight:600}
+.steps2 code{display:inline-block;margin-top:4px;overflow-wrap:anywhere}
+.dchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dchk>div{display:grid;gap:8px}
+.dchk button{min-height:56px;padding:8px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px Cairo,sans-serif;cursor:pointer}
+.dchk button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dchk button small{display:block;direction:ltr;font:700 15px ui-monospace,Menlo,monospace;color:var(--teal)}
+.dchk .ok button{border-color:#5c8a1c;background:#8db734;color:#fff}.dchk .ok button small{color:#fff}
+.dchk .no button{border-color:var(--claret);background:var(--claret);color:#fff}.dchk .no button small{color:#fff}
+.dchk .why{font-size:15px;font-weight:600}
+.dchk .why[hidden]{display:none}
+@media(max-width:600px){.dchk{grid-template-columns:minmax(0,1fr)}}
+.quiz{margin:0 0 20px;padding:16px 18px;border:2px solid var(--line);border-radius:14px}
+.quiz>p{margin:0 0 10px;font-size:17px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.opts button{min-height:48px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:800 18px Cairo,sans-serif;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.opts button.ok{background:#8db734;border-color:#5c8a1c;color:#fff}
+.opts button.no{background:var(--claret);border-color:var(--claret);color:#fff}
+@media(max-width:500px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fb{margin-top:10px;font-size:17px;font-weight:600}
+.fb b{color:var(--claret)}
+#exm[hidden]{display:none}
+.space .wd{font-size:20px;font-weight:700}
+.space .pt{fill:var(--teal)}
+.space .cl{fill:none;stroke-width:2;stroke-dasharray:6 5}
+.space .cl.a{stroke:var(--teal)}.space .cl.b{stroke:#5c8a1c}
+.space .qp{fill:var(--claret);transition:transform .6s}
+.space .ql{font-size:15px;font-weight:900;fill:var(--claret)}
+.space .ax{stroke:var(--line);stroke-width:2}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+.part button bdi{direction:ltr;unicode-bidi:isolate}
+.cut{margin:8px 0 24px!important}
+.duo p b{display:inline;margin:0;font-size:inherit}
+.scroll{overflow-x:auto;max-width:100%}
+
+.mx th small{display:block;font-size:12px;color:var(--teal)}
+.ids{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none;direction:ltr}
+.ids li{display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;font-size:15px;font-weight:700}
+.ids b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px}
+.nums{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none;counter-reset:n}
+.nums li{position:relative;padding:14px 18px 14px 18px;padding-inline-start:54px;border:2px solid var(--line);border-radius:12px;opacity:.45;counter-increment:n}
+.nums li::before{content:counter(n);position:absolute;inset-inline-start:14px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-weight:800}
+.nums li.on{opacity:1;border-color:var(--teal)}
+.nums li.on::before{background:var(--teal);color:#fff}
+.nums p{margin:0;font-size:18px;font-weight:800}
+.nums span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.nums span b{color:var(--claret)}
+.ratio[hidden]{display:none}
+.rbar{height:44px;margin:0 0 10px;border-radius:10px;background:light-dark(#e6e8ea,#2a2d33);overflow:hidden;direction:ltr}
+.rbar span{display:block;height:100%;min-width:4px;background:var(--claret)}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:700}
+.rleg span{display:inline-flex;align-items:center;gap:8px}
+.rleg i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.rleg .o{background:var(--claret)}.rleg .z{background:light-dark(#e6e8ea,#2a2d33);border:1px solid var(--line)}
+#mxw[hidden],#invw[hidden],#exI[hidden]{display:none}
+.inv{display:grid;gap:6px;margin:0 0 10px;direction:ltr;min-width:max-content}
+.inv .ih{display:grid;grid-template-columns:150px 40px auto;font-size:14px;font-weight:800;color:light-dark(#5b5f63,#a9adb3)}
+.inv .ir{display:grid;grid-template-columns:150px 40px auto;align-items:center}
+.inv .tm{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:2px solid var(--teal);border-radius:8px;background:light-dark(#e3f1f2,#1d2a2d);color:var(--ink);font:800 16px Cairo,sans-serif;text-align:left}
+.inv button.tm{cursor:pointer}
+.inv button.tm:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.inv .tm em{font-style:normal;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:14px}
+.inv .ar{text-align:center;font-size:22px;font-weight:900;color:var(--teal)}
+.pl{display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0;list-style:none;direction:ltr}
+.pl li{display:grid;place-items:center;min-width:44px;min-height:40px;padding:0 8px;border:2px solid var(--claret);margin-inline-end:-2px;font-size:16px;font-weight:800;background:var(--bg)}
+.chain .pl,.trace .pl,.res .pl{gap:22px}
+.chain .pl li,.trace .pl li,.res .pl li{position:relative;margin:0}
+.chain .pl li+li::before,.trace .pl li+li::before,.res .pl li+li::before{content:"→";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--ink);font-size:15px;font-weight:900}
+.pl li.hit{background:#ffe34d;color:#1a1817}
+.inv .ir.sel .tm{background:var(--claret);border-color:var(--claret);color:#fff}
+.inv .ir.sel .pl li{background:var(--claret);color:#fff}
+.inv.small .tm{font-size:14px;min-height:34px}
+.inv.small .pl li{min-width:36px;min-height:34px;font-size:14px}
+.invleg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:15px;font-weight:700}
+.invleg span{display:inline-flex;align-items:center;gap:8px}
+.invleg i{display:inline-block;width:18px;height:18px;border-radius:4px;border:2px solid}
+.invleg .v{border-color:var(--teal);background:light-dark(#e3f1f2,#1d2a2d)}.invleg .p{border-color:var(--claret)}
+.docs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px;direction:ltr}
+.docs2>div{padding:14px 16px;border:2px solid #4a72b0;border-radius:8px;background:light-dark(#dbe6f5,#1d2533);font-size:18px;font-weight:600;line-height:1.6}
+.docs2 b{display:block;margin-bottom:4px}
+@media(max-width:600px){.docs2{grid-template-columns:minmax(0,1fr)}}
+.bview{margin:0 0 10px}
+.tl{columns:3 170px;column-gap:16px;margin:0;padding:0;list-style:none;direction:ltr}
+.tl li{display:grid;grid-template-columns:1fr 50px;break-inside:avoid;padding:4px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tl.w3 li{grid-template-columns:1fr 50px 70px}
+.tl li span{text-align:right}
+.tl li.hd{color:var(--claret);font-weight:800;column-span:all;border-bottom:2px solid var(--claret)}
+.tl li.hl{background:#ffe34d;color:#1a1817}
+.tin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tin label{display:grid;gap:4px;font-weight:800;direction:ltr;text-align:left}
+.tin textarea{width:100%;padding:10px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px Cairo,sans-serif;resize:vertical}
+@media(max-width:600px){.tin{grid-template-columns:minmax(0,1fr)}}
+.isect{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 20px;direction:ltr}
+.isect .bigarr{padding-left:60px}
+.bigarr{font-size:44px;font-weight:900;color:var(--claret)}
+.res{display:grid;justify-items:center;gap:4px;font-weight:800}
+.algo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 20px}
+.algo pre{margin:0;padding:14px 10px;border:3px solid var(--claret);border-radius:10px;overflow-x:auto;font:600 15px/1.9 ui-monospace,Menlo,Consolas,monospace}
+.algo pre span{display:block;padding:0 8px;border-radius:6px;white-space:pre}
+.algo pre i{display:inline-block;width:2.2em;font-style:normal;color:light-dark(#5b5f63,#a9adb3)}
+.algo pre span.on{background:var(--claret);color:#fff}
+.algo pre span.on i{color:#fff}
+.trace{display:grid;gap:10px;margin:0 0 12px;direction:ltr;min-width:max-content}
+.trace .tr{display:grid;grid-template-columns:150px auto;align-items:center}
+.trace .tr>b{font-size:15px}
+.trace .pl li.past{opacity:.35}
+.trace .pl li.p1,.trace .pl li.p2{outline:4px solid var(--teal);outline-offset:2px;z-index:1}
+.trace .pl li.p2{outline-color:#e8964a}
+.trace .pl li.nil{border-style:dashed;font-size:13px;color:light-dark(#5b5f63,#a9adb3)}
+.trace .pl li.empty{border-style:dashed}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+.opts.col button{text-align:left;padding:0 16px}
+.scroll{direction:ltr}
+.scroll>.mx{direction:ltr}
+.tlh{margin:0 0 6px;font-size:15px;font-weight:700}
+.tlh b{color:var(--claret)}
+
+</style>
+</head>
+<body>
+<section class="title">
+  <h1>نظم البحث عن المعلومات</h1>
+  <span class="sep" aria-hidden="true"></span>
+  <p><b>المحاضرة رقم 3</b>الفهرس المقلوب</p>
+</section>
+
+<!-- ===================== مقدمة ===================== -->
+<section class="sec" id="intro">
+  <h2>مقدمة</h2>
+
+  <div class="blk">
+    <p class="quote">عرضنا سابقاً تمثيل الوثائق/ الحدود بمصفوفة من 0 و1 حيث يُعبّر 1 عن وجود الحد في المصفوفة:</p>
+    <div class="scroll"><table class="mx" id="mx0"></table></div>
+    <p class="note"><b>تذكير:</b> هي نفس مصفوفة وثيقة-حد تبع الأفلام الثمانية من المحاضرة التانية. وكل فيلم إله رقم (معرّف) حسب ترتيبه بالمصفوفة:</p>
+    <ul class="ids" id="ids"></ul>
+    <p class="quote">يُمكن أن تكون هذه المصفوفة ضخمة جداً. مثلاً: بفرض أن لدينا مليون وثيقة، يحوي كل منها حوالي 1000 كلمة. وبفرض أنه يوجد حوالي 500 ألف كلمة مختلفة. سيكون حجم المصفوفة: 500000 * 1000000</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الحجوم الضخمة من الوثائق</p>
+    <p class="lead">بفرض لدينا ما يلي:</p>
+    <p class="tip">اضغط «الخطوة التالية» لتمشي على الأرقام وحدة وحدة</p>
+    <ol class="nums" id="nums"></ol>
+    <div class="ctr"><button type="button" id="npv">الخطوة السابقة</button><button type="button" class="main" id="nnx">الخطوة التالية</button></div>
+    <div class="ratio" id="ratio" hidden>
+      <p class="pair-t" style="margin-top:0">قديش الواحدات من المصفوفة كلها؟</p>
+      <div class="rbar"><span style="width:0.2%"></span></div>
+      <div class="rleg"><span><i class="o"></i>واحدات: 1.000.000.000 على الأكتر (0.2%)</span><span><i class="z"></i>أصفار: 499.000.000.000 على الأقل (99.8%)</span></div>
+      <p class="cut">الحساب مني للتوضيح: 1.000.000.000 ÷ 500.000.000.000 = 0.002 = 0.2%. يعني الشريط الخمري الرفيع هو كل الواحدات.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفهرس المقلوب ===================== -->
+<section class="sec sec2" id="inv">
+  <h2>الفهرس المقلوب <span dir="ltr">Inverted Index</span></h2>
+
+  <div class="blk">
+    <p class="quote">في حال كانت المصفوفة كبيرة وجوفاء (معظم الخانات 0):</p>
+    <p class="note" style="margin-top:0"><b>جوفاء</b> يعني فاضية من جوّا: أغلبها أصفار. ونفسها «متخلخلة» (Sparse) بالشريحة اللي قبلها.</p>
+    <p class="tip">اضغط على الزرين بالترتيب، وشوف كيف المصفوفة بتتحول لفهرس مقلوب</p>
+    <div class="chips" id="tog">
+      <button type="button" data-m="0" aria-pressed="true">المصفوفة الكاملة</button>
+      <button type="button" data-m="1" aria-pressed="false">1. شيل الأصفار</button>
+      <button type="button" data-m="2" aria-pressed="false">2. حوّلها لفهرس مقلوب</button>
+    </div>
+    <div class="scroll" id="mxw"><table class="mx" id="mx1"></table></div>
+    <div id="invw" hidden>
+      <p class="quote">يتم اللجوء إلى التمثيل التالي (الفهرس المقلوب Inverted Index):</p>
+      <div class="scroll"><div class="inv" id="inv1"></div></div>
+      <div class="invleg"><span><i class="v"></i>Vocabulary / Dictionary: قاموس الحدود</span><span><i class="p"></i>Posting lists: قوائم الوثائق (المعرّفات)</span></div>
+      <p class="quote">يكون لكل حد مدخل في الفهرس يرتبط مع قائمة من مُعرّفات الوثائق الموجود بها.</p>
+      <p class="tip">اضغط على أي حد لتشوف أسماء أفلامه</p>
+      <div class="calc2" id="invsel" aria-live="polite"><span>اختار حد من الفهرس.</span></div>
+    </div>
+    <div class="duo" style="margin-top:20px">
+      <div><b>المصفوفة</b><p>8 حدود × 8 أفلام = <b>64 خانة</b>، وأغلبها أصفار.</p></div>
+      <div class="r"><b>الفهرس المقلوب</b><p>بس <b>22 رقم</b>، يعني الواحدات وبس.</p></div>
+    </div>
+    <p class="note"><b>ليش اسمه «مقلوب»؟</b> العادة إنك تبدأ من الوثيقة وتشوف شو فيها كلمات. هون مقلوبة: بتبدأ من <b>الكلمة</b> وبتشوف بأي <b>وثائق</b> موجودة. وهي نفسها فكرة الفهرس بآخر الكتاب، وفكرة «الفهرسة» اللي درسناها بالمحاضرة الأولى.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">بناء الفهرس المقلوب</p>
+    <p class="quote">يتم بناء الفهرس المقلوب وفق الخطوات التالية المبينة عبر المثال التالي:</p>
+    <p class="lead">ليكن لدينا الوثائق التالية:</p>
+    <div class="docs2">
+      <div><b>Doc1</b>I did enact Julius Caesar I was killed i' the Capitol; Brutus killed me.</div>
+      <div><b>Doc2</b>So let it be with Caesar. The noble Brutus hath told you Caesar was ambitious</div>
+    </div>
+    <ol class="cycle" style="flex-wrap:wrap;margin-bottom:18px">
+      <li>1. جدول حدّ/ مُعرّف</li><li class="arr" aria-hidden="true">←</li>
+      <li>2. الترتيب وفق الحدود</li><li class="arr" aria-hidden="true">←</li>
+      <li>3. دمج الحدود</li><li class="arr" aria-hidden="true">←</li>
+      <li>4. قوائم المعرّفات</li>
+    </ol>
+    <p class="tip">اضغط على كل خطوة لتشوف الجدول تبعها. والجداول محسوبة من النصين نفسهن</p>
+    <div class="chips" id="bst">
+      <button type="button" data-s="0" aria-pressed="true">1. المرور على كل حد</button>
+      <button type="button" data-s="1" aria-pressed="false">2. الترتيب وفق الحدود</button>
+      <button type="button" data-s="2" aria-pressed="false">3. دمج الحدود</button>
+      <button type="button" data-s="3" aria-pressed="false">4. بناء القوائم</button>
+    </div>
+    <div class="stepbox" id="bexp" aria-live="polite"></div>
+    <div class="bview" id="bview"></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">جرّب تبني فهرس من نصوصك</p>
+    <p class="tip">غيّر النصين، والفهرس بيتحدّث لحاله. الطريقة نفسها: منشيل علامات الترقيم، ومنحوّل الأحرف لصغيرة (إلا «I» متل الدكتور)، ومنرتّب، ومندمج</p>
+    <div class="tin">
+      <label>Doc1<textarea id="t1" rows="3" dir="ltr">I did enact Julius Caesar I was killed i' the Capitol; Brutus killed me.</textarea></label>
+      <label>Doc2<textarea id="t2" rows="3" dir="ltr">So let it be with Caesar. The noble Brutus hath told you Caesar was ambitious</textarea></label>
+    </div>
+    <div class="scroll"><div class="inv small" id="mine"></div></div>
+    <button type="button" class="again" id="reset" style="display:block;margin:6px auto 0">رجّع نصوص الدكتور</button>
+  </div>
+</section>
+
+<!-- ===================== معالجة AND ===================== -->
+<section class="sec sec2" id="and">
+  <h2>معالجة الاستعلام AND</h2>
+
+  <div class="blk">
+    <p class="lead">ليكن لدينا الفهرس المقلوب التالي:</p>
+    <p class="swipe">القوائم طويلة، اسحبها يمين ويسار لتشوفها كلها</p>
+    <div class="scroll"><div class="inv chain" id="inv2"></div></div>
+    <p class="lead">والاستعلام: <bdi dir="ltr"><b>Brutus <i>AND</i> Caesar</b></bdi></p>
+    <p class="quote">للحصول على ناتج الاستعلام يجب إجراء عملية التقاطع بين قائمتي الحدين.</p>
+    <p class="quote">تتم عملية التقاطع باستخدام خوارزمية خطية في حال كانت القوائم مرتبة تصاعدياً وفق مُعرّفات الوثائق.</p>
+    <div class="scroll"><div class="isect"><div class="inv chain" id="inv3"></div><span class="bigarr" aria-hidden="true">⇩</span><div class="res" id="res0"></div></div></div>
+    <div class="duo">
+      <div><b>التقاطع</b><p>الوثائق الموجودة <b>بالقائمتين مع بعض</b>، لأن AND يعني لازم الحدين.</p></div>
+      <div class="r"><b>خطية</b><p>منمشي على كل قائمة <b>مرة وحدة بس</b> من أولها لآخرها، وما منرجع لورا. فالوقت بيزيد بشكل خطي مع طول القائمتين.</p></div>
+    </div>
+    <p class="note"><b>ليش لازم تكون مرتبة تصاعدياً؟</b> لأنه إذا القائمتين مرتبتين، فلما تلاقي رقم أصغر من التاني بتعرف إنه مستحيل يكون موجود بالقائمة التانية بعد هالمكان، فبتتركه وبتكمل. ولو مو مرتبة، كنت مضطر تقارن كل رقم بكل أرقام القائمة التانية.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">خوارزمية التقاطع</p>
+    <p class="quote">نُبين فيما يلي خطوات خوارزمية التقاطع:</p>
+    <div class="algo">
+      <pre id="code" dir="ltr"></pre>
+      <div>
+        <p class="tip" style="margin-top:0">اختار استعلام، وبعدين اضغط «الخطوة التالية». السطر اللي عم يتنفذ بيتلوّن، والمؤشرين p<sub>1</sub> وp<sub>2</sub> بيتحركوا على القائمتين</p>
+        <div class="chips" id="pairs">
+          <button type="button" data-a="Brutus" data-b="Caesar" aria-pressed="true">Brutus AND Caesar</button>
+          <button type="button" data-a="Brutus" data-b="Calpurnia" aria-pressed="false">Brutus AND Calpurnia</button>
+          <button type="button" data-a="Caesar" data-b="Calpurnia" aria-pressed="false">Caesar AND Calpurnia</button>
+        </div>
+        <p class="swipe">اسحب القوائم يمين ويسار لتشوف المؤشرين</p>
+        <div class="scroll"><div class="trace" id="trace"></div></div>
+        <div class="stepbox" id="texp" aria-live="polite"></div>
+        <div class="ctr"><button type="button" id="ipv">الخطوة السابقة</button><button type="button" class="main" id="inx">الخطوة التالية</button></div>
+      </div>
+    </div>
+    <p class="tip">اضغط على كل سطر من الخوارزمية لتعرف معناه</p>
+    <div class="parts" id="lines"></div>
+  </div>
+</section>
+
+<!-- ===================== تمرين ===================== -->
+<section class="sec sec2" id="ex">
+  <h2>تمرين</h2>
+  <div class="given">
+    <p>تمرين 1: لتكن الوثائق:</p>
+    <p dir="ltr" style="text-align:left">ISYS102 &nbsp; Introduction to information systems<br>ISYS 110 &nbsp; Human computer interaction<br>ISYS 300 &nbsp; Information retrieval systems</p>
+  </div>
+  <div class="quiz" id="qz1" data-ans="0">
+    <p>قم ببناء الفهرس المركب. ماذا سيكون مدخل الحد information.</p>
+    <div class="opts col"><button type="button">a) Information,2 &nbsp; ISYS102, ISYS300</button><button type="button">b) Information,1 &nbsp; ISYS102, ISYS300</button><button type="button">c) Information,1 &nbsp; ISYS110</button><button type="button">d) غير ذلك</button></div>
+    <div class="fb" aria-live="polite"></div>
+  </div>
+  <p class="note"><b>«الفهرس المركب»</b> يعني الفهرس اللي فيه لكل حد: <b>عدد الوثائق</b> (doc. freq) و<b>قائمة المعرّفات</b> (postings)، متل الخطوة الرابعة فوق. فالمدخل بينكتب: الحد، العدد، وبعدين المعرّفات.</p>
+  <button type="button" class="go2" id="exB" style="display:block;margin:0 auto 14px">اعرض الفهرس الكامل للتمرين</button>
+  <div id="exI" hidden>
+    <div class="scroll"><div class="inv" id="inv4"></div></div>
+    <p class="cut">حوّلنا كل الكلمات لأحرف صغيرة، فـ Information بـ ISYS300 وinformation بـ ISYS102 صاروا نفس الحد.</p>
+  </div>
+</section>
+
+<script>
+{
+  function group(id, list, key) {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(([t, m], i) =>
+      `<div class="part"><button type="button" id="${key}${i}" aria-expanded="false" aria-controls="${key}m${i}"><span>${i + 1}</span>${t}</button><div id="${key}m${i}">${m}</div></div>`
+    ).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
+    });
+  }
+
+  function diagram(box, def, onPick) {
+    let lay = null, st = { n: {}, e: {}, sel: false };
+    const P = L => id => L.n[id];
+    function clip(r, tx, ty) {
+      const [cx, cy, w, h] = r, dx = tx - cx, dy = ty - cy;
+      if (!dx && !dy) return [cx, cy];
+      const t = Math.min((w / 2 + 6) / Math.abs(dx || 1e-9), (h / 2 + 6) / Math.abs(dy || 1e-9));
+      return [cx + dx * t, cy + dy * t];
+    }
+    function render() {
+      const L = (def.tall && box.clientWidth < 620) ? def.tall : def.wide;
+      if (L === lay) return;
+      lay = L;
+      const p = P(L), [VW, VH] = L.size;
+      let h = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${def.label}"><defs>` +
+        ['i', 'q'].map(c => `<marker id="${def.id}m${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk${c}"/></marker>`).join('') + '</defs>';
+      (L.bands || []).forEach(([t, x, y, w, hh]) => {
+        h += `<rect class="band" x="${x}" y="${y}" width="${w}" height="${hh}" rx="14"/><text class="bandt" x="${x + 14}" y="${y + 26}">${t}</text>`;
+      });
+      def.edges.forEach((e, i) => {
+        const a = p(e.f), b = p(e.t);
+        let segs = [];
+        if (e.abs && L === def.wide) segs = [e.abs];
+        else {
+          const s = clip(a, b[0], b[1]), t = clip(b, a[0], a[1]);
+          const n = e.n || 1, len = Math.hypot(t[0] - s[0], t[1] - s[1]), ox = -(t[1] - s[1]) / len, oy = (t[0] - s[0]) / len;
+          for (let k = 0; k < n; k++) {
+            const off = (k - (n - 1) / 2) * 16;
+            segs.push([[s[0] + ox * off, s[1] + oy * off], [t[0] + ox * off, t[1] + oy * off]]);
+          }
+        }
+        segs.forEach(pts => {
+          h += `<path class="ed ${e.c}" data-e="${i}" d="M${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join('L')}" marker-end="url(#${def.id}m${e.c})"${e.bi ? ` marker-start="url(#${def.id}m${e.c})"` : ''}/>`;
+        });
+        if (e.lab && L === def.wide) h += `<text class="edl ${e.c}" data-e="${i}" x="${e.lab[1]}" y="${e.lab[2]}" text-anchor="middle">${e.lab[0]}</text>`;
+      });
+      def.nodes.forEach(n => {
+        const [cx, cy, w, hh] = p(n.id), x = cx - w / 2, y = cy - hh / 2;
+        let g = `<g class="nd" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.en.replace('|', ' ')} - ${n.ar}">`;
+        if (n.k === 'cloud') g += `<ellipse class="sh" cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${hh / 2}"/>`;
+        else if (n.k === 'db') {
+          const r = 11;
+          g += `<path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 1 ${x + w},${y + r}V${y + hh - r}A${w / 2},${r} 0 0 1 ${x},${y + hh - r}Z"/><path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 0 ${x + w},${y + r}" style="fill:none"/>`;
+        } else {
+          if (n.k === 'stack') g += `<rect class="sh2" x="${x + 12}" y="${y - 10}" width="${w}" height="${hh}" rx="8"/><rect class="sh2" x="${x + 6}" y="${y - 5}" width="${w}" height="${hh}" rx="8"/>`;
+          g += `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>`;
+        }
+        const lines = n.en.split('|'), tot = lines.length + 1, dy = n.k === 'db' ? 7 : 0;
+        let ty = cy - (tot - 1) * 10 + 6 + dy;
+        lines.forEach(l => { g += `<text class="en" x="${cx}" y="${ty}" text-anchor="middle">${l}</text>`; ty += 20; });
+        g += `<text class="ar" x="${cx}" y="${ty}" text-anchor="middle">${n.ar}</text>`;
+        if (n.s) g += `<circle class="num" cx="${x + w - 2}" cy="${y + 2}" r="13"/><text class="numt" x="${x + w - 2}" y="${y + 7}" text-anchor="middle">${n.s}</text>`;
+        h += g + '</g>';
+      });
+      box.innerHTML = h + '</svg>';
+      apply();
+    }
+    function apply() {
+      box.classList.toggle('sel', st.sel);
+      box.querySelectorAll('.nd').forEach(g => { g.classList.remove('on', 'done'); const c = st.n[g.dataset.id]; if (c) g.classList.add(c); });
+      box.querySelectorAll('[data-e]').forEach(g => { g.classList.remove('on', 'done'); const c = st.e[g.dataset.e]; if (c) g.classList.add(c); });
+    }
+    const pick = g => g && onPick && onPick(g.dataset.id);
+    box.addEventListener('click', e => pick(e.target.closest('.nd')));
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.nd'); if (g) { e.preventDefault(); pick(g); } } });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(render); ro.observe(box); } else addEventListener("resize", render);
+    render();
+    return { set(s) { st = s; apply(); } };
+  }
+
+
+  const gid = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const films = ['Black pearl', 'Finding Nemo', 'Tintin', 'Titanic', 'Dark Knight', 'Skyfall', 'Silence of lambs', 'Ghost ship'];
+  const M = { Ship: '10110001', Jack: '10010000', Bond: '00000100', Gun: '10001110', Ocean: '11110001', Captain: '10110000', Batman: '00001000', Crime: '00001010' };
+  const terms = Object.keys(M);
+  const post = t => [...M[t]].map((v, i) => v === '1' ? i + 1 : 0).filter(Boolean);
+
+  function mx(id, blank) {
+    gid(id).innerHTML = `<thead><tr><th></th>${films.map((f, i) => `<th>${f}<small>${i + 1}</small></th>`).join('')}</tr></thead><tbody>` +
+      terms.map(t => `<tr><th>${t}</th>${[...M[t]].map(v => `<td class="${v === '1' ? 'one' : ''}">${v === '1' ? 1 : (blank ? '' : 0)}</td>`).join('')}</tr>`).join('') + '</tbody>';
+  }
+  mx('mx0', false);
+  gid('ids').innerHTML = films.map((f, i) => `<li><b>${i + 1}</b>${f}</li>`).join('');
+
+  // inverted index renderer: rows = [[term, list, df?]]
+  function inv(id, rows, opt = {}) {
+    gid(id).innerHTML = (opt.head ? `<div class="ih"><span>${opt.df ? 'term &nbsp; doc. freq.' : 'Vocabulary'}</span><span></span><span>postings lists</span></div>` : '') +
+      rows.map(([t, l, df]) => `<div class="ir" data-t="${esc(t)}"><${opt.btn ? 'button type="button"' : 'span'} class="tm">${esc(t)}${opt.df ? `<em>${df}</em>` : ''}</${opt.btn ? 'button' : 'span'}><span class="ar" aria-hidden="true">→</span><ol class="pl">${l.map(x => `<li data-v="${esc(x)}">${esc(x)}</li>`).join('')}</ol></div>`).join('');
+  }
+
+  // ---------- big numbers ----------
+  {
+    const N = [
+      ['مليون وثيقة في كل منها ألف كلمة 6GB (كل كلمة 6 بايت وسطياً)', '1.000.000 × 1000 × 6 بايت = 6.000.000.000 بايت = <b>6GB</b>. يعني النصوص لحالها حجمها 6 غيغا.'],
+      ['ليكن عدد الكلمات المختلفة 500.000', 'من مليار كلمة، في بس نص مليون كلمة <b>مختلفة</b>. هدول هنّ الحدود، يعني أسطر المصفوفة.'],
+      ['مصفوفة الربط السابقة 500.000 X 1.000.000', 'سطر لكل حد (500.000) وعمود لكل وثيقة (1.000.000)، يعني <b>500 مليار خانة</b>.'],
+      ['تحوي هذه المصفوفة الكثير من الأصفار (متخلخلة)', 'كل وثيقة فيها 1000 كلمة بس من أصل 500.000، فأغلب خانات كل عمود أصفار. هالنوع من المصفوفات اسمه <b>متخلخلة</b> (Sparse).'],
+      ['لنفرض أن عدد الواحدات هو على الأكثر 1.000.000.000', 'ليش؟ لأنه بكل وثيقة 1000 كلمة على الأكتر، و1000 × 1.000.000 وثيقة = <b>مليار</b>. يعني الواحدات مليار على الأكتر، من أصل 500 مليار خانة.'],
+      ['ستكون المصفوفة الناتجة كبيرة جدا وبالتالي يمكن التفكير بطريقة تمثيل أفضل تركز على تمثيل الواحدات فقط، تسمى الفهارس العكسية Inverted Index', 'بدل ما نخزّن 500 مليار خانة أغلبها أصفار، منخزّن <b>الواحدات بس</b>. وهي فكرة الفهرس المقلوب (العكسي).']
+    ];
+    let c = 0;
+    const draw = () => {
+      gid('nums').innerHTML = N.map(([d, s], i) => `<li class="${i < c ? 'on' : ''}"><p>${d}</p>${i < c ? `<span>${s}</span>` : ''}</li>`).join('');
+      gid('npv').disabled = c === 0;
+      gid('nnx').textContent = c === N.length ? 'أعد من الأول' : 'الخطوة التالية';
+      gid('ratio').hidden = c < 5;
+    };
+    gid('nnx').addEventListener('click', () => { c = c === N.length ? 0 : c + 1; draw(); });
+    gid('npv').addEventListener('click', () => { if (c) { c--; draw(); } });
+    draw();
+  }
+
+  // ---------- matrix -> inverted ----------
+  {
+    const rows = terms.map(t => [t, post(t)]);
+    inv('inv1', rows, { btn: true, head: true });
+    const set = m => {
+      gid('tog').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === m));
+      gid('mxw').hidden = m === 2;
+      gid('invw').hidden = m !== 2;
+      mx('mx1', m === 1);
+    };
+    gid('tog').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.m); });
+    set(0);
+    gid('inv1').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const t = b.closest('.ir').dataset.t;
+      gid('inv1').querySelectorAll('.ir').forEach(r => r.classList.toggle('sel', r.dataset.t === t));
+      gid('invsel').innerHTML = `<b>${t}</b> موجودة بـ ${post(t).length} ${post(t).length > 1 ? 'أفلام' : 'فيلم'}: ${post(t).map(n => `${n} = ${films[n - 1]}`).join('، ')}<br><span>وبالمصفوفة: سطر ${t} هو <bdi dir="ltr">${M[t]}</bdi>، والواحدات بالخانات ${post(t).join(' و')}.</span>`;
+    });
+  }
+
+  // ---------- build steps ----------
+  const tok = s => s.split(/\s+/).map(w => w.replace(/^[^\w']+|[^\w']+$/g, '')).filter(Boolean).map(w => w === 'I' ? 'I' : w.toLowerCase());
+  const lc = s => s.toLowerCase();
+  function build(texts) {
+    const s0 = [];
+    texts.forEach((t, d) => tok(t).forEach(w => s0.push([w, d + 1])));
+    const s1 = s0.slice().sort((a, b) => lc(a[0]) < lc(b[0]) ? -1 : lc(a[0]) > lc(b[0]) ? 1 : a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
+    const s2 = [];
+    s1.forEach(([w, d]) => { const l = s2[s2.length - 1]; if (l && l[0] === w && l[1] === d) l[2]++; else s2.push([w, d, 1]); });
+    const s3 = [];
+    s2.forEach(([w, d]) => { const l = s3[s3.length - 1]; if (l && l[0] === w) l[1].push(d); else s3.push([w, [d]]); });
+    s3.forEach(r => r.push(r[1].length));
+    return [s0, s1, s2, s3];
+  }
+  {
+    const T = [gid('t1').value, gid('t2').value];
+    const S = build(T);
+    const exp = [
+      ['1. المرور على كل حد لبناء جدول حدّ/ مُعرّف', `منمشي على كل كلمة بالوثيقتين بالترتيب، ومنكتب الكلمة (الحد) ورقم وثيقتها (المعرّف). Doc1 فيها ${S[0].filter(r => r[1] === 1).length} حد، وDoc2 فيها ${S[0].filter(r => r[1] === 2).length}، فبيطلع ${S[0].length} سطر. ولاحظ إن علامات الترقيم (. و;) انشالت، والأحرف صارت صغيرة (Caesar صارت caesar)، إلا «I» ضلت كبيرة متل جدول الدكتور.`],
+      ['2. الترتيب وفق الحدود', 'منرتّب الأسطر أبجدياً حسب الحد. وإذا الحد تكرر، منرتّبه حسب رقم الوثيقة (brutus 1 قبل brutus 2). هيك بيصير كل تكرار لنفس الحد ورا بعضه، وهاد اللي بيسهّل الدمج بالخطوة الجاية. الأسطر الملوّنة هي الحدود المكررة.<br><small>ملاحظة: بجدول الدكتور capitol جاية قبل caesar، وyou قبل was. الترتيب الأبجدي الصح هو caesar قبل capitol (لأن e قبل p)، وwas قبل you، وهيك مرتب الجدول هون.</small>'],
+      ['3. دمج الحدود', 'دمج مداخل نفس الحد في مدخل واحد: إذا نفس الحد تكرر <b>بنفس الوثيقة</b> بيصير سطر واحد، والعمود <b>Term freq</b> بيقلك كم مرة تكرر فيها. الأسطر الملوّنة هي اللي اندمجت: caesar بـ Doc2 (مرتين)، وI بـ Doc1 (مرتين)، وkilled بـ Doc1 (مرتين). وبعد هالخطوة منقدر نحسب عدد الوثائق التي تحوي الحد (تواتر الحد في الوثائق)، وهو اللي رح يطلع بالخطوة الرابعة.'],
+      ['4. بناء قائمة مُعرّفات الوثائق التي تحوي الحد', 'كل حد بيصير مدخل واحد بالفهرس: الحد، وجنبه <b>doc. freq</b> (بكم وثيقة موجود)، وسهم لقائمة معرّفات هالوثائق (postings list). مثلاً brutus موجود بالوثيقتين، فـ doc. freq = 2 والقائمة 1 ← 2. وهيك صار عنا الفهرس المقلوب كامل.']
+    ];
+    const dup1 = new Set(); S[1].forEach((r, i) => { if (S[1].some((x, j) => j !== i && x[0] === r[0])) dup1.add(i); });
+    const show = k => {
+      gid('bst').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === k));
+      gid('bexp').innerHTML = `<b>${exp[k][0]}</b><span>${exp[k][1]}</span>`;
+      if (k === 3) { gid('bview').innerHTML = '<div class="scroll"><div class="inv small" id="inv5"></div></div>'; inv('inv5', S[3], { df: true, head: true }); return; }
+      const rows = S[k];
+      const h = `<p class="tlh">كل سطر: <bdi dir="ltr"><b>Term</b> | <b>Doc #</b>${k === 2 ? ' | <b>Term freq</b>' : ''}</bdi></p>`;
+      gid('bview').innerHTML = `${h}<ul class="tl${k === 2 ? ' w3' : ''}">${rows.map((r, i) => `<li class="${(k === 1 && dup1.has(i)) || (k === 2 && r[2] > 1) ? 'hl' : ''}"><b>${esc(r[0])}</b><span>${r[1]}</span>${k === 2 ? `<span>${r[2]}</span>` : ''}</li>`).join('')}</ul>`;
+    };
+    gid('bst').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.s); });
+    show(0);
+    const mine = () => inv('mine', build([gid('t1').value, gid('t2').value])[3], { df: true, head: true });
+    ['t1', 't2'].forEach(id => gid(id).addEventListener('input', mine));
+    gid('reset').addEventListener('click', () => { gid('t1').value = T[0]; gid('t2').value = T[1]; mine(); });
+    mine();
+  }
+
+  // ---------- AND ----------
+  const P = { Brutus: [2, 4, 8, 16, 32, 64, 128], Caesar: [1, 2, 3, 5, 8, 13, 21, 34], Calpurnia: [13, 16] };
+  inv('inv2', Object.entries(P));
+  inv('inv3', [['Brutus', P.Brutus], ['Caesar', P.Caesar]]);
+  gid('inv3').querySelectorAll('li').forEach(li => { if ([2, 8].includes(+li.dataset.v)) li.classList.add('hit'); });
+  gid('res0').innerHTML = '<ol class="pl"><li class="hit">2</li><li class="hit">8</li></ol><small>الناتج</small>';
+
+  const code = ['INTERSECT(p1, p2)', 'answer ← ⟨ ⟩', 'while p1 ≠ NIL and p2 ≠ NIL', 'do if docID(p1) = docID(p2)', '      then ADD(answer, docID(p1))', '           p1 ← next(p1)', '           p2 ← next(p2)', '      else if docID(p1) < docID(p2)', '              then p1 ← next(p1)', '              else p2 ← next(p2)', 'return answer'];
+  gid('code').innerHTML = code.map((l, i) => `<span id="L${i}"><i>${i || ''}</i>${esc(l)}</span>`).join('');
+
+  function sim(a, b) {
+    const A = P[a], B = P[b], st = [];
+    let i = 0, j = 0; const ans = [];
+    const v = (k) => k < 0 ? 'NIL' : k;
+    st.push({ L: 1, i, j, ans: [], m: 'منبلّش بقائمة نتائج فاضية. p<sub>1</sub> على أول عنصر بقائمة ' + a + '، وp<sub>2</sub> على أول عنصر بقائمة ' + b + '.' });
+    while (true) {
+      const ok = i < A.length && j < B.length;
+      st.push({ L: 2, i, j, ans: ans.slice(), m: ok ? `ولا مؤشر وصل لآخر قائمته، فمنكمل.` : `${i >= A.length ? 'p<sub>1</sub>' : 'p<sub>2</sub>'} صار NIL (خلصت قائمته)، فمنطلع من الحلقة.` });
+      if (!ok) break;
+      const x = A[i], y = B[j];
+      st.push({ L: 3, i, j, ans: ans.slice(), m: `منقارن: docID(p<sub>1</sub>) = ${x} وdocID(p<sub>2</sub>) = ${y}. ${x === y ? 'متساويين!' : 'مو متساويين.'}` });
+      if (x === y) {
+        ans.push(x);
+        st.push({ L: 4, i, j, ans: ans.slice(), m: `${x} موجود بالقائمتين، فمنضيفه للنتائج.` });
+        i++; st.push({ L: 5, i, j, ans: ans.slice(), m: `منحرّك p<sub>1</sub> للعنصر اللي بعده (${A[i] ?? 'NIL'}).` });
+        j++; st.push({ L: 6, i, j, ans: ans.slice(), m: `ومنحرّك p<sub>2</sub> للعنصر اللي بعده (${B[j] ?? 'NIL'}).` });
+      } else {
+        st.push({ L: 7, i, j, ans: ans.slice(), m: `هل ${x} &lt; ${y}؟ ${x < y ? 'أي' : 'لأ'}.` });
+        if (x < y) { i++; st.push({ L: 8, i, j, ans: ans.slice(), m: `${x} أصغر، يعني مستحيل يكون بقائمة ${b} بعد هالمكان (لأنها مرتبة). فمنحرّك p<sub>1</sub> لـ ${A[i] ?? 'NIL'}.` }); }
+        else { j++; st.push({ L: 9, i, j, ans: ans.slice(), m: `${y} أصغر، فمستحيل يكون بقائمة ${a} بعد هالمكان. فمنحرّك p<sub>2</sub> لـ ${B[j] ?? 'NIL'}.` }); }
+      }
+    }
+    st.push({ L: 10, i, j, ans: ans.slice(), m: `منرجّع النتيجة: ⟨${ans.join(', ')}⟩. ${ans.length ? `يعني الوثائق ${ans.join(' و')} فيها ${a} و${b} مع بعض.` : ''}` });
+    return { A, B, st, a, b };
+  }
+  let S2, k2 = 0;
+  function drawT() {
+    const s = S2.st[k2];
+    const row = (L, p, nm, cls) => `<div class="tr"><b>${nm}</b><ol class="pl">${L.map((x, i) => `<li class="${i < p ? 'past' : ''}${i === p ? ' ' + cls : ''}${s.ans.includes(x) ? ' hit' : ''}">${x}</li>`).join('')}<li class="nil${p >= L.length ? ' ' + cls : ''}">NIL</li></ol></div>`;
+    gid('trace').innerHTML = row(S2.A, s.i, S2.a + ' (p<sub>1</sub>)', 'p1') + row(S2.B, s.j, S2.b + ' (p<sub>2</sub>)', 'p2') +
+      `<div class="tr"><b>answer</b><ol class="pl">${s.ans.length ? s.ans.map(x => `<li class="hit">${x}</li>`).join('') : '<li class="empty">⟨ ⟩</li>'}</ol></div>`;
+    code.forEach((_, i) => gid('L' + i).classList.toggle('on', i === s.L));
+    gid('texp').innerHTML = `<b>الخطوة ${k2 + 1} من ${S2.st.length} · السطر ${s.L}</b><span>${s.m}</span>`;
+    gid('ipv').disabled = k2 === 0;
+    gid('inx').textContent = k2 === S2.st.length - 1 ? 'أعد من الأول' : 'الخطوة التالية';
+  }
+  const pick = (a, b) => { S2 = sim(a, b); k2 = 0; drawT(); };
+  gid('pairs').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    gid('pairs').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    pick(b.dataset.a, b.dataset.b);
+  });
+  gid('inx').addEventListener('click', () => { k2 = k2 === S2.st.length - 1 ? 0 : k2 + 1; drawT(); });
+  gid('ipv').addEventListener('click', () => { if (k2) { k2--; drawT(); } });
+  pick('Brutus', 'Caesar');
+
+  const ln = (c, t) => `<p style="margin:0 0 8px"><code>${esc(c)}</code></p>${t}`;
+  group('lines', [
+    ['INTERSECT(p1, p2)', ln('INTERSECT(p1, p2)', 'اسم الخوارزمية (تقاطع)، وبتاخد قائمتين: p<sub>1</sub> قائمة الحد الأول، وp<sub>2</sub> قائمة الحد التاني. وp<sub>1</sub> وp<sub>2</sub> كمان هنّ <b>مؤشرين</b>، كل واحد بيأشّر على عنصر بقائمته.')],
+    ['السطر 1', ln(code[1], 'منجهّز قائمة النتائج (answer) فاضية.')],
+    ['السطر 2', ln(code[2], 'منضل نكرر طالما المؤشرين لسا ما وصلوا لآخر قائمتهن. و<b>NIL</b> يعني «ولا شي»: المؤشر طلع برا القائمة. أول ما وحدة من القائمتين تخلص منوقف، لأنه ما عاد في شي نقارنه.')],
+    ['السطر 3', ln(code[3], 'منقارن معرّف الوثيقة اللي عند p<sub>1</sub> مع اللي عند p<sub>2</sub>: هل متساويين؟')],
+    ['السطور 4 و5 و6', ln(code[4].trim() + ' / ' + code[5].trim() + ' / ' + code[6].trim(), 'إذا متساويين: الوثيقة موجودة بالقائمتين، فمنضيفها للنتائج (4)، ومنحرّك المؤشرين التنين خطوة لقدام (5 و6).')],
+    ['السطور 7 و8', ln(code[7].trim() + ' / ' + code[8].trim(), 'إذا مو متساويين، وكان اللي عند p<sub>1</sub> أصغر: منحرّك p<sub>1</sub> بس. ليش؟ لأن القائمتين مرتبتين تصاعدياً، فالرقم الأصغر ما ممكن يلاقي شبيهه بالقائمة التانية بعد هالمكان.')],
+    ['السطر 9', ln(code[9].trim(), 'وإلا (يعني اللي عند p<sub>2</sub> هو الأصغر): منحرّك p<sub>2</sub> بس.')],
+    ['السطر 10', ln(code[10], 'لما تخلص الحلقة، منرجّع قائمة النتائج.')]
+  ], 'ln');
+
+  // ---------- exercise ----------
+  {
+    const D = { ISYS102: 'Introduction to information systems', ISYS110: 'Human computer interaction', ISYS300: 'Information retrieval systems' };
+    const m = {};
+    Object.entries(D).forEach(([id, t]) => tok(t).forEach(w => { w = w.toLowerCase(); (m[w] = m[w] || new Set()).add(id); }));
+    const rows = Object.keys(m).sort().map(w => [w, [...m[w]], m[w].size]);
+    inv('inv4', rows, { df: true, head: true });
+    gid('inv4').querySelectorAll('.ir').forEach(r => r.classList.toggle('sel', r.dataset.t === 'information'));
+    gid('exB').addEventListener('click', () => { const x = gid('exI'); x.hidden = !x.hidden; gid('exB').textContent = x.hidden ? 'اعرض الفهرس الكامل للتمرين' : 'خبّي الفهرس'; });
+    const box = gid('qz1'), fb = [
+      'information موجودة بوثيقتين: ISYS102 (information systems) وISYS300 (Information retrieval). فعدد الوثائق 2، والقائمة ISYS102, ISYS300.',
+      'القائمة صح، بس العدد غلط: information موجودة بوثيقتين، فالعدد لازم يكون 2 مو 1.',
+      'ISYS110 هي «Human computer interaction»، وما فيها information أبداً.',
+      'في جواب صحيح بين الخيارات.'
+    ];
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const bs = [...box.querySelectorAll('.opts button')], i = bs.indexOf(b);
+      bs.forEach(x => x.classList.remove('ok', 'no'));
+      b.classList.add(i === 0 ? 'ok' : 'no'); if (i) bs[0].classList.add('ok');
+      box.querySelector('.fb').innerHTML = (i === 0 ? '<b style="color:#5c8a1c">صح!</b> ' : '<b>مو هي.</b> الجواب الصح (a) باللون الأخضر. ') + fb[i];
+    });
+  }
+
+}
+</script>
+</body>
+</html>
