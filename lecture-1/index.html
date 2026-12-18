@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظم البحث عن المعلومات - المحاضرة الأولى</title>
+<meta name="claude:search" content="موقع دراسة للمحاضرة الأولى من مادة نظم البحث عن المعلومات بعنوان مفاهيم أساسية. صفحة عربية بسيطة وواضحة تعرض عنوان المادة ورقم المحاضرة وعنوانها.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181c);--ink:light-dark(#1a1817,#f2f2f2);--teal:light-dark(#0d7680,#4fc3cc);--line:light-dark(#e3e3e3,#33363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.title{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:24px 16px;text-align:center}
+.title h1{margin:0;font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.15}
+.title .sep{width:2px;align-self:stretch;background:var(--line)}
+.title p{margin:0;font-size:clamp(20px,3.4vw,28px);font-weight:600;line-height:1.4}
+.title p b{display:block;color:var(--teal);font-weight:800}
+@media(max-width:640px){.title .sep{display:none}.title{flex-direction:column}}
+</style>
+<section class="title">
+  <h1>نظم البحث عن المعلومات</h1>
+  <span class="sep" aria-hidden="true"></span>
+  <p><b>المحاضرة رقم 1</b>مفاهيم أساسية</p>
+</section>
+
+<style>
+.sec{max-width:820px;margin:0 auto;padding:140px 20px 80px}
+.sec h2{margin:0 0 36px;font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--teal);text-align:center}
+.idea{margin:0 0 28px}
+.idea p{margin:0 0 14px;font-size:clamp(19px,2.6vw,22px);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none}
+.two li{padding:20px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:var(--teal)}
+.so{margin:0;padding:18px 20px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:clamp(18px,2.4vw,21px);font-weight:600}
+.so b{color:var(--teal)}
+</style>
+<section class="sec" id="intro">
+  <h2>المقدمة</h2>
+
+  <div class="idea">
+    <p>البحث عن المعلومات نشاط يومي للكثير من الأشخاص.</p>
+    <p>الاستخدام الأشهر للكمبيوتر عند الناس هو شغلتين:</p>
+  </div>
+
+  <ul class="two">
+    <li>البحث</li>
+    <li>التواصل</li>
+  </ul>
+
+  <p class="so"><b>نستنتج:</b> البحث مو شي ثانوي، هو من أهم أسباب استخدامنا للتكنولوجيا.</p>
+
+  <style>
+  .def{margin:90px 0 0}
+  .quote{margin:0 0 26px;padding:22px;border:2px solid var(--line);border-radius:12px;font-size:clamp(20px,2.8vw,24px);font-weight:800;line-height:1.7}
+  .lead{margin:0 0 6px;font-size:20px;font-weight:700}
+  .tip{margin:0 0 16px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .parts{display:grid;gap:12px}
+  .part button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:12px 18px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 19px Cairo,sans-serif;text-align:start;cursor:pointer}
+  .part button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-size:16px}
+  .part button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .part button[aria-expanded=true]{background:var(--teal);color:#fff}
+  .part button[aria-expanded=true] span{background:#fff;color:var(--teal)}
+  .part>div{display:none;margin:8px 0 4px;padding:14px 18px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:18px;font-weight:600}
+  .part>div.open{display:block}
+  .cycle-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal);text-align:center}
+  .cycle{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+  .cycle li{flex:1;display:grid;place-items:center;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+  .cycle li.arr{flex:none;align-self:center;padding:0;border:0;font-size:26px;color:var(--teal)}
+  @media(max-width:600px){.cycle{flex-direction:column}.cycle li.arr{transform:rotate(-90deg)}}
+  </style>
+  <div class="def">
+    <p class="quote">نظم البحث عن المعلومات هي تقنيات أو أنظمة مصممة لاسترجاع المعلومات من قواعد البيانات أو الإنترنت بناءً على استفسارات المستخدمين.</p>
+
+    <p class="lead">هذا التعريف يتفكك لـ 4 قطع:</p>
+    <p class="tip">اضغط على القطعة لتعرف معناها</p>
+    <div class="parts" id="parts"></div>
+
+    <p class="cycle-t">دورة البحث</p>
+    <ol class="cycle">
+      <li>مستخدم يسأل</li><li class="arr" aria-hidden="true">←</li>
+      <li>النظام يبحث بالمصدر</li><li class="arr" aria-hidden="true">←</li>
+      <li>النظام يعيد النتيجة</li>
+    </ol>
+  </div>
+
+  <style>
+  .goal{margin:90px 0 0}
+  .rel{color:var(--claret,#990f3d);font-weight:900}
+  :root{--claret:light-dark(#990f3d,#ff6f9b)}
+  .gl{display:grid;gap:10px;margin:0 0 18px;padding:18px 20px;border:2px solid var(--teal);border-radius:12px}
+  .gl p{margin:0;font-size:clamp(19px,2.6vw,22px);font-weight:700}
+  .gl b{color:var(--teal);font-weight:800}
+  .note{margin:0 0 30px;font-size:17px;font-weight:600}
+  .note b{color:var(--claret)}
+  </style>
+  <div class="goal">
+    <p class="quote">تهدف هذه النظم إلى تسهيل الوصول إلى المحتوى <span class="rel">ذي الصلة</span> بسرعة وكفاءة.</p>
+
+    <div class="gl">
+      <p><b>الهدف:</b> تسهيل الوصول إلى المحتوى</p>
+      <p><b>بالشروط التالية:</b> <span class="rel">ذو الصلة</span> · بسرعة · بكفاءة</p>
+    </div>
+
+    <p class="note"><b>ملاحظة:</b> «<span class="rel">ذو الصلة</span>» كلمة مفتاحية وأساسية.</p>
+
+    <p class="tip">اضغط على كل شرط لتعرف معناه</p>
+    <div class="parts" id="conds"></div>
+  </div>
+
+  <style>
+  .kinds{margin:90px 0 0}
+  .sub2{margin:-8px 0 26px;font-size:18px;font-weight:600}
+  .part dl{margin:0;display:grid;gap:6px}
+  .part dt{display:inline;font-weight:800;color:var(--teal)}
+  .part dd{display:inline;margin:0}
+  .scope-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal)}
+  .bars{display:grid;gap:12px;margin:0 0 30px}
+  .bar{display:grid;gap:4px}
+  .bar div{height:30px;border-radius:8px;background:var(--teal)}
+  .bar p{margin:0;font-size:18px;font-weight:700}
+  .bar p b{font-weight:800}
+  </style>
+  <div class="kinds">
+    <p class="quote">تشمل هذه النظم: محركات البحث، قواعد البيانات، ونظم إدارة المحتوى.</p>
+    <p class="sub2">هي 3 أمثلة على أنظمة بحث عن المعلومات. بكل وحدة فيهن: مستخدم يسأل ← النظام يبحث بالمصدر ← النظام يعيد النتيجة.</p>
+
+    <p class="tip">اضغط على كل نظام لتعرف عنه</p>
+    <div class="parts" id="kinds"></div>
+
+    <p class="scope-t">الفرق بيناتهم: مجال البحث</p>
+    <div class="bars">
+      <div class="bar"><div style="width:100%"></div><p><b>محركات البحث</b> ← الإنترنت كله</p></div>
+      <div class="bar"><div style="width:65%"></div><p><b>قواعد البيانات</b> ← قاعدة بيانات محددة</p></div>
+      <div class="bar"><div style="width:35%"></div><p><b>نظم إدارة المحتوى</b> ← محتوى موقع واحد</p></div>
+    </div>
+
+    <p class="so"><b>نستنتج:</b> نظم البحث عن المعلومات مو بس Google. أي نظام فيه مستخدم بيسأل، والنظام بيدوّر بمصدر وبيرجّع نتيجة، بيعتبر نظام بحث عن معلومات.</p>
+  </div>
+
+  <style>
+  .jobs{margin:90px 0 0}
+  .jobs .cycle{margin-bottom:30px}
+  .jobs .note{margin:24px 0}
+  </style>
+  <div class="jobs">
+    <p class="quote">حيث تعمل على تنظيم، تخزين، واسترجاع المعلومات بشكل فعال.</p>
+
+    <p class="lead">3 وظائف بتصير ورا بعض وبهالترتيب:</p>
+    <ol class="cycle">
+      <li>تنظيم</li><li class="arr" aria-hidden="true">←</li>
+      <li>تخزين</li><li class="arr" aria-hidden="true">←</li>
+      <li>استرجاع</li>
+    </ol>
+
+    <p class="tip">اضغط على كل وظيفة لتعرف معناها</p>
+    <div class="parts" id="jobs"></div>
+
+    <p class="note"><b>ملاحظة:</b> كل خطوة معتمدة على اللي قبلها. إذا التنظيم سيئ، التخزين بيصير عشوائي، والاسترجاع بيصير بطيء أو غلط.</p>
+
+    <p class="so"><b>نستنتج:</b> «بشكل فعال» يعني التنظيم والتخزين المنيحين هنّ اللي بيخلّوا الاسترجاع يحقق الشروط: <span class="rel">ذو الصلة</span>، بسرعة، بكفاءة.</p>
+  </div>
+</section>
+
+<script>
+{
+  const parts = [
+    ['تقنيات أو أنظمة', 'ممكن تكون نظام كامل (متل Google)، أو تقنية بتنحط جوّا نظام تاني (متل خانة البحث جوّا موقع).'],
+    ['مصممة لاسترجاع المعلومات', 'شغلتها الأساسية إنها ترجّعلك معلومة موجودة مسبقاً، مو إنها تخترع معلومة جديدة.'],
+    ['من قواعد البيانات أو الإنترنت', 'هاد مصدر المعلومات: إما بيانات مرتبة ومخزّنة بقاعدة بيانات، أو صفحات منتشرة على الإنترنت.'],
+    ['بناءً على استفسارات المستخدمين', 'النظام ما بيشتغل لحاله. لازم المستخدم يطلب شي (سؤال، كلمة، جملة)، وهاد الطلب اسمه استعلام (Query).']
+  ];
+  const conds = [
+    ['ذو الصلة', 'النتيجة لازم تكون مرتبطة فعلاً بالشي اللي بدك ياه، مو بس فيها نفس الكلمة. مثلاً «جافا» ممكن تكون لغة برمجة أو جزيرة أو نوع قهوة، والنظام الشاطر بيجيبلك المعنى اللي بتقصده.'],
+    ['بسرعة', 'ما بيفيدك نظام يجيبلك النتيجة الصح بعد ساعة.'],
+    ['بكفاءة', 'يوصل للنتيجة بأقل جهد وموارد، وبدون ما يغرقك بنتائج ما إلها لزوم.']
+  ];
+  const info = (what, ex, src, use) =>
+    `<dl><div><dt>شو هي؟ </dt><dd>${what}</dd></div><div><dt>أمثلة: </dt><dd>${ex}</dd></div><div><dt>المصدر: </dt><dd>${src}</dd></div><div><dt>مثال عملي: </dt><dd>${use}</dd></div></dl>`;
+  const kinds = [
+    ['محركات البحث', info('أنظمة بتبحث بالإنترنت كله.', 'Google، Bing.', 'مليارات الصفحات المنتشرة على الإنترنت.', 'بتكتب «أفضل لغة برمجة للمبتدئين»، وبيجيبلك صفحات من مواقع مختلفة بالعالم.')],
+    ['قواعد البيانات', info('أنظمة بتخزّن بيانات مرتبة (بجداول مثلاً)، وفيك تبحث جوّاتها.', 'نظام الجامعة، نظام المستشفى، نظام البنك.', 'البيانات المخزّنة بقاعدة البيانات هي بس.', 'موظف بالجامعة بيكتب رقمك الجامعي، والنظام بيجيبله اسمك وعلاماتك.')],
+    ['نظم إدارة المحتوى (CMS)', info('أنظمة بتدير محتوى موقع معيّن (مقالات، ملفات، دروس)، وفيها خانة بحث بتدوّر جوّا هالمحتوى بس.', 'WordPress، Moodle.', 'محتوى هالموقع بس، مو الإنترنت كله.', 'بموقع أخبار مبني على WordPress بتكتب «اقتصاد» بخانة البحث، بيطلعلك بس مقالات هالموقع اللي بتحكي عن الاقتصاد.')]
+  ];
+  const lib = (m, l) => `<dl><div><dt>المعنى: </dt><dd>${m}</dd></div><div><dt>بالمكتبة: </dt><dd>${l}</dd></div></dl>`;
+  const jobs = [
+    ['تنظيم', lib('النظام بيرتّب المعلومات ويصنّفها قبل ما حدا يسأل عنها، مثلاً حسب الموضوع أو النوع أو التاريخ، ومنها بيعمل فهرس.', 'أمين المكتبة بيصنّف الكتب حسب الموضوع والمؤلف.')],
+    ['تخزين', lib('النظام بيحفظ المعلومات المرتبة بمكان معروف، بطريقة بتخلّي الوصول إلها سهل بعدين.', 'كل كتاب بينحط على رف معروف مكانه.')],
+    ['استرجاع', lib('لما المستخدم يسأل، النظام بيعرف دغري وين المعلومة وبيرجّعها.', 'لما تسأل عن كتاب، أمين المكتبة بيعرف وين هو وبيجيبلك ياه.')]
+  ];
+  function group(id, list, key) {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(([t, m], i) =>
+      `<div class="part"><button type="button" id="${key}${i}" aria-expanded="false" aria-controls="${key}m${i}"><span>${i + 1}</span>${t}</button><div id="${key}m${i}">${m}</div></div>`
+    ).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
+    });
+  }
+  group('parts', parts, 'p');
+  group('conds', conds, 'c');
+  group('kinds', kinds, 'k');
+  group('jobs', jobs, 'j');
+}
+</script>
+</body>
+</html>
