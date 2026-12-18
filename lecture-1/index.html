@@ -460,6 +460,100 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
   <p class="so" style="margin-top:30px"><b>نستنتج:</b> النظام بيفهرس المعلومات مسبقاً، وبيفهم سؤالك، وبيرتّب النتائج حسب الصلة، وبيجيبها، وبيعرضها بالواجهة، وبعدين بيتعلم من تصرفاتك لحتى تكون النتائج أحسن المرة الجاية.</p>
 </section>
 
+<style>
+.cmp small{display:block;margin-top:6px;direction:ltr;text-align:left;font-size:13px;font-weight:500;opacity:.8}
+.cut{margin:-24px 0 30px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.acr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.acr li{padding:14px 10px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:15px;font-weight:700}
+.acr b{display:block;direction:ltr;font-size:22px;font-weight:900;color:var(--teal)}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.grp div{padding:14px 10px;border-radius:12px;background:light-dark(#eef7f8,#1d2a2d);text-align:center;font-size:15px;font-weight:700}
+.grp b{display:block;margin-bottom:4px;font-size:19px;font-weight:900;color:var(--teal)}
+@media(max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part .k2{display:inline-block;direction:ltr;margin-inline-start:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:15px}
+.part button[aria-expanded=true] .k2{background:#fff;color:var(--teal)}
+</style>
+<section class="sec sec2" id="types">
+  <h2>أنواع نظم البحث عن المعلومات</h2>
+
+  <div class="blk">
+    <p class="lead">4 أنواع، والفرق بيناتهم هو <b>وين بتدوّر</b>:</p>
+    <div class="bars">
+      <div class="bar"><div style="width:100%"></div><p><b>1. محركات البحث على الويب</b> ← الإنترنت كله</p></div>
+      <div class="bar"><div style="width:70%"></div><p><b>4. نظم البحث الموزعة</b> ← شبكة فيها ملايين المستخدمين</p></div>
+      <div class="bar"><div style="width:45%"></div><p><b>3. نظم البحث في التجارة الإلكترونية</b> ← منتجات متجر واحد</p></div>
+      <div class="bar"><div style="width:30%"></div><p><b>2. نظم البحث المؤسسية</b> ← جوّا مؤسسة وحدة</p></div>
+    </div>
+    <p class="tip">اضغط على كل نوع لتعرف شرحه</p>
+    <div class="parts" id="ktypes"></div>
+  </div>
+
+  <div class="vs">
+    <h3><span class="s">محركات البحث</span> مقابل <span class="r">مستعرضات الويب</span></h3>
+    <div class="rule">
+      <p class="s"><b>محرك البحث<br><span style="font-size:15px;font-weight:700">Search Engine</span></b>بيلاقيلك الصفحة<br>(Google، Bing، Yahoo)</p>
+      <p class="r"><b>مستعرض الويب<br><span style="font-size:15px;font-weight:700">Web Browser</span></b>بيفتحلك الصفحة وبيعرضها<br>(Chrome، Firefox، Edge)</p>
+    </div>
+    <p class="note"><b>الغلطة المشهورة:</b> Google مو متصفح، وChrome مو محرك بحث. إنت بتفتح Chrome (المتصفح)، وجوّاته بتفتح Google (محرك البحث). ومشان هيك الدكتور كاتب: «محرك البحث منوصله عن طريق متصفح».</p>
+
+    <div class="cmp">
+      <div class="blank"></div><div class="h s">محرك البحث</div><div class="h r">مستعرض الويب</div>
+      <div class="k">التعريف</div>
+      <div class="s">بيُستخدم لإيجاد المعلومات على الشبكة العالمية (WWW)، وبيعرض النتائج بمكان واحد عن طريق إرجاع صفحات ويب موجودة على الإنترنت.<small>A search engine is used to find the information in the World Wide Web and displays the results at one place by returning web pages available on internet.</small></div>
+      <div class="r">بيستخدم محرك البحث لاسترجاع المعلومات وعرضها من صفحات الويب الموجودة على خوادم الويب.<small>Web Browser uses the search engine to retrieve and view the information from web pages present on the web servers.</small></div>
+      <div class="k">الهدف</div>
+      <div class="s">بيجمع معلومات من عدة روابط (URLs) وبيحافظ عليها.<small>… several URL's and to maintain it.</small></div>
+      <div class="r">بيعرض صفحة الرابط الحالي الموجود على الخادم.<small>… the current URL available at the server.</small></div>
+      <div class="k">التثبيت</div>
+      <div class="s">ما بيحتاج يتثبّت على جهازنا (بيجي افتراضياً).<small>Search Engine need not to be installed on our system (i.e. comes as default).</small></div>
+      <div class="r">فينا نثبّت أكتر من متصفح على جهازنا.<small>Many Web Browsers can be installed on our system.</small></div>
+      <div class="k">الوصول</div>
+      <div class="s">منوصله عن طريق متصفح ويب.<small>The search engine is accessed through a web browser.</small></div>
+      <div class="r">عادةً كل الأجهزة مدعومة.<small>Typically, all devices are supported.</small></div>
+      <div class="k">المكونات</div>
+      <div class="s">3 مكونات أساسية: المفهرس (Indexer)، والزاحف (Crawler)، وقاعدة البيانات (Database).<small>The Search Indexer, Crawler, and Database are the three essential components of a search engine.</small></div>
+      <div class="r">بيستخدم واجهة مستخدم رسومية (GUI) لتساعد المستخدم يكون عنده جلسة تفاعلية على الإنترنت.<small>A web browser uses a graphical user interface to help users have an interactive online session on the Internet.</small></div>
+      <div class="k">قاعدة البيانات</div>
+      <div class="s">إله قاعدة بيانات خاصة فيه.<small>A search engine contains its own database.</small></div>
+      <div class="r">ما بيحتاج قاعدة بيانات. فيه بس ذاكرة مؤقتة (Cache) بتخزّن الكوكيز وسجل التصفح لحتى نحذفهم.<small>No database is required in Web browser. It contains only cache memory to store cookies as well as browsing history until we remove it from our system.</small></div>
+    </div>
+    <p class="cut">بالشرائح، عنوان صف «الهدف» وأول جملته مقصوصين. كتبنا معناه الكامل حسب النسخة المعروفة من هالجدول.</p>
+
+    <p class="pair-t">تمرين: محرك بحث ولا متصفح؟</p>
+    <p class="tip">اضغط على كل اسم لتعرف</p>
+    <div class="cls" id="sevb"></div>
+
+    <p class="so"><b>نستنتج:</b> المتصفح هو البرنامج اللي بتفتح فيه الصفحات، ومحرك البحث هو الموقع اللي بيلاقيلك هالصفحات. وبيشتغلوا مع بعض: بتفتح المتصفح، وجوّاته بتستخدم محرك البحث.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">نظم البحث المؤسسية</p>
+    <p class="quote">تستخدم داخل المنظمات لمساعدة الموظفين في العثور على الوثائق والبريد الإلكتروني والموارد الداخلية الأخرى.</p>
+    <p class="note"><b>ليش هدول نظم بحث؟</b> كل واحد منهن بيخزّن معلومات كتير جوّا المؤسسة، والموظف بيحتاج يدوّر فيها كل يوم: زبون معيّن، موظف معيّن، مادة بالمخزن، مشروع...</p>
+
+    <p class="pair-t">أمثلة عليها:</p>
+    <ul class="acr">
+      <li><b>CRM</b>إدارة العلاقات مع العملاء</li>
+      <li><b>ERP</b>تخطيط موارد المؤسسات</li>
+      <li><b>PMIS</b>إدارة المشاريع</li>
+      <li><b>EBM</b>إدارة الأعمال الإلكترونية</li>
+      <li><b>Big Data</b>معالجة البيانات الضخمة</li>
+      <li><b>EHS</b>الخدمات الصحية الإلكترونية</li>
+    </ul>
+
+    <p class="pair-t">7 أنظمة بالتفصيل، ولتحفظها قسّمها حسب الشي اللي بتديره:</p>
+    <div class="grp">
+      <div><b>الناس</b>العملاء (CRM)<br>الموظفين (HRMS)</div>
+      <div><b>الأشياء</b>المخزون</div>
+      <div><b>الشغل</b>العمليات (ERP)<br>الجودة (QMS)<br>المشاريع (PMS)</div>
+      <div><b>المعرفة</b>المعرفة (KMS)</div>
+    </div>
+    <p class="tip">اضغط على كل نظام لتعرف شرحه</p>
+    <div class="parts" id="ent"></div>
+    <p class="cut" style="margin-top:14px">ملاحظة: الدكتور سمّى ERP مرة «تخطيط موارد المؤسسات» ومرة «إدارة العمليات»، وسمّى إدارة المشاريع مرة PMIS ومرة PMS. هنّ نفس الشي.</p>
+  </div>
+</section>
+
 <script>
 {
   const parts = [
@@ -539,6 +633,74 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
       'أمين المكتبة بيلاحظ أي كتب الناس بتستعيرها كتير، فبيصير يرشّحها أول.')]
   ];
   group('comps', comps, 'x');
+
+  const typ = (doc, simple, ex) =>
+    `<blockquote>«${doc}»</blockquote><dl><div><dt>بالبسيط: </dt><dd>${simple}</dd></div><div><dt>مثال: </dt><dd>${ex}</dd></div></dl>`;
+  group('ktypes', [
+    ['محركات البحث على الويب', typ(
+      'مثل جوجل، بينغ، وياهو، التي تفهرس كميات هائلة من محتوى الويب.',
+      'بتبحث بالإنترنت كله. وكلمة «تفهرس» هي نفسها المكوّن الأول اللي حكينا عنه: بتقرأ صفحات الويب مسبقاً وبتنظّمها لحتى تلاقيها بسرعة.',
+      'Google، Bing، Yahoo.')],
+    ['نظم البحث المؤسسية', typ(
+      'تستخدم داخل المنظمات لمساعدة الموظفين في العثور على الوثائق والبريد الإلكتروني والموارد الداخلية الأخرى.',
+      'بتبحث جوّا مؤسسة وحدة بس (شركة، جامعة، مستشفى)، والمستخدمين هنّ موظفين المؤسسة. وبيدوّروا فيها على ملفات وإيميلات وأي شي داخلي.',
+      'موظف بشركة بيدوّر على عقد قديم أو إيميل من زبون. وإلها تفصيل أكتر تحت.')],
+    ['نظم البحث في التجارة الإلكترونية', typ(
+      'تساعد المستخدمين في العثور على المنتجات في المتاجر الإلكترونية، وغالبًا ما تتضمن فلاتر وتوصيات.',
+      'بتبحث بمنتجات متجر واحد. وفيها شغلتين مميزتين: <b>الفلاتر</b> (السعر، اللون، القياس) و<b>التوصيات</b> («منتجات قد تعجبك»).',
+      'خانة البحث بموقع Amazon أو أي متجر أونلاين.')],
+    ['نظم البحث الموزعة', typ(
+      'مثل الشبكات الاجتماعية.',
+      'المعلومات فيها مو بمكان واحد، هي موزّعة على أجهزة وخوادم كتير، وجاية من ملايين المستخدمين. والبحث بيصير على كل هالشبكة.',
+      'لما تدوّر على منشور أو شخص بـ Facebook أو X.')]
+  ], 't');
+
+  const sevb = [['Google', 1], ['Chrome', 0], ['Bing', 1], ['Firefox', 0], ['Yahoo', 1], ['Edge', 0], ['Safari', 0]];
+  const sv = document.getElementById('sevb');
+  sv.innerHTML = sevb.map(([w, q], i) =>
+    `<button type="button" id="v${i}" data-q="${q}" aria-pressed="false" style="direction:ltr">${w}<small style="direction:rtl">${q ? 'محرك بحث' : 'متصفح'}</small></button>`
+  ).join('');
+  sv.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', on);
+    b.classList.toggle(b.dataset.q === '1' ? 'q' : 'c', on);
+  });
+
+  const ent = (doc, simple, find) =>
+    `<blockquote>«${doc}»</blockquote><dl><div><dt>بالبسيط: </dt><dd>${simple}</dd></div><div><dt>شو بتدوّر فيه؟ </dt><dd>${find}</dd></div></dl>`;
+  const k = a => ` <span class="k2">${a}</span>`;
+  group('ent', [
+    ['نظام إدارة المخزون', ent(
+      'يستخدم هذا النظام لتتبع المواد والمنتجات في المخزون، وتحديد المستويات المثلى للمخزون وإعادة توزيع المواد حسب الحاجة.',
+      'بيعرف شو في بالمخزن وقديش، وبيحدد الكمية المناسبة من كل مادة، وبيوزّع المواد حسب الحاجة.',
+      'مادة معينة: قديش باقي منها، ووين موجودة.')],
+    ['نظام إدارة علاقات العملاء' + k('CRM'), ent(
+      'يساعد هذا النظام على تتبع وإدارة معلومات العملاء، مثل الاتصالات والمبيعات والخدمات، وتحسين تجربة العملاء وتعزيز الرضا.',
+      'بيجمع كل شي عن الزباين: مين حكى معهم، شو اشتروا، وشو الخدمات اللي أخدوها. والهدف إن الزبون يكون مبسوط.',
+      'زبون معيّن وكل تاريخه مع الشركة.')],
+    ['نظام إدارة الموارد البشرية' + k('HRMS'), ent(
+      'يستخدم هذا النظام لتتبع معلومات الموظفين، مثل الرواتب والتوظيف والتدريب والتقييم، وتسهيل عمليات إدارة الموارد البشرية.',
+      'متل CRM بس للموظفين بدل الزباين: رواتبهم، توظيفهم، تدريبهم، وتقييمهم.',
+      'موظف معيّن، أو كل الموظفين اللي أخدوا دورة معينة.')],
+    ['نظام إدارة العمليات' + k('ERP'), ent(
+      'يتيح هذا النظام للشركات تكامل وإدارة مختلف العمليات التجارية، مثل المشتريات والمبيعات والحسابات وسلسلة التوريد، وتحسين كفاءة العمليات.',
+      'بيجمع كل عمليات الشركة بنظام واحد بدل ما يكون كل قسم بنظام لحاله. كلمة «تكامل» هي المفتاح.',
+      'فاتورة شراء، عملية بيع، حساب، أو شحنة بسلسلة التوريد.')],
+    ['نظام إدارة الجودة' + k('QMS'), ent(
+      'يستخدم هذا النظام لتوثيق ومراقبة وتحسين إجراءات الجودة في المؤسسة، وضمان الامتثال للمعايير وتحقيق الجودة المستهدفة.',
+      'بيوثّق إجراءات الجودة وبيراقبها وبيحسّنها، لحتى يتأكد إن المؤسسة ماشية حسب المعايير.',
+      'إجراء جودة معيّن، أو تقرير مراقبة.')],
+    ['نظام إدارة المشاريع' + k('PMS'), ent(
+      'يستخدم هذا النظام لتخطيط وتنسيق وتتبع مشاريع المؤسسة، وتحسين إدارة المشاريع وتنفيذها وتقييم الأداء.',
+      'بيخطط للمشاريع وبينسّق بين الفريق وبيتابع شو صار فيها، وبيقيّم الأداء.',
+      'مشروع معيّن، مهمة، أو مين مسؤول عن شي.')],
+    ['نظام إدارة المعرفة' + k('KMS'), ent(
+      'يستخدم هذا النظام لجمع وتنظيم ومشاركة المعرفة والخبرات داخل المؤسسة، وتحسين عمليات اتخاذ القرار والابتكار.',
+      'بيجمع خبرات الموظفين ومعرفتهم بمكان واحد، لحتى ما تضيع وتستفيد منها كل المؤسسة. ولاحظ إنه بيرجعنا لفكرة إن المعلومات أساس «اتخاذ القرار».',
+      'حل مشكلة صارت قبل، أو دليل لطريقة شغل.')]
+  ], 'e');
 
   const words = [
     ['العمر', 1, 'رقم، وفيك تاخد متوسط الأعمار'],
