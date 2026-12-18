@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظم البحث عن المعلومات - المحاضرة الرابعة</title>
+<meta name="claude:search" content="موقع دراسة تفاعلي للمحاضرة الرابعة من مادة نظم البحث عن المعلومات: زواحف الويب، خوارزمية الزحف، قراءة الرابط، بحث الاتساع BFS مع محاكاة لكود بايثون، وملف robots.txt. صفحة عربية فيها رسومات بأسهم وأزرار شرح.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181c);--ink:light-dark(#1a1817,#f2f2f2);--teal:light-dark(#0d7680,#4fc3cc);--line:light-dark(#e3e3e3,#33363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.title{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:24px 16px;text-align:center}
+.title h1{margin:0;font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.15}
+.title .sep{width:2px;align-self:stretch;background:var(--line)}
+.title p{margin:0;font-size:clamp(20px,3.4vw,28px);font-weight:600;line-height:1.4}
+.title p b{display:block;color:var(--teal);font-weight:800}
+@media(max-width:640px){.title .sep{display:none}.title{flex-direction:column}}
+
+
+.sec{max-width:820px;margin:0 auto;padding:140px 20px 80px}
+.sec h2{margin:0 0 36px;font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--teal);text-align:center}
+.idea{margin:0 0 28px}
+.idea p{margin:0 0 14px;font-size:clamp(19px,2.6vw,22px);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none}
+.two li{padding:20px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:var(--teal)}
+.so{margin:0;padding:18px 20px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:clamp(18px,2.4vw,21px);font-weight:600}
+.so b{color:var(--teal)}
+
+
+  .def{margin:90px 0 0}
+  .quote{margin:0 0 26px;padding:22px;border:2px solid var(--line);border-radius:12px;font-size:clamp(20px,2.8vw,24px);font-weight:800;line-height:1.7}
+  .lead{margin:0 0 6px;font-size:20px;font-weight:700}
+  .tip{margin:0 0 16px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .parts{display:grid;gap:12px}
+  .part button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:12px 18px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 19px Cairo,sans-serif;text-align:start;cursor:pointer}
+  .part button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-size:16px}
+  .part button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .part button[aria-expanded=true]{background:var(--teal);color:#fff}
+  .part button[aria-expanded=true] span{background:#fff;color:var(--teal)}
+  .part>div{display:none;margin:8px 0 4px;padding:14px 18px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:18px;font-weight:600}
+  .part>div.open{display:block}
+  .cycle-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal);text-align:center}
+  .cycle{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+  .cycle li{flex:1;display:grid;place-items:center;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+  .cycle li.arr{flex:none;align-self:center;padding:0;border:0;font-size:26px;color:var(--teal)}
+  @media(max-width:600px){.cycle{flex-direction:column}.cycle li.arr{transform:rotate(-90deg)}}
+  
+
+  .goal{margin:90px 0 0}
+  .rel{color:var(--claret,#990f3d);font-weight:900}
+  :root{--claret:light-dark(#990f3d,#ff6f9b)}
+  .gl{display:grid;gap:10px;margin:0 0 18px;padding:18px 20px;border:2px solid var(--teal);border-radius:12px}
+  .gl p{margin:0;font-size:clamp(19px,2.6vw,22px);font-weight:700}
+  .gl b{color:var(--teal);font-weight:800}
+  .note{margin:0 0 30px;font-size:17px;font-weight:600}
+  .note b{color:var(--claret)}
+  
+
+  .kinds{margin:90px 0 0}
+  .sub2{margin:-8px 0 26px;font-size:18px;font-weight:600}
+  .part dl{margin:0;display:grid;gap:6px}
+  .part dt{display:inline;font-weight:800;color:var(--teal)}
+  .part dd{display:inline;margin:0}
+  .scope-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal)}
+  .bars{display:grid;gap:12px;margin:0 0 30px}
+  .bar{display:grid;gap:4px}
+  .bar div{height:30px;border-radius:8px;background:var(--teal)}
+  .bar p{margin:0;font-size:18px;font-weight:700}
+  .bar p b{font-weight:800}
+  
+
+  .jobs{margin:90px 0 0}
+  .jobs .cycle{margin-bottom:30px}
+  .jobs .note{margin:24px 0}
+  
+
+  .minute{margin:90px 0 0;text-align:center}
+  .minute h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px);font-weight:800}
+  .minute .yr{margin:0 0 26px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .big{margin:0 0 22px;padding:26px 16px;border:3px solid var(--teal);border-radius:14px}
+  .big b{display:block;font-size:clamp(44px,9vw,72px);font-weight:900;line-height:1.1;color:var(--teal)}
+  .big span{font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .smalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}
+  .smalls li{padding:16px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+  .smalls b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--teal)}
+  @media(max-width:600px){.smalls{grid-template-columns:minmax(0,1fr)}}
+  .minute .so{text-align:start}
+  
+
+  .vs{margin:90px 0 0}
+  .vs h3{margin:0 0 24px;font-size:clamp(22px,3.4vw,28px);font-weight:800;text-align:center}
+  .vs h3 .s{color:var(--teal)}.vs h3 .r{color:var(--claret)}
+  .rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+  .rule p{margin:0;padding:22px 14px;border-radius:14px;color:#fff;text-align:center;font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .rule p b{display:block;font-size:clamp(24px,3.6vw,30px);font-weight:900}
+  .rule .s{background:var(--teal)}.rule .r{background:var(--claret)}
+  .cmp{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 34px}
+  .cmp div{padding:12px 14px;border-radius:10px;font-size:17px;font-weight:600}
+  .cmp .h{color:#fff;font-weight:800;text-align:center}
+  .cmp .k{display:grid;place-items:center;background:light-dark(#f0f1f2,#24272c);font-weight:800}
+  .cmp .s{border:2px solid var(--teal)}.cmp .r{border:2px solid var(--claret)}
+  .cmp .h.s{background:var(--teal)}.cmp .h.r{background:var(--claret)}
+  .cmp .blank{padding:0}
+  @media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .k{grid-column:1/-1;margin-top:6px}.cmp .blank{display:none}}
+  .demo{margin:0 0 30px;padding:20px;border:2px solid var(--line);border-radius:14px}
+  .bar-s{display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid var(--teal);border-radius:999px;font-size:18px;font-weight:600}
+  .bar-s svg{flex:none;width:22px;height:22px;color:var(--teal)}
+  .bar-s span{flex:1}
+  .demo small{display:block;margin:6px 0 14px;color:var(--teal);font-size:15px;font-weight:700;text-align:center}
+  .reveal{display:block;margin:0 auto;min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .reveal:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+  .reveal[aria-expanded=true]{background:var(--claret);color:#fff}
+  .back{display:none;margin:14px 0 0;padding:18px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+  .back.open{display:block}
+  .back p{margin:0 0 10px;font-size:17px;font-weight:700}
+  .back ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+  .back li{padding:6px 16px;border-radius:999px;background:#fff;color:var(--claret,#990f3d);font-size:18px;font-weight:800}
+  
+
+.sec2{padding-top:200px}
+.blk{margin:90px 0 0}
+.blk:first-of-type{margin-top:0}
+.h3{margin:0 0 22px;font-size:clamp(24px,3.6vw,30px);font-weight:800;color:var(--teal)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.duo>div{padding:18px;border:2px solid var(--teal);border-radius:12px}
+.duo b{display:block;margin:0 0 4px;font-size:21px;font-weight:800;color:var(--teal)}
+.duo p{margin:0;font-size:17px;font-weight:600}
+.duo .r{border-color:var(--claret)}.duo .r b{color:var(--claret)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.ask{margin:26px 0 0;padding:24px 16px;border:3px dashed var(--claret);border-radius:14px;text-align:center}
+.ask b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--claret)}
+.ask span{font-size:16px;font-weight:600}
+.hl{color:var(--claret);font-weight:900}
+.side{margin:-12px 0 26px;font-size:17px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.three li{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+.three small{display:block;font-size:14px;font-weight:600}
+.pair-t{margin:30px 0 12px;font-size:20px;font-weight:800}
+.ex{display:block;margin-top:8px;font-size:15px;font-weight:600;opacity:.85}
+.cls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.cls button{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 17px Cairo,sans-serif;cursor:pointer;text-align:start}
+.cls button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cls button small{display:none;font-size:15px;font-weight:600}
+.cls button.q{border-color:var(--teal);background:var(--teal);color:#fff}
+.cls button.c{border-color:var(--claret);background:var(--claret);color:#fff}
+.cls button.q small,.cls button.c small{display:block}
+.stu{width:100%;margin:0 0 8px;border-collapse:separate;border-spacing:6px;font-size:17px;text-align:center}
+.stu th{padding:8px;border-radius:8px;color:#fff;font-weight:800}
+.stu th small{display:block;font-size:14px;font-weight:600}
+.stu th.n{background:var(--claret)}.stu th.g{background:var(--teal)}
+.stu td{padding:8px;border:2px solid var(--line);border-radius:8px;font-weight:600}
+.mini{margin:0 0 10px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.eq{margin:26px 0 0;padding:26px 14px;border-radius:14px;background:var(--teal);color:#fff;text-align:center;font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.5}
+.eq span{color:light-dark(#ffe3dc,#ffd0dd)}
+
+
+  .flow{display:grid;gap:10px}
+  .st{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+  .st>b{display:grid;place-items:center;min-height:56px;border-radius:10px;background:var(--teal);color:#fff;font-size:18px;font-weight:800;text-align:center}
+  .st>div{padding:14px 16px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700}
+  .raw{direction:ltr;text-align:left;font-size:clamp(17px,2.6vw,21px)!important;letter-spacing:.02em}
+  .st.off{display:none}
+  .st.info>b{background:var(--claret)}
+  .st.info>div{border-color:var(--claret)}
+  .big2{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--claret);line-height:1.2}
+  .calc{display:block;margin-top:6px;font-size:15px;font-weight:600;opacity:.85}
+  .go2{justify-self:center;min-height:48px;padding:0 26px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--teal);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .go2:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .go2.red{border-color:var(--claret);color:var(--claret)}
+  .go2[hidden]{display:none}
+  .down2{justify-self:center;color:var(--teal);font-size:24px;font-weight:800;line-height:1}
+  .down2[hidden]{display:none}
+  @media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}.st>b{min-height:40px}}
+  .again{justify-self:center;border:0;background:none;color:var(--teal);font:700 16px Cairo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+  .again[hidden]{display:none}
+  
+
+.phases{display:grid;grid-template-columns:1fr 4fr 1fr;gap:10px;margin:0 0 12px}
+.ph{display:grid;gap:8px;align-content:start}
+.ph>p{margin:0;padding:6px;border-radius:8px;background:light-dark(#f0f1f2,#24272c);text-align:center;font-size:15px;font-weight:800}
+.ph ol{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.ph li{flex:1 1 6em;padding:10px 6px;border:2px solid var(--teal);border-radius:10px;text-align:center;font-size:16px;font-weight:800}
+.ph li span{display:block;color:var(--teal);font-size:14px}
+@media(max-width:700px){.phases{grid-template-columns:minmax(0,1fr)}}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.where div{padding:14px 10px;border-radius:12px;color:#fff;text-align:center;font-size:16px;font-weight:700}
+.where b{display:block;font-size:19px;font-weight:900}
+.where .r{background:var(--claret)}.where .s{background:var(--teal)}.where .g{background:light-dark(#5b5f63,#4a4e55)}
+@media(max-width:600px){.where{grid-template-columns:minmax(0,1fr)}}
+.part blockquote{margin:0 0 10px;padding:10px 14px;border-radius:8px;background:var(--bg);font-weight:700}
+
+
+.cmp small{display:block;margin-top:6px;direction:ltr;text-align:left;font-size:13px;font-weight:500;opacity:.8}
+.cut{margin:-24px 0 30px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.acr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.acr li{padding:14px 10px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:15px;font-weight:700}
+.acr b{display:block;direction:ltr;font-size:22px;font-weight:900;color:var(--teal)}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.grp div{padding:14px 10px;border-radius:12px;background:light-dark(#eef7f8,#1d2a2d);text-align:center;font-size:15px;font-weight:700}
+.grp b{display:block;margin-bottom:4px;font-size:19px;font-weight:900;color:var(--teal)}
+@media(max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part .k2{display:inline-block;direction:ltr;margin-inline-start:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:15px}
+.part button[aria-expanded=true] .k2{background:#fff;color:var(--teal)}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+
+
+.def2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.def2 div{padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+.def2 b{display:block;margin-bottom:6px;color:var(--teal);font-size:15px}
+@media(max-width:600px){.def2{grid-template-columns:minmax(0,1fr)}}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:0;list-style:none;direction:ltr}
+.logos li{padding:10px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:800}
+.logos li.d{border-color:var(--teal);color:var(--teal)}
+.dg{margin:0 0 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.dg.scroll{overflow-x:auto}
+.dg svg{display:block;width:100%;height:auto;direction:ltr;font-family:Cairo,sans-serif}
+.dg.scroll svg{min-width:760px}
+.dg .band{fill:light-dark(#f6f7f8,#1c1f23);stroke:light-dark(#c9ccd0,#3a3e45);stroke-dasharray:8 6;stroke-width:2}
+.dg .bandt{fill:light-dark(#5b5f63,#a9adb3);font-size:17px;font-weight:800}
+.dg .nd{cursor:pointer}
+.dg .nd .sh{fill:var(--bg);stroke:var(--teal);stroke-width:2.5}
+.dg .nd .sh2{fill:var(--bg);stroke:var(--teal);stroke-width:2;opacity:.7}
+.dg .nd .en{fill:var(--ink);font-size:17px;font-weight:800}
+.dg .nd .ar{fill:light-dark(#5b5f63,#a9adb3);font-size:14px;font-weight:600}
+.dg .nd .num{fill:var(--teal)}.dg .nd .numt{fill:#fff;font-size:14px;font-weight:800}
+.dg .nd.on .sh,.dg .nd.on .sh2{fill:var(--claret);stroke:var(--claret)}
+.dg .nd.on .en,.dg .nd.on .ar{fill:#fff}
+.dg .nd.on .num{fill:#fff}.dg .nd.on .numt{fill:var(--claret)}
+.dg .nd.done .sh{fill:light-dark(#e3f1f2,#1d2a2d)}
+.dg .nd:focus-visible .sh{stroke-width:5}
+.dg .ed{stroke-width:2.5;fill:none;transition:opacity .3s,stroke-width .3s}
+.dg .ed.i{stroke:var(--teal)}.dg .ed.q{stroke:var(--claret)}
+.dg .mki{fill:var(--teal)}.dg .mkq{fill:var(--claret)}
+.dg .edl{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.dg .edl.i{fill:var(--teal)}.dg .edl.q{fill:var(--claret)}
+.dg.sel .ed{opacity:.18}.dg.sel .edl{opacity:.25}
+.dg.sel .ed.on{opacity:1;stroke-width:4.5}.dg.sel .edl.on{opacity:1}
+.dg.sel .ed.done{opacity:.6}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;font-size:15px;font-weight:700}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{display:inline-block;width:30px;height:4px;border-radius:2px}
+.swipe{display:none;margin:0 0 8px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+@media(max-width:820px){.swipe{display:block}}
+.stepbox{min-height:110px;margin:0 0 12px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:18px;font-weight:600}
+.stepbox>b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
+.ctr{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.ctr button{min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 17px Cairo,sans-serif;cursor:pointer}
+.ctr button.main{background:var(--claret);color:#fff}
+.ctr button:disabled{opacity:.4;cursor:default}
+.ctr button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.map2 .k{direction:ltr}
+.path{display:grid;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.path li{padding:12px 16px;border:2px solid var(--line);border-radius:10px;font-size:17px;font-weight:600}
+.path b{color:var(--teal)}
+.path code{direction:ltr;unicode-bidi:isolate;font:700 15px Cairo,sans-serif;color:var(--claret)}
+
+.sec{padding-top:140px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.five li{padding:16px 6px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.five b{display:block;font-size:19px;font-weight:800;color:var(--teal)}
+.five small{font-size:14px;font-weight:600}
+@media(max-width:700px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shift{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.shift>div{flex:1;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.shift>div.r{border-color:var(--claret);background:var(--claret);color:#fff}
+.shift small{display:block;font-size:14px;font-weight:700;opacity:.8}
+.shift b{font-size:clamp(19px,2.8vw,24px);font-weight:900}
+.shift>span{font-size:28px;font-weight:900;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chips button{min-height:48px;padding:8px 16px;border:2px solid var(--claret);border-radius:999px;background:var(--bg);color:var(--claret);font:700 16px Cairo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--claret);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+#semq button{direction:ltr}
+.nlu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.nlu[hidden]{display:none}
+.nlu>div{padding:16px 10px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+.nlu small{display:block;font-size:14px;font-weight:700;opacity:.85}
+.nlu b{font-size:24px;font-weight:900}
+.nlu .ex{display:block;margin-top:4px;font-size:14px;font-weight:600}
+@media(max-width:600px){.nlu{grid-template-columns:minmax(0,1fr)}}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.ops>div{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:17px;font-weight:700}
+.ops b{display:block;direction:ltr;font-size:26px;font-weight:900;color:var(--teal)}
+.ops span{display:block;font-size:15px;opacity:.8}
+.ops small{display:block;font-size:14px;font-weight:600;opacity:.8}
+.nest{margin:0 0 20px;padding:14px;border:3px solid var(--teal);border-radius:16px}
+.nest>span{display:block;margin:0 0 10px;font-size:18px;font-weight:800;color:var(--teal)}
+.nest>div{margin:0 auto;max-width:360px;padding:16px;border-radius:12px;background:var(--claret);color:#fff;text-align:center;font-size:19px;font-weight:800}
+.nest small{display:block;font-size:14px;font-weight:600}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.qt{display:grid;gap:10px;margin:0 0 24px}
+.qt>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 16px;border:2px solid var(--line);border-radius:12px}
+.qt p{margin:0;font-size:17px;font-weight:700}
+code{direction:ltr;unicode-bidi:isolate;font:700 15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--claret)}
+.qt code{padding:4px 10px;border-radius:8px;background:light-dark(#fbeef2,#2c1d22)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px;direction:ltr}
+.cards>div{padding:12px 10px;border:2px solid #e8964a;border-radius:10px 10px 22px 10px;text-align:center;font-size:15px;line-height:1.5;transition:background .3s}
+.cards b{display:block;margin-bottom:4px;font-size:15px;text-decoration:underline}
+.cards>div.hit{background:#ffe34d;border-color:#1a1817;color:#1a1817}
+.cards mark{background:none;color:var(--claret);font-weight:900}
+.cards>div.hit mark{color:#990f3d}
+.cards>div.dim{opacity:.45}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mx{width:100%;min-width:560px;border-collapse:collapse;margin:0 0 10px;font-size:15px;text-align:center;direction:ltr}
+.mx th,.mx td{padding:7px 6px;border:1px solid var(--line)}
+.mx thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800;font-size:14px}
+.mx tbody th{background:light-dark(#e3f1f2,#1d2a2d);font-weight:800;text-align:left}
+.mx td.one{font-weight:900;color:var(--teal)}
+.mx tr.sel th,.mx tr.sel td{outline:3px solid var(--claret);outline-offset:-3px}
+.mx tr.res td,.mx tr.res th{background:var(--claret);color:#fff;font-weight:900}
+.mx td.hitc{background:#ffe34d;color:#1a1817}
+.qb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qb label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.qb select{min-height:48px;padding:6px 10px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px Cairo,sans-serif;direction:ltr}
+.qb select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.qb{grid-template-columns:minmax(0,1fr)}}
+.calc2{min-height:90px;margin:0 0 14px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:17px;font-weight:600}
+.calc2 .line{display:block;margin:4px 0;direction:ltr;text-align:left;font:700 16px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.calc2 .line em{font-style:normal;color:var(--claret);font-weight:900}
+.formula{margin:0 0 18px;padding:18px;border-radius:12px;background:var(--teal);color:#fff;text-align:center;direction:ltr;font:700 clamp(20px,3.6vw,28px) "Times New Roman",serif}
+.vennw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin:0 0 24px}
+@media(max-width:800px){.vennw{grid-template-columns:minmax(0,1fr)}}
+.vennw .dg{margin:0}
+.dg .vc{fill:none;stroke:var(--ink);stroke-width:2}
+.dg .vf{fill:#8db734}
+.dg .vl{font-size:15px;font-weight:800;fill:var(--ink)}
+.dg .vk{font-size:20px;font-weight:900;fill:var(--ink)}
+.dg .vhl{fill:var(--claret);opacity:0;transition:opacity .3s}
+.dg .vhl.on{opacity:.55}
+.tt{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.tt th,.tt td{padding:6px;border:1px solid var(--line)}
+.tt thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800}
+.tt tbody tr{cursor:pointer}
+.tt tbody tr:focus-visible{outline:3px solid var(--claret);outline-offset:-3px}
+.tt tr.y td:last-child{background:#8db734;color:#fff;font-weight:900}
+.tt tr.on td{background:light-dark(#fbeef2,#2c1d22)}
+.tt tr.on.y td:last-child{background:#8db734}
+.tt .why{text-align:left;direction:ltr;font:600 14px ui-monospace,Menlo,monospace;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;direction:ltr;font-size:18px;font-weight:700}
+.sim>div{padding-left:14px;border-left:3px solid var(--claret)}
+.sim p{margin:4px 0}
+.sim b{color:var(--claret);font-size:22px}
+.sim small{display:block;direction:rtl;text-align:left;font-size:14px;font-weight:600;opacity:.8}
+.given{margin:0 0 16px;padding:16px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:700}
+.given p{margin:4px 0}
+.steps2{display:grid;gap:10px;margin:0 0 20px;padding-inline-start:24px;font-size:17px;font-weight:600}
+.steps2 code{display:inline-block;margin-top:4px;overflow-wrap:anywhere}
+.dchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dchk>div{display:grid;gap:8px}
+.dchk button{min-height:56px;padding:8px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px Cairo,sans-serif;cursor:pointer}
+.dchk button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dchk button small{display:block;direction:ltr;font:700 15px ui-monospace,Menlo,monospace;color:var(--teal)}
+.dchk .ok button{border-color:#5c8a1c;background:#8db734;color:#fff}.dchk .ok button small{color:#fff}
+.dchk .no button{border-color:var(--claret);background:var(--claret);color:#fff}.dchk .no button small{color:#fff}
+.dchk .why{font-size:15px;font-weight:600}
+.dchk .why[hidden]{display:none}
+@media(max-width:600px){.dchk{grid-template-columns:minmax(0,1fr)}}
+.quiz{margin:0 0 20px;padding:16px 18px;border:2px solid var(--line);border-radius:14px}
+.quiz>p{margin:0 0 10px;font-size:17px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.opts button{min-height:48px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:800 18px Cairo,sans-serif;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.opts button.ok{background:#8db734;border-color:#5c8a1c;color:#fff}
+.opts button.no{background:var(--claret);border-color:var(--claret);color:#fff}
+@media(max-width:500px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fb{margin-top:10px;font-size:17px;font-weight:600}
+.fb b{color:var(--claret)}
+#exm[hidden]{display:none}
+.space .wd{font-size:20px;font-weight:700}
+.space .pt{fill:var(--teal)}
+.space .cl{fill:none;stroke-width:2;stroke-dasharray:6 5}
+.space .cl.a{stroke:var(--teal)}.space .cl.b{stroke:#5c8a1c}
+.space .qp{fill:var(--claret);transition:transform .6s}
+.space .ql{font-size:15px;font-weight:900;fill:var(--claret)}
+.space .ax{stroke:var(--line);stroke-width:2}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+.part button bdi{direction:ltr;unicode-bidi:isolate}
+.cut{margin:8px 0 24px!important}
+.duo p b{display:inline;margin:0;font-size:inherit}
+.scroll{overflow-x:auto;max-width:100%}
+
+.mx th small{display:block;font-size:12px;color:var(--teal)}
+.ids{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none;direction:ltr}
+.ids li{display:flex;align-items:center;gap:6px;padding:6px 12px;border:2px solid var(--line);border-radius:999px;font-size:15px;font-weight:700}
+.ids b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:14px}
+.nums{display:grid;gap:10px;margin:0 0 14px;padding:0;list-style:none;counter-reset:n}
+.nums li{position:relative;padding:14px 18px 14px 18px;padding-inline-start:54px;border:2px solid var(--line);border-radius:12px;opacity:.45;counter-increment:n}
+.nums li::before{content:counter(n);position:absolute;inset-inline-start:14px;top:14px;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);font-weight:800}
+.nums li.on{opacity:1;border-color:var(--teal)}
+.nums li.on::before{background:var(--teal);color:#fff}
+.nums p{margin:0;font-size:18px;font-weight:800}
+.nums span{display:block;margin-top:6px;font-size:16px;font-weight:600}
+.nums span b{color:var(--claret)}
+.ratio[hidden]{display:none}
+.rbar{height:44px;margin:0 0 10px;border-radius:10px;background:light-dark(#e6e8ea,#2a2d33);overflow:hidden;direction:ltr}
+.rbar span{display:block;height:100%;min-width:4px;background:var(--claret)}
+.rleg{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;font-weight:700}
+.rleg span{display:inline-flex;align-items:center;gap:8px}
+.rleg i{display:inline-block;width:16px;height:16px;border-radius:4px}
+.rleg .o{background:var(--claret)}.rleg .z{background:light-dark(#e6e8ea,#2a2d33);border:1px solid var(--line)}
+#mxw[hidden],#invw[hidden],#exI[hidden]{display:none}
+.inv{display:grid;gap:6px;margin:0 0 10px;direction:ltr;min-width:max-content}
+.inv .ih{display:grid;grid-template-columns:150px 40px auto;font-size:14px;font-weight:800;color:light-dark(#5b5f63,#a9adb3)}
+.inv .ir{display:grid;grid-template-columns:150px 40px auto;align-items:center}
+.inv .tm{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:40px;padding:4px 12px;border:2px solid var(--teal);border-radius:8px;background:light-dark(#e3f1f2,#1d2a2d);color:var(--ink);font:800 16px Cairo,sans-serif;text-align:left}
+.inv button.tm{cursor:pointer}
+.inv button.tm:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.inv .tm em{font-style:normal;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:14px}
+.inv .ar{text-align:center;font-size:22px;font-weight:900;color:var(--teal)}
+.pl{display:flex;flex-wrap:nowrap;gap:0;margin:0;padding:0;list-style:none;direction:ltr}
+.pl li{display:grid;place-items:center;min-width:44px;min-height:40px;padding:0 8px;border:2px solid var(--claret);margin-inline-end:-2px;font-size:16px;font-weight:800;background:var(--bg)}
+.chain .pl,.trace .pl,.res .pl{gap:22px}
+.chain .pl li,.trace .pl li,.res .pl li{position:relative;margin:0}
+.chain .pl li+li::before,.trace .pl li+li::before,.res .pl li+li::before{content:"→";position:absolute;left:-19px;top:50%;transform:translateY(-50%);color:var(--ink);font-size:15px;font-weight:900}
+.pl li.hit{background:#ffe34d;color:#1a1817}
+.inv .ir.sel .tm{background:var(--claret);border-color:var(--claret);color:#fff}
+.inv .ir.sel .pl li{background:var(--claret);color:#fff}
+.inv.small .tm{font-size:14px;min-height:34px}
+.inv.small .pl li{min-width:36px;min-height:34px;font-size:14px}
+.invleg{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 14px;font-size:15px;font-weight:700}
+.invleg span{display:inline-flex;align-items:center;gap:8px}
+.invleg i{display:inline-block;width:18px;height:18px;border-radius:4px;border:2px solid}
+.invleg .v{border-color:var(--teal);background:light-dark(#e3f1f2,#1d2a2d)}.invleg .p{border-color:var(--claret)}
+.docs2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px;direction:ltr}
+.docs2>div{padding:14px 16px;border:2px solid #4a72b0;border-radius:8px;background:light-dark(#dbe6f5,#1d2533);font-size:18px;font-weight:600;line-height:1.6}
+.docs2 b{display:block;margin-bottom:4px}
+@media(max-width:600px){.docs2{grid-template-columns:minmax(0,1fr)}}
+.bview{margin:0 0 10px}
+.tl{columns:3 170px;column-gap:16px;margin:0;padding:0;list-style:none;direction:ltr}
+.tl li{display:grid;grid-template-columns:1fr 50px;break-inside:avoid;padding:4px 10px;border-bottom:1px solid var(--line);font-size:15px}
+.tl.w3 li{grid-template-columns:1fr 50px 70px}
+.tl li span{text-align:right}
+.tl li.hd{color:var(--claret);font-weight:800;column-span:all;border-bottom:2px solid var(--claret)}
+.tl li.hl{background:#ffe34d;color:#1a1817}
+.tin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.tin label{display:grid;gap:4px;font-weight:800;direction:ltr;text-align:left}
+.tin textarea{width:100%;padding:10px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:600 16px Cairo,sans-serif;resize:vertical}
+@media(max-width:600px){.tin{grid-template-columns:minmax(0,1fr)}}
+.isect{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 20px;direction:ltr}
+.isect .bigarr{padding-left:60px}
+.bigarr{font-size:44px;font-weight:900;color:var(--claret)}
+.res{display:grid;justify-items:center;gap:4px;font-weight:800}
+.algo{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0 0 20px}
+.algo pre{margin:0;padding:14px 10px;border:3px solid var(--claret);border-radius:10px;overflow-x:auto;font:600 15px/1.9 ui-monospace,Menlo,Consolas,monospace}
+.algo pre span{display:block;padding:0 8px;border-radius:6px;white-space:pre}
+.algo pre i{display:inline-block;width:2.2em;font-style:normal;color:light-dark(#5b5f63,#a9adb3)}
+.algo pre span.on{background:var(--claret);color:#fff}
+.algo pre span.on i{color:#fff}
+.trace{display:grid;gap:10px;margin:0 0 12px;direction:ltr;min-width:max-content}
+.trace .tr{display:grid;grid-template-columns:150px auto;align-items:center}
+.trace .tr>b{font-size:15px}
+.trace .pl li.past{opacity:.35}
+.trace .pl li.p1,.trace .pl li.p2{outline:4px solid var(--teal);outline-offset:2px;z-index:1}
+.trace .pl li.p2{outline-color:#e8964a}
+.trace .pl li.nil{border-style:dashed;font-size:13px;color:light-dark(#5b5f63,#a9adb3)}
+.trace .pl li.empty{border-style:dashed}
+.opts.col{grid-template-columns:minmax(0,1fr)}
+.opts.col button{text-align:left;padding:0 16px}
+.scroll{direction:ltr}
+.scroll>.mx{direction:ltr}
+.tlh{margin:0 0 6px;font-size:15px;font-weight:700}
+.tlh b{color:var(--claret)}
+
+.w3c{padding:16px 10px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:15px;font-weight:600}
+.w3c b{display:block;font-size:20px;font-weight:800;color:var(--teal)}
+div.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 24px}
+@media(max-width:600px){div.three{grid-template-columns:minmax(0,1fr)}}
+.names{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 24px;padding:0;list-style:none}
+.names li{padding:8px 16px;border-radius:999px;background:var(--teal);color:#fff;font-weight:700}
+.names li:first-child{background:var(--claret)}
+.bul{margin:0 0 20px;padding-inline-start:22px;font-size:18px;font-weight:700;line-height:1.8}
+.bul ul{font-size:17px;font-weight:600}
+.urlbar{display:flex;align-items:center;flex-wrap:wrap;gap:0;margin:0 0 8px;padding:14px 18px;border:3px solid var(--ink);border-radius:999px;background:light-dark(#f0f1f2,#24272c)}
+.urlbar button{min-height:48px;padding:0 2px;border:0;border-bottom:4px solid transparent;background:none;font:800 clamp(17px,3.4vw,26px) Cairo,sans-serif;cursor:pointer}
+.urlbar button.on{border-bottom-color:currentColor;background:light-dark(#fff,#16181c)}
+.urlbar button:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+.urlbar .mag{margin-left:auto;padding-left:14px;border-left:3px solid var(--ink);font-size:24px}
+.u0{color:#d6332e!important}.u1{color:#1f4fa0!important}.u2{color:#1d9b54!important}.u3{color:#e8862a!important}
+:root[data-theme=dark] .u1,.dark .u1{color:#7aa7ff!important}
+@media(prefers-color-scheme:dark){.u1{color:#7aa7ff!important}}
+.ulab{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0 0 14px;padding:0 18px;font-size:15px;font-weight:800}
+.stepbox ul{margin:6px 0;padding-inline-start:20px}
+.stepbox>div p{margin:6px 0}
+.leg .dot{width:16px;height:16px;border-radius:50%;border:2px solid #1a1817}
+.dot.r,.ccn.r{fill:#e11d2e;background:#e11d2e}.dot.g,.ccn.g{fill:#1fb58a;background:#1fb58a}.dot.b,.ccn.b{fill:#2b2fbf;background:#2b2fbf}.dot.w,.ccn.w{fill:#fff;background:#fff}
+.ccn{stroke:#1a1817;stroke-width:3;transition:opacity .3s}
+.ccn.off{opacity:.22}
+.cce{stroke:var(--ink);stroke-width:2.5;opacity:.35;transition:opacity .3s,stroke .3s}
+.cce.on{opacity:1;stroke:var(--claret);stroke-width:3.5}
+.ccmk{fill:var(--ink)}
+.pyw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin:0 0 12px;align-items:start}
+@media(max-width:860px){.pyw{grid-template-columns:minmax(0,1fr)}}
+.py{margin:0 0 12px;max-height:440px;overflow:auto;padding:12px 8px;border:2px solid var(--line);border-radius:10px;background:light-dark(#f6f7f8,#1c1f23);font:600 13.5px/1.75 ui-monospace,Menlo,Consolas,monospace}
+.py.static{max-height:none}
+.py span{display:block;padding:0 8px;border-radius:6px;white-space:pre}
+.py i{display:inline-block;width:2.4em;font-style:normal;color:light-dark(#8a8f95,#6b7078);user-select:none}
+.py span.on{background:var(--claret);color:#fff}.py span.on i{color:#fff}
+.py span.box{background:light-dark(#fff0e8,#2c221c);box-shadow:inset 3px 0 0 #e8582a}
+.qbox{margin:0 0 10px;padding:10px 12px;border:2px solid var(--teal);border-radius:10px}
+.qbox>b{display:block;margin-bottom:6px;font-size:15px}
+.qbox ol{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.qbox li{padding:4px 10px;border-radius:8px;background:var(--teal);color:#fff;font:700 14px Cairo,sans-serif}
+.qbox li.e{background:none;color:light-dark(#5b5f63,#a9adb3);border:1px dashed var(--line)}
+.qbox small{display:block;margin-top:6px;font-size:13px;color:light-dark(#5b5f63,#a9adb3)}
+.qbox.out{border-color:var(--claret)}
+.qbox.out pre{margin:0;white-space:pre-wrap;font:600 13px/1.6 ui-monospace,Menlo,monospace}
+.robo{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;align-items:start}
+@media(max-width:760px){.robo{grid-template-columns:minmax(0,1fr)}}
+.file{padding:10px;border:2px solid var(--line);border-radius:10px;background:light-dark(#fff,#1c1f23);overflow-x:auto}
+.file button{display:block;width:100%;min-height:30px;padding:2px 8px;border:0;border-radius:6px;background:none;color:var(--ink);text-align:left;font:600 13.5px ui-monospace,Menlo,monospace;cursor:pointer;white-space:nowrap}
+.file button:hover{background:light-dark(#eef7f8,#1d2a2d)}
+.file button.on{background:var(--claret);color:#fff}
+.file button:focus-visible{outline:2px solid var(--teal)}
+.file .gap{display:block;height:12px}
+.gbot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.gbot>div{display:grid;align-content:start;gap:6px;padding:14px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.gbot>div.r{border-color:#5c8a1c}.gbot>div.g{border-color:var(--claret)}
+.gbot .q{padding:6px;border-radius:8px;background:light-dark(#f0f1f2,#24272c);font-weight:800}
+.gbot .a{font-size:22px;font-weight:900;color:var(--teal)}
+.gbot b{font-size:18px;color:var(--teal)}.gbot .r b{color:#5c8a1c}.gbot .g b{color:var(--claret)}
+.gbot p{margin:0;font-size:15px;font-weight:600;text-align:start}
+@media(max-width:700px){.gbot{grid-template-columns:minmax(0,1fr)}}
+.apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.apps>div{padding:16px;border:2px solid var(--teal);border-radius:12px}
+.apps b{display:block;margin-bottom:4px;font-size:20px;color:var(--teal)}
+.apps p{margin:0;font-size:16px;font-weight:600}
+@media(max-width:600px){.apps{grid-template-columns:minmax(0,1fr)}}
+.stepbox div ul{font-size:17px}
+
+</style>
+</head>
+<body>
+<section class="title">
+  <h1>نظم البحث عن المعلومات</h1>
+  <span class="sep" aria-hidden="true"></span>
+  <p><b>المحاضرة رقم 4</b>زواحف الويب</p>
+</section>
+
+<!-- ===================== مقدمة ===================== -->
+<section class="sec" id="intro">
+  <h2>مقدمة</h2>
+  <p class="h3">زواحف الويب <span dir="ltr">Web Crawling</span></p>
+  <p class="quote">هو بوت انترنت يقوم بتصفح الشبكة العالمية بطريقة منهجية وآلية ومنظمة.</p>
+  <div class="three" style="list-style:none;padding:0">
+    <div class="w3c"><b>بوت</b>برنامج بيشتغل لحاله (Robot)</div>
+    <div class="w3c"><b>آلية</b>بدون ما حدا يكبس أو يتدخل</div>
+    <div class="w3c"><b>منهجية ومنظمة</b>بخطوات محددة وبترتيب، مو عشوائي</div>
+  </div>
+  <p class="quote">هناك مصطلحات أخرى مثل النمل والمفهرس التلقائي، وعناكب الشبكة، أو آليات الشبكة.</p>
+  <ul class="names"><li>زواحف الويب</li><li>النمل</li><li>المفهرس التلقائي</li><li>عناكب الشبكة</li><li>آليات الشبكة</li></ul>
+  <p class="quote">هذه العملية تسمى الزحف على الشبكة أو العنكبة.</p>
+  <p class="note"><b>ربط مع المحاضرة الأولى:</b> هو نفسه مكوّن <b>الزواحف (Crawling)</b> بمحركات البحث، و<b>Spiders</b> و<b>Crawler</b> بالرسمتين. بهالمحاضرة رح نشوف كيف بيشتغل من جوّا.</p>
+</section>
+
+<!-- ===================== خوارزمية الزحف ===================== -->
+<section class="sec sec2" id="algo">
+  <h2>خوارزمية الزحف الأساسية</h2>
+
+  <div class="blk">
+    <ul class="bul">
+      <li>الانطلاق من مجموعة روابط بذور URL</li>
+      <li>إحضار وتحليل هذه البذور
+        <ul><li>استخراج الروابط الموجودة في الصفحات البذور</li><li>وضع هذه الروابط المستخرجة في رتل انتظار (FIFO)</li></ul>
+      </li>
+      <li>تكرار العملية مع جميع الروابط الموجودة في الرتل.</li>
+    </ul>
+    <div class="duo">
+      <div><b>البذور (Seeds)</b><p>أول روابط بيبلّش منها الزاحف، متل البذرة اللي منها بتطلع الشجرة كلها.</p></div>
+      <div class="r"><b>رتل انتظار FIFO</b><p><b>F</b>irst <b>I</b>n <b>F</b>irst <b>O</b>ut: «الداخل أولاً يخرج أولاً»، متل دور الفرن: اللي إجا أول بياخد أول.</p></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الخطوات الخمسة بالتفصيل</p>
+    <p class="tip">اضغط على كل خطوة لتعرف شرحها</p>
+    <div class="parts" id="steps5"></div>
+    <p class="pair-t">الحلقة بالرسمة</p>
+    <p class="tip">اضغط «الخطوة التالية» وتابع دورة الزاحف</p>
+    <div class="dg" id="loop"></div>
+    <div class="stepbox" id="sbl" aria-live="polite"></div>
+    <div class="ctr"><button type="button" id="lpv">الخطوة السابقة</button><button type="button" class="main" id="lnx">الخطوة التالية</button></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">قراءة الرابط <span dir="ltr">URL</span></p>
+    <p class="lead">الزاحف بيتعامل مع روابط طول الوقت، فلازم نعرف نقرأ الرابط. كل رابط مقسوم لأجزاء:</p>
+    <p class="tip">اضغط على أي جزء من الرابط لتعرف شو هو</p>
+    <div class="urlbar" id="url" dir="ltr">
+      <button type="button" data-k="0" class="u0">https://</button><button type="button" data-k="1" class="u1">www.example.com</button><button type="button" data-k="2" class="u2">/images/</button><button type="button" data-k="3" class="u3">photo.jpg</button>
+      <span class="mag" aria-hidden="true">⌕</span>
+    </div>
+    <div class="ulab" dir="ltr"><span class="u0">Protocol</span><span class="u1">Domain Name</span><span class="u2">Path</span><span class="u3">File Name</span></div>
+    <div class="stepbox" id="sbu" aria-live="polite"><b>اختار جزء</b><span>اضغط على أي لون بالرابط فوق.</span></div>
+  </div>
+</section>
+
+<!-- ===================== BFS ===================== -->
+<section class="sec sec2" id="bfs">
+  <h2>مفهوم بحث الاتساع <span dir="ltr">(Breadth-First Search – BFS)</span></h2>
+
+  <div class="blk">
+    <p class="quote">هي خوارزمية تستخدم للبحث أو التنقل في هياكل البيانات مثل الأشجار (Trees) و الرسوم البيانية (Graphs). فكرتها الأساسية هي استكشاف جميع "الجيران" (العقد الموجودة في المستوى نفسه) قبل الانتقال إلى المستوى الأعمق التالي.</p>
+    <p class="note"><b>بالبسيط:</b> «اتساع» يعني بالعرض. بتخلّص كل الصفحات اللي على نفس البعد من البداية، وبعدين بتنزل مستوى. والإنترنت عبارة عن <b>رسم بياني (Graph)</b>: كل صفحة <b>عقدة</b>، وكل رابط <b>سهم</b>.</p>
+    <p class="pair-t">كيف تعمل؟ (خطوة بخطوة)</p>
+    <p class="tip">اضغط على كل خطوة لتعرف شرحها</p>
+    <div class="parts" id="bfs4"></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الدوائر المتراكزة <span dir="ltr">(concentric circles)</span></p>
+    <p class="tip">اضغط على كل مستوى، وشوف كيف الزاحف بيتوسّع بدوائر حوالين صفحات البداية</p>
+    <div class="chips" id="lv">
+      <button type="button" data-l="0" aria-pressed="true">صفحات البداية</button>
+      <button type="button" data-l="1" aria-pressed="false">+ المسافة 1</button>
+      <button type="button" data-l="2" aria-pressed="false">+ المسافة 2</button>
+    </div>
+    <div class="dg" id="cc"></div>
+    <div class="leg"><span><i class="dot r"></i>start pages: صفحات البداية</span><span><i class="dot g"></i>distance-one pages: على بعد رابط واحد</span><span><i class="dot b"></i>distance-two pages: على بعد رابطين</span><span><i class="dot w"></i>صفحة ما وصلها الزاحف</span></div>
+    <div class="stepbox" id="sbc" aria-live="polite"></div>
+    <div class="so"><b>⇦ balances load between servers:</b> بيوزّع الحمل بين الخوادم.<br><span style="font-weight:600">ليش؟ صفحات المستوى الواحد عادةً على مواقع وخوادم مختلفة. فبدل ما الزاحف يضغط على خادم واحد بطلبات ورا بعض، بيوزّع طلباته على خوادم كتير.</span></div>
+    <p class="cut">الرسمة معمولة متل رسمة الدكتور. وشرح «توزيع الحمل» مني، لأن الشريحة فيها الجملة بس.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال عن زاحف BFS بلغة بايثون</p>
+    <p class="lead">أولاً تمثيل مبسط للإنترنت: كل صفحة، والروابط اللي فيها.</p>
+    <div class="dg" id="ig"></div>
+    <p class="tip">اضغط «الخطوة التالية» وتابع تنفيذ الكود سطر سطر: الطابور، والصفحات اللي انزارت، والمخرجات</p>
+    <div class="pyw">
+      <pre class="py" id="py" dir="ltr"></pre>
+      <div>
+        <div class="qbox"><b>queue (الطابور)</b><ol id="qv" dir="ltr"></ol><small>بياخد من اليسار (popleft) وبيضيف عاليمين (append)</small></div>
+        <div class="qbox"><b>visited (تمت زيارتها)</b><ol id="vv" dir="ltr"></ol></div>
+        <div class="qbox out"><b>المخرجات (print)</b><pre id="ov" dir="ltr"></pre></div>
+      </div>
+    </div>
+    <div class="stepbox" id="sbp" aria-live="polite"></div>
+    <div class="ctr"><button type="button" id="ppv">الخطوة السابقة</button><button type="button" class="main" id="pnx">الخطوة التالية</button></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">شرح أهم 3 أشياء بالكود</p>
+    <p class="tip">اضغط على كل وحدة لتعرف شرحها</p>
+    <div class="parts" id="py3"></div>
+    <p class="so" style="margin-top:20px">في الواقع، بدلاً من <code>internet_graph</code> البرمجي، نستخدم مكتبة <b>Requests</b> لجلب محتوى الصفحة الحقيقي، ومكتبة <b>BeautifulSoup</b> لاستخراج الروابط من وسم الـ <code>&lt;a&gt;</code>.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">زاحف حقيقي</p>
+    <pre class="py static" dir="ltr" id="real"></pre>
+    <p class="cut">الكود بالشريحة بيوقف هون، وما في بقيته بالمحاضرة.</p>
+    <p class="tip">اضغط على كل سطر لتعرف معناه</p>
+    <div class="parts" id="realx"></div>
+  </div>
+</section>
+
+<!-- ===================== رؤية الموقع ===================== -->
+<section class="sec sec2" id="vis">
+  <h2>رؤية الموقع</h2>
+
+  <div class="blk">
+    <p class="quote">كيف يمكن التأكد أن محرّك البحث قد عثر على الموقع الإلكتروني من خلال الـ Crawling؟</p>
+    <ul class="bul">
+      <li>التأكد من أنّ صفحة الويب أو الموقع الإلكتروني قد تمّ الوصول إليها من قبل بوتات الزحف هو الخطوة الأولى لظهور هذه الصفحة أو الموقع في صفحة نتائج البحث SERP.</li>
+      <li>للحصول على نتائج أكثر دقّة، يمكن إلقاء نظرة على تقرير تغطية الفهرسة Index Coverage في خدمة <a href="https://search.google.com/search-console" rel="noopener">Google Search Console</a>. وهي خدمة تتيحها شركة جوجل لمشرفي مواقع الويب تقدّم لهم تقارير حول الموقع الإلكتروني الخاص بهم وأدائه بشكل عام.</li>
+    </ul>
+    <ol class="cycle" style="margin:16px 0">
+      <li>الزاحف بيوصل للصفحة</li><li class="arr" aria-hidden="true">←</li>
+      <li>بتنفهرس</li><li class="arr" aria-hidden="true">←</li>
+      <li>بتظهر بـ SERP</li>
+    </ol>
+    <p class="note"><b>SERP</b> = Search Engine Results Page: صفحة نتائج البحث. يعني إذا الزاحف ما وصل لصفحتك، مستحيل تطلع بنتائج البحث.</p>
+  </div>
+
+  <div class="blk">
+    <p class="quote">في حال لم تظهر صفحات الويب في أيّ مكان على شبكة الإنترنت، قد يعود السبب إلى واحد ممّا يلي:</p>
+    <p class="tip">اضغط على كل سبب لتعرف شرحه</p>
+    <div class="parts" id="why4"></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">ملف <span dir="ltr">Robots.txt</span></p>
+    <p class="quote">الـ Robots.txt هي ملفات موجودة في موقعك الإلكتروني ويمكن تشبيهها بأنها دليل الاستخدام الذي تتبّعه زواحف الويب crawlers في عملية استكشاف الموقع وجمع المحتوى منه، حيث يتمّ اخبار زاحف الويب في هذه الملفات عن الأجزاء أو الصفحات التي عليه أن يتجاهلها بالإضافة إلى تحديد سرعة الزحف على الموقع أيضًا.</p>
+    <div class="duo">
+      <div><b>شو بيحدد؟ (1)</b><p>الأجزاء أو الصفحات اللي لازم الزاحف <b>يتجاهلها</b>.</p></div>
+      <div class="r"><b>شو بيحدد؟ (2)</b><p><b>سرعة الزحف</b> على الموقع.</p></div>
+    </div>
+    <p class="quote">يمكنك رؤية ملف الـ Robots.txt لأي موقع من خلال كتابة الآتي في خانة البحث على جوجل: <bdi dir="ltr" class="hl">yourdomain.com/robots.txt</bdi> مع الحرص على استبدال " yourdomain.com" بعنوان الموقع الذي تريده.</p>
+    <p class="note"><b>ربط:</b> لاحظ إن الملف موجود دايماً بأول مسار بعد اسم النطاق (Domain Name)، يعني <bdi dir="ltr">/robots.txt</bdi>.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال: <span dir="ltr">scholar.google.com/robots.txt</span></p>
+    <p class="tip">اضغط على أي سطر بالملف لتعرف معناه</p>
+    <div class="robo">
+      <div class="file" id="rob" dir="ltr"></div>
+      <div class="stepbox" id="sbrob" aria-live="polite"><b>اختار سطر</b><span>كل مجموعة بتبدأ بـ User-agent (اسم الزاحف)، وبعدها القواعد تبعه.</span></div>
+    </div>
+    <div class="duo" style="margin-top:20px">
+      <div><b dir="ltr" style="text-align:left">User-agent: discobot<br>Disallow: /</b><p>لا يسمح لزاحف الويب discobot استكشاف أي روابط في الموقع.</p></div>
+      <div class="r"><b dir="ltr" style="text-align:left">User-agent: Slurp<br>Crawl-delay: 4</b><p>يجب على زاحف الويب Slurp الانتظار مدة 4 ميللي ثانية قبل البدء بعملية الزحف.</p></div>
+    </div>
+    <p class="cut">ملاحظة: بالشريحة مكتوب «4 ميللي ثانية». المعروف إن قيمة Crawl-delay بتنكتب بالعادة <b>بالثواني</b>، يعني 4 ثواني بين كل طلب والتاني.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">كيف يتعامل <span dir="ltr">Googlebot</span> مع ملفات <span dir="ltr">Robots.txt</span>؟</p>
+    <div class="gbot">
+      <div><span class="q">ما لقى robots.txt</span><span class="a">⇩</span><b>بيزحف على كل الموقع</b><p>إن لم يعثر زاحف الويب Googlebot على ملف robots.txt في الموقع سيباشر على الفور بعملية الـ Crawling لكلّ محتوى الموقع.</p></div>
+      <div class="r"><span class="q">لقى robots.txt</span><span class="a">⇩</span><b>بيلتزم بالإرشادات</b><p>إن عثر على ملف robots.txt في الموقع، سيلتزم بما ورد فيه من إرشادات ويقوم بعملية الـ Crawling لمحتوى الموقع الذي سُمح له بجمعه وفهرسته.</p></div>
+      <div class="g"><span class="q">صار خطأ وما عرف</span><span class="a">⇩</span><b>بيغادر بدون زحف</b><p>في حال حدث خطأ ما أثناء محاولة زاحف الويب Googlebot الوصول إلى ملف robots.txt، ولم يتمكّن من تحديد ما إذا كان هذا الملف موجودًا أم لا، سيغادر الموقع على الفور دون القيام بعملية الزحف.</p></div>
+    </div>
+    <p class="note"><b>لتحفظها:</b> ما في ملف ← كل شي مسموح. في ملف ← حسب الملف. مو متأكد ← ولا شي.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">هل تتقيّد جميع زواحف الويب بإرشادات الـ <span dir="ltr">robots.txt</span>؟</p>
+    <p class="formula" style="font-family:Cairo,sans-serif;direction:rtl">الجواب هو لا.</p>
+    <p class="tip">اضغط على كل نقطة لتعرف شرحها</p>
+    <div class="parts" id="nobey"></div>
+  </div>
+</section>
+
+<!-- ===================== التطورات والتطبيقات ===================== -->
+<section class="sec sec2" id="now">
+  <h2>التطورات الحالية</h2>
+  <p class="quote">شهدت زواحف الويب العديد من التطورات في السنوات الأخيرة، بما في ذلك:</p>
+  <div class="duo">
+    <div><b>الذكاء الصنعي (AI)</b><p>استخدام تقنيات الذكاء الصنعي (AI) لتحديد صفحات الويب ذات الصلة وتحسين كفاءة الزاحف.<span class="ex">بدل ما يزحف على كل شي، بيختار الصفحات اللي إلها صلة.</span></p></div>
+    <div class="r"><b>الزحف الموزع (Distributed Crawling)</b><p>استخدام أنظمة متعددة للعمل معًا لتحقيق سرعة أكبر وفعالية في جمع البيانات.<span class="ex">متل ما بالمحاضرة الأولى كان الـ Crawler مرسوم كذا ورقة فوق بعض: كذا زاحف شغّالين مع بعض.</span></p></div>
+  </div>
+</section>
+
+<section class="sec sec2" id="apps">
+  <h2>التطبيقات العملية</h2>
+  <p class="quote">تُستخدم زواحف الويب في مجموعة واسعة من التطبيقات، بما في ذلك:</p>
+  <div class="apps">
+    <div><b>محركات البحث</b><p>تستخدم محركات البحث زواحف الويب لمجردة صفحات الويب وفهرسها.</p></div>
+    <div><b>تحليل البيانات</b><p>تُستخدم زواحف الويب لجمع البيانات من مختلف المواقع الإلكترونية لتحليلها وفهم الاتجاهات.</p></div>
+    <div><b>مراقبة السوق</b><p>تُستخدم زواحف الويب لمتابعة أسعار المنتجات وتحليل المنافسة.</p></div>
+    <div><b>جمع البيانات</b><p>تُستخدم زواحف الويب لجمع البيانات من مختلف المصادر، مثل قوائم المنتجات أو مواصفات السيارات.</p></div>
+  </div>
+  <p class="note"><b>«لمجردة»</b> بجملة محركات البحث غالباً قصده «لجرد» صفحات الويب، يعني المرور عليها وتسجيلها.</p>
+</section>
+
+<script>
+{
+  function group(id, list, key) {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(([t, m], i) =>
+      `<div class="part"><button type="button" id="${key}${i}" aria-expanded="false" aria-controls="${key}m${i}"><span>${i + 1}</span>${t}</button><div id="${key}m${i}">${m}</div></div>`
+    ).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
+    });
+  }
+
+  function diagram(box, def, onPick) {
+    let lay = null, st = { n: {}, e: {}, sel: false };
+    const P = L => id => L.n[id];
+    function clip(r, tx, ty) {
+      const [cx, cy, w, h] = r, dx = tx - cx, dy = ty - cy;
+      if (!dx && !dy) return [cx, cy];
+      const t = Math.min((w / 2 + 6) / Math.abs(dx || 1e-9), (h / 2 + 6) / Math.abs(dy || 1e-9));
+      return [cx + dx * t, cy + dy * t];
+    }
+    function render() {
+      const L = (def.tall && box.clientWidth < 620) ? def.tall : def.wide;
+      if (L === lay) return;
+      lay = L;
+      const p = P(L), [VW, VH] = L.size;
+      let h = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${def.label}"><defs>` +
+        ['i', 'q'].map(c => `<marker id="${def.id}m${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk${c}"/></marker>`).join('') + '</defs>';
+      (L.bands || []).forEach(([t, x, y, w, hh]) => {
+        h += `<rect class="band" x="${x}" y="${y}" width="${w}" height="${hh}" rx="14"/><text class="bandt" x="${x + 14}" y="${y + 26}">${t}</text>`;
+      });
+      def.edges.forEach((e, i) => {
+        const a = p(e.f), b = p(e.t);
+        let segs = [];
+        if (e.abs && L === def.wide) segs = [e.abs];
+        else {
+          const s = clip(a, b[0], b[1]), t = clip(b, a[0], a[1]);
+          const n = e.n || 1, len = Math.hypot(t[0] - s[0], t[1] - s[1]), ox = -(t[1] - s[1]) / len, oy = (t[0] - s[0]) / len;
+          for (let k = 0; k < n; k++) {
+            const off = (k - (n - 1) / 2) * 16;
+            segs.push([[s[0] + ox * off, s[1] + oy * off], [t[0] + ox * off, t[1] + oy * off]]);
+          }
+        }
+        segs.forEach(pts => {
+          h += `<path class="ed ${e.c}" data-e="${i}" d="M${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join('L')}" marker-end="url(#${def.id}m${e.c})"${e.bi ? ` marker-start="url(#${def.id}m${e.c})"` : ''}/>`;
+        });
+        if (e.lab && L === def.wide) h += `<text class="edl ${e.c}" data-e="${i}" x="${e.lab[1]}" y="${e.lab[2]}" text-anchor="middle">${e.lab[0]}</text>`;
+      });
+      def.nodes.forEach(n => {
+        const [cx, cy, w, hh] = p(n.id), x = cx - w / 2, y = cy - hh / 2;
+        let g = `<g class="nd" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.en.replace('|', ' ')} - ${n.ar}">`;
+        if (n.k === 'cloud') g += `<ellipse class="sh" cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${hh / 2}"/>`;
+        else if (n.k === 'db') {
+          const r = 11;
+          g += `<path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 1 ${x + w},${y + r}V${y + hh - r}A${w / 2},${r} 0 0 1 ${x},${y + hh - r}Z"/><path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 0 ${x + w},${y + r}" style="fill:none"/>`;
+        } else {
+          if (n.k === 'stack') g += `<rect class="sh2" x="${x + 12}" y="${y - 10}" width="${w}" height="${hh}" rx="8"/><rect class="sh2" x="${x + 6}" y="${y - 5}" width="${w}" height="${hh}" rx="8"/>`;
+          g += `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>`;
+        }
+        const lines = n.en.split('|'), tot = lines.length + 1, dy = n.k === 'db' ? 7 : 0;
+        let ty = cy - (tot - 1) * 10 + 6 + dy;
+        lines.forEach(l => { g += `<text class="en" x="${cx}" y="${ty}" text-anchor="middle">${l}</text>`; ty += 20; });
+        g += `<text class="ar" x="${cx}" y="${ty}" text-anchor="middle">${n.ar}</text>`;
+        if (n.s) g += `<circle class="num" cx="${x + w - 2}" cy="${y + 2}" r="13"/><text class="numt" x="${x + w - 2}" y="${y + 7}" text-anchor="middle">${n.s}</text>`;
+        h += g + '</g>';
+      });
+      box.innerHTML = h + '</svg>';
+      apply();
+    }
+    function apply() {
+      box.classList.toggle('sel', st.sel);
+      box.querySelectorAll('.nd').forEach(g => { g.classList.remove('on', 'done'); const c = st.n[g.dataset.id]; if (c) g.classList.add(c); });
+      box.querySelectorAll('[data-e]').forEach(g => { g.classList.remove('on', 'done'); const c = st.e[g.dataset.e]; if (c) g.classList.add(c); });
+    }
+    const pick = g => g && onPick && onPick(g.dataset.id);
+    box.addEventListener('click', e => pick(e.target.closest('.nd')));
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.nd'); if (g) { e.preventDefault(); pick(g); } } });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(render); ro.observe(box); } else addEventListener("resize", render);
+    render();
+    return { set(s) { st = s; apply(); } };
+  }
+
+
+  const gid = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const dl = rows => `<dl>${rows.map(([k, v]) => `<div><dt>${k}: </dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const q = t => `<blockquote>«${t}»</blockquote>`;
+
+  group('steps5', [
+    ['البداية <span class="k2">Seed URLs</span>', q('يبدأ الزاحف بقائمة من عناوين المواقع المعروفة مسبقاً تسمى "البذور" (Seeds).') + dl([['بالبسيط', 'الزاحف ما بيبلّش من الفراغ، لازم حدا يعطيه أول كم رابط معروفين.'], ['مثال', 'روابط مواقع مشهورة متل مواقع الأخبار أو الويكيبيديا.']])],
+    ['استرجاع الصفحة <span class="k2">Fetching</span>', q('يقوم الزاحف بإرسال طلب HTTP إلى العنوان لاسترجاع محتوى صفحة HTML.') + dl([['بالبسيط', 'الزاحف بيطلب الصفحة من خادمها، متل ما بيعمل المتصفح لما تفتح رابط، بس بدون ما يعرضها. والخادم بيرجّعله كود الـ HTML.'], ['HTTP', 'البروتوكول (اللغة) اللي بيحكي فيها الزاحف مع الخادم. رح تشوفه تحت بقراءة الرابط.']])],
+    ['تحليل المحتوى <span class="k2">Parsing</span>', q('يتم تحليل الصفحة المسترجعة لاستخراج: 1. النصوص والبيانات لفهرستها. 2. جميع الروابط (Hyperlinks) الجديدة الموجودة في الصفحة.') + dl([['بالبسيط', 'الزاحف بيقرأ كود الصفحة وبيطلّع منه شغلتين.'], ['1. النصوص والبيانات', 'بتروح على <b>الفهرسة</b> (متل ما بنينا الفهرس المقلوب بالمحاضرة التالتة).'], ['2. الروابط الجديدة', 'بتروح على قائمة الانتظار، لحتى يزورها الزاحف بعدين.']])],
+    ['تحديث الطابور <span class="k2">Frontier Update</span>', q('تُضاف الروابط الجديدة المكتشفة إلى "قائمة الانتظار" (URL Frontier) للزحف إليها لاحقاً، مع التأكد من عدم تكرار الزحف لنفس الرابط.') + dl([['بالبسيط', 'الروابط الجديدة بتصف بالدور. و<b>Frontier</b> يعني «الحدود»: هي حدود الجزء اللي اكتشفه الزاحف من الإنترنت.'], ['الشرط المهم', 'ما منضيف رابط زرناه قبل، وإلا الزاحف بيلف بحلقة ما بتخلص.']])],
+    ['التكرار', q('تعاد الخطوات السابقة حتى يتم الوصول إلى الحد المطلوب أو انتهاء الروابط.') + dl([['بالبسيط', 'الزاحف بيرجع ياخد رابط من الطابور، وبيعيد نفس الخطوات.'], ['متى بيوقف؟', 'لما يوصل للحد المطلوب (مثلاً 10 صفحات)، أو لما يفضى الطابور.']])]
+  ], 's5');
+
+  // ---------- crawl loop diagram ----------
+  {
+    const def = {
+      id: 'gl', label: 'حلقة خوارزمية الزحف',
+      nodes: [
+        { id: 'seed', en: 'Seed URLs', ar: 'البذور', s: 1 },
+        { id: 'fetch', en: 'Fetching', ar: 'استرجاع الصفحة', s: 2 },
+        { id: 'parse', en: 'Parsing', ar: 'تحليل المحتوى', s: 3 },
+        { id: 'idx', en: 'Index', ar: 'النصوص للفهرسة', k: 'db', s: 4 },
+        { id: 'front', en: 'URL Frontier', ar: 'قائمة الانتظار (FIFO)', k: 'stack', s: 5 }
+      ],
+      edges: [
+        { f: 'seed', t: 'fetch', c: 'i', st: 2 },
+        { f: 'fetch', t: 'parse', c: 'i', st: 3 },
+        { f: 'parse', t: 'idx', c: 'i', st: 4 },
+        { f: 'parse', t: 'front', c: 'q', st: 5 },
+        { f: 'front', t: 'fetch', c: 'q', st: 6 }
+      ],
+      wide: { size: [900, 330], n: { seed: [110, 80, 170, 64], fetch: [400, 80, 170, 64], parse: [700, 80, 170, 64], idx: [700, 250, 180, 84], front: [400, 250, 190, 64] } },
+      tall: { size: [420, 540], n: { seed: [210, 60, 180, 64], fetch: [210, 190, 180, 64], parse: [300, 330, 170, 64], front: [100, 330, 170, 64], idx: [300, 470, 180, 84] } }
+    };
+    const steps = [
+      ['البداية (Seed URLs)', 'الزاحف بيبلّش بقائمة روابط معروفة مسبقاً: البذور.'],
+      ['استرجاع الصفحة (Fetching)', 'بياخد رابط وبيبعت طلب HTTP، وبيستلم كود HTML تبع الصفحة.'],
+      ['تحليل المحتوى (Parsing)', 'بيقرأ الصفحة وبيطلّع منها شغلتين: النصوص، والروابط.'],
+      ['النصوص والبيانات ← الفهرسة', 'النصوص والبيانات بتروح لتنفهرس (السهم التركوازي).'],
+      ['الروابط ← قائمة الانتظار (Frontier Update)', 'الروابط الجديدة بتنضاف لآخر الطابور (السهم الخمري)، بشرط ما تكون انزارت قبل.'],
+      ['التكرار', 'الزاحف بياخد أول رابط بالطابور (FIFO) وبيرجع لخطوة الاسترجاع. وهيك بتضل الحلقة تلف لحتى يوصل للحد المطلوب أو تخلص الروابط.']
+    ];
+    let cur = 0;
+    const g = diagram(gid('loop'), def, id => { cur = def.nodes.find(n => n.id === id).s; show(); });
+    function show() {
+      const n = {}, e = {};
+      def.nodes.forEach(x => { if (x.s === cur || (cur === 6 && x.id === 'fetch')) n[x.id] = 'on'; else if (x.s < cur) n[x.id] = 'done'; });
+      def.edges.forEach((x, i) => { if (x.st === cur) e[i] = 'on'; else if (x.st < cur) e[i] = 'done'; });
+      g.set({ n, e, sel: cur > 0 });
+      gid('sbl').innerHTML = cur ? `<b>${cur}. ${steps[cur - 1][0]}</b><span>${steps[cur - 1][1]}</span>` : '<b>جاهز؟</b><span>اضغط «الخطوة التالية» لتبلّش، أو اضغط على أي قطعة بالرسمة.</span>';
+      gid('lpv').disabled = cur === 0;
+      gid('lnx').textContent = cur === steps.length ? 'أعد من الأول' : 'الخطوة التالية';
+    }
+    gid('lnx').addEventListener('click', () => { cur = cur === steps.length ? 0 : cur + 1; show(); });
+    gid('lpv').addEventListener('click', () => { if (cur) { cur--; show(); } });
+    show();
+  }
+
+  // ---------- URL ----------
+  {
+    const U = [
+      ['1. البروتوكول (Protocol)', '<ul><li><b>الموجود في الصورة:</b> <code>https://</code></li><li><b>الوظيفة:</b> يحدد "اللغة" أو القواعد التي سيتحدث بها المتصفح مع الخادم.</li><li><b>معلومة تقنية:</b> الـ <code>HTTPS</code> هو النسخة الآمنة من البروتوكول، حيث يتم تشفير البيانات المتبادلة.</li></ul><p>يعني الـ S بآخر HTTPS معناها Secure (آمن). وهو نفسه HTTP اللي بيبعت فيه الزاحف طلبه بخطوة Fetching.</p>'],
+      ['2. اسم النطاق (Domain Name)', '<ul><li>هو العنوان السهل الذي نكتبه في المتصفح للوصول إلى موقع معين بدلاً من كتابة أرقام معقدة (عنوان IP).</li></ul><p>يعني كل موقع إله عنوان رقمي متل <bdi dir="ltr">142.250.185.78</bdi>، واسم النطاق متل <bdi dir="ltr">www.example.com</bdi> هو الاسم السهل اللي بيدل عليه. (رقم الـ IP هون مثال توضيحي.)</p>'],
+      ['3. المسار (Path)', '<p>المسار في عنوان URL يُشير إلى الموقع المحدد لمورد معين (مثل صفحة ويب، صورة، أو ملف) داخل هيكل المجلدات على خادم الويب (Server).</p><ul><li><b>وظيفته:</b> يعمل تماماً مثل مسار الملفات على جهاز الكمبيوتر الخاص بك؛ فهو يخبر المتصفح في أي "مجلد" أو "قسم" يوجد الملف الذي تبحث عنه.</li><li><b>مكانه:</b> يأتي دائماً بعد اسم النطاق (Domain Name)، ويبدأ بعلامة المائلة للأمام (/).</li><li><b>في المثال المرفق:</b> المسار هو <code>/images/</code> وهذا يعني أن الملف الذي تريد عرضه موجود داخل مجلد يسمى "images" على خادم الموقع.</li></ul><p>متل جهازك: <bdi dir="ltr">C:\\Users\\Pictures\\</bdi>.</p>'],
+      ['4. اسم الملف (File Name)', '<p>الدكتور ما شرحه بالشرائح، بس هو اسم الملف نفسه اللي بدك ياه: <code>photo.jpg</code>. والامتداد <code>.jpg</code> بيدل إنه صورة. وهو آخر جزء بالرابط، بعد المسار.</p>']
+    ];
+    gid('url').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const k = +b.dataset.k;
+      gid('url').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      gid('sbu').innerHTML = `<b>${U[k][0]}</b><div>${U[k][1]}</div>`;
+    });
+  }
+
+  group('bfs4', [
+    ['البداية', q('نبدأ من عقدة معينة (في حالة الزاحف، هي صفحة البداية "Seed URL").') + dl([['بالبسيط', 'العقدة الأولى بالرسم البياني هي صفحة البذرة.']])],
+    ['استكشاف الجيران', q('نزور جميع الروابط الموجودة في هذه الصفحة مباشرة.') + dl([['بالبسيط', '<b>الجيران</b> هنّ الصفحات اللي إلها رابط مباشر من الصفحة الحالية. منزورهن كلهن قبل ما نروح لأي شي أبعد.']])],
+    ['الطبقة التالية', q('بعد الانتهاء من جميع روابط الصفحة الأولى، ننتقل لزيارة الروابط الموجودة داخل الصفحات التي اكتشفناها للتو.') + dl([['بالبسيط', 'لما نخلص المستوى الأول، منروح لجيران الجيران (المستوى التاني)، وهيك. متل موجة بتتوسّع.']])],
+    ['استخدام الطابور <span class="k2">Queue</span>', q('تعتمد BFS بشكل أساسي على هيكل بيانات من نوع FIFO (الداخل أولاً يخرج أولاً). الرابط الذي نكتشفه أولاً، نزوره أولاً.') + dl([['بالبسيط', 'الطابور هو اللي بيضمن الترتيب بالمستويات: روابط المستوى الأول بتدخل الطابور قبل روابط المستوى التاني، فبتنزار قبلها.']])]
+  ], 'b4');
+
+  // ---------- concentric circles graph ----------
+  {
+    const N = { r1: [60, 270, 0], g1: [210, 110, 1], g2: [290, 150, 1], g3: [190, 230, 1], b1: [510, 90, 2], r2: [470, 200, 0], g4: [600, 145, 1], g5: [640, 245, 1], b2: [280, 290, 2], w: [330, 330, -1], b3: [520, 315, 2] };
+    const E = [['r1', 'g1'], ['r1', 'g3'], ['g3', 'g2'], ['g3', 'b2'], ['g1', 'b1'], ['g2', 'b1'], ['g2', 'b3'], ['r2', 'g2'], ['r2', 'g4'], ['r2', 'g5'], ['b2', 'b1'], ['b2', 'r2'], ['b2', 'b3'], ['w', 'r2'], ['w', 'g5'], ['b3', 'g5'], ['b1', 'g4']];
+    const col = ['r', 'g', 'b'];
+    const lev = id => N[id][2];
+    // level an edge belongs to: discovered when target first reached from source at level L-1
+    const R = 15;
+    const ln = ([a, b]) => { const [x1, y1] = N[a], [x2, y2] = N[b], d = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / d, uy = (y2 - y1) / d; return [x1 + ux * R, y1 + uy * R, x2 - ux * (R + 4), y2 - uy * (R + 4)]; };
+    gid('cc').innerHTML = `<svg viewBox="0 0 700 380" role="img" aria-label="رسم الدوائر المتراكزة"><defs><marker id="ccm" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" orient="auto"><path d="M0,0L10,5L0,10z" class="ccmk"/></marker></defs>
+      ${E.map((e, i) => { const [a, b, c, d] = ln(e); return `<line class="cce" data-i="${i}" x1="${a}" y1="${b}" x2="${c}" y2="${d}" marker-end="url(#ccm)"/>`; }).join('')}
+      ${Object.entries(N).map(([id, [x, y, l]]) => `<circle class="ccn ${l < 0 ? 'w' : col[l]}" data-id="${id}" cx="${x}" cy="${y}" r="${R}"/>`).join('')}
+    </svg>`;
+    const txt = [
+      'منبلّش بصفحتين بداية (start pages) باللون الأحمر. هدول هنّ البذور.',
+      'المستوى الأول: كل صفحة إلها رابط <b>مباشر</b> من صفحة بداية (distance-one). منزورهن كلهن قبل ما ننزل لأي صفحة أبعد. والأسهم الملوّنة هي الروابط اللي وصلتنا عليهن.',
+      'المستوى التاني: الصفحات اللي إلها رابط من صفحات المستوى الأول (distance-two). وهيك الزحف بيتوسّع بدوائر حوالين البداية، متل الموجة بالمي. والصفحة البيضا ما في ولا رابط داخل عليها، فالزاحف ما وصلها أبداً.'
+    ];
+    const set = L => {
+      gid('lv').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === L));
+      gid('cc').querySelectorAll('.ccn').forEach(c => { const l = lev(c.dataset.id); c.classList.toggle('off', l < 0 || l > L); });
+      gid('cc').querySelectorAll('.cce').forEach(l => { const [a, b] = E[+l.dataset.i]; const on = lev(a) >= 0 && lev(b) === lev(a) + 1 && lev(b) <= L; l.classList.toggle('on', on); });
+      gid('sbc').innerHTML = `<b>${['صفحات البداية', 'المسافة 1', 'المسافة 2'][L]}</b><span>${txt[L]}</span>`;
+    };
+    gid('lv').addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(+b.dataset.l); });
+    set(0);
+  }
+
+  // ---------- internet_graph diagram ----------
+  const ig = diagram(gid('ig'), {
+    id: 'gi', label: 'تمثيل مبسط للإنترنت',
+    nodes: [
+      { id: 'ex', en: 'example.com', ar: 'صفحة البداية' },
+      { id: 's1', en: 'site1.com', ar: '' }, { id: 's2', en: 'site2.com', ar: '' },
+      { id: 's3', en: 'site3.com', ar: 'ما فيها روابط' }, { id: 's4', en: 'site4.com', ar: 'ما فيها روابط' }
+    ],
+    edges: [{ f: 'ex', t: 's1', c: 'i' }, { f: 'ex', t: 's2', c: 'i', bi: 1 }, { f: 's1', t: 's3', c: 'i' }, { f: 's2', t: 's4', c: 'i' }],
+    wide: { size: [900, 300], n: { ex: [120, 150, 190, 64], s1: [440, 70, 170, 56], s2: [440, 230, 170, 56], s3: [760, 70, 180, 64], s4: [760, 230, 180, 64] } },
+    tall: { size: [420, 420], n: { ex: [210, 60, 200, 64], s1: [105, 200, 170, 56], s2: [315, 200, 170, 56], s3: [105, 350, 180, 64], s4: [315, 350, 180, 64] } }
+  }, null);
+  ig.set({ n: { ex: 'on' }, e: {}, sel: false });
+
+  // ---------- python stepper ----------
+  const PY = [
+    'from collections import deque', '',
+    '# 1. تمثيل مبسط للإنترنت (كل صفحة والروابط التي تحتويها)',
+    'internet_graph = {',
+    "    'https://example.com': ['https://site1.com', 'https://site2.com'],",
+    "    'https://site1.com': ['https://site3.com'],",
+    "    'https://site2.com': ['https://site4.com', 'https://example.com'], # رابط مكرر",
+    "    'https://site3.com': [],",
+    "    'https://site4.com': []",
+    '}', '',
+    'def bfs_crawler(seed_url):',
+    '    # قائمة الروابط التي تمت زيارتها (لتجنب التكرار والدخول في حلقات)',
+    '    visited = set()', '',
+    '    # طابور الانتظار (Queue) - نضع فيه رابط البداية',
+    '    queue = deque([seed_url])', '',
+    '    print(f"--- بدء الزحف من: {seed_url} ---\\n")', '',
+    '    while queue:',
+    '        # استخراج أول رابط دخل إلى الطابور (FIFO)',
+    '        current_url = queue.popleft()', '',
+    '        if current_url not in visited:',
+    '            print(f"جاري الزحف إلى: {current_url}")',
+    '            # إضافة الرابط الحالي للقائمة "تمت الزيارة"',
+    '            visited.add(current_url)', '',
+    '            # استخراج الروابط الموجودة داخل هذه الصفحة وإضافتها للطابور',
+    '            neighbors = internet_graph.get(current_url, [])',
+    '            for link in neighbors:',
+    '                if link not in visited:',
+    '                    queue.append(link)', '',
+    '# تشغيل الزاحف',
+    "bfs_crawler('https://example.com')"
+  ];
+  gid('py').innerHTML = PY.map((l, i) => `<span id="P${i}"><i>${i + 1}</i>${esc(l) || ' '}</span>`).join('');
+  {
+    const G = { 'https://example.com': ['https://site1.com', 'https://site2.com'], 'https://site1.com': ['https://site3.com'], 'https://site2.com': ['https://site4.com', 'https://example.com'], 'https://site3.com': [], 'https://site4.com': [] };
+    const sh = u => u.replace('https://', '');
+    const st = []; let qq = [], vis = [], out = [], curU = null;
+    const push = (L, m) => st.push({ L, q: qq.slice(), v: vis.slice(), o: out.slice(), m, c: curU });
+    const seed = 'https://example.com';
+    push(36, 'منشغّل الزاحف ونعطيه رابط البداية (البذرة): example.com.');
+    push(13, 'منجهّز مجموعة فاضية للصفحات اللي رح نزورها.');
+    qq.push(seed); push(16, 'منحط رابط البداية بالطابور.');
+    out.push(`--- بدء الزحف من: ${seed} ---`, ''); push(18, 'منطبع رسالة البداية.');
+    while (true) {
+      push(20, qq.length ? `الطابور مو فاضي (فيه ${qq.length})، فمنكمل.` : 'الطابور صار فاضي، فالحلقة خلصت والزحف انتهى.');
+      if (!qq.length) break;
+      const cu = qq.shift(); curU = cu; push(22, `popleft: منطلّع <b>أول</b> رابط دخل للطابور: ${sh(cu)}. (FIFO)`);
+      const nv = !vis.includes(cu);
+      push(24, nv ? `${sh(cu)} مو بـ visited، يعني ما انزارت قبل.` : `${sh(cu)} انزارت قبل، فمنتجاهلها.`);
+      if (!nv) continue;
+      out.push(`جاري الزحف إلى: ${cu}`); push(25, `منطبع إننا عم نزحف على ${sh(cu)}.`);
+      vis.push(cu); push(27, `منضيف ${sh(cu)} لـ visited.`);
+      const nb = G[cu] || []; push(30, nb.length ? `منجيب روابط ${sh(cu)}: ${nb.map(sh).join('، ')}.` : `${sh(cu)} ما فيها ولا رابط.`);
+      for (const ln of nb) {
+        push(31, `منمرّ على الرابط ${sh(ln)}.`);
+        const ok = !vis.includes(ln);
+        push(32, ok ? `${sh(ln)} ما انزارت قبل.` : `${sh(ln)} <b>انزارت قبل</b> (هي الرابط المكرر)، فما منضيفها للطابور. هيك منتجنب الحلقة اللانهائية.`);
+        if (ok) { qq.push(ln); push(33, `منضيف ${sh(ln)} لـ <b>آخر</b> الطابور.`); }
+      }
+    }
+    curU = null; push(36, `خلص الزحف. ترتيب الزيارة: ${vis.map(sh).join(' ← ')}. لاحظ إن site1 وsite2 (المستوى الأول) انزاروا قبل site3 وsite4 (المستوى التاني): هاد هو BFS.`);
+    let k = 0;
+    const draw = () => {
+      const s = st[k];
+      PY.forEach((_, i) => gid('P' + i).classList.toggle('on', i + 1 === s.L));
+      const pl = gid('P' + (s.L - 1)); if (pl) { const pre = gid('py'); const top = pl.offsetTop - pre.offsetTop; if (top < pre.scrollTop || top > pre.scrollTop + pre.clientHeight - 30) pre.scrollTop = top - 80; }
+      gid('qv').innerHTML = s.q.length ? s.q.map(u => `<li>${sh(u)}</li>`).join('') : '<li class="e">فاضي</li>';
+      gid('vv').innerHTML = s.v.length ? s.v.map(u => `<li>${sh(u)}</li>`).join('') : '<li class="e">فاضي</li>';
+      gid('ov').textContent = s.o.join('\n') || ' ';
+      gid('sbp').innerHTML = `<b>الخطوة ${k + 1} من ${st.length} · السطر ${s.L}</b><span>${s.m}</span>`;
+      gid('ppv').disabled = k === 0;
+      gid('pnx').textContent = k === st.length - 1 ? 'أعد من الأول' : 'الخطوة التالية';
+      const map = { 'https://example.com': 'ex', 'https://site1.com': 's1', 'https://site2.com': 's2', 'https://site3.com': 's3', 'https://site4.com': 's4' };
+      const n = {}; s.v.forEach(u => n[map[u]] = 'done'); if (s.c) n[map[s.c]] = 'on';
+      ig.set({ n, e: {}, sel: false });
+    };
+    gid('pnx').addEventListener('click', () => { k = k === st.length - 1 ? 0 : k + 1; draw(); });
+    gid('ppv').addEventListener('click', () => { if (k) { k--; draw(); } });
+    draw();
+  }
+
+  group('py3', [
+    ['<code>deque</code> (Double-Ended Queue)', q('استخدمنا هذه المكتبة لأنها فعالة جداً في عمليات الإضافة والحذف من الطرفين، وهي مثالية لتمثيل الطابور في BFS.') + dl([['بالبسيط', 'طابور بيقبل إضافة وحذف من الطرفين بسرعة. بالكود منضيف من اليمين (append) ومنسحب من اليسار (popleft).']])],
+    ['<code>visited = set()</code>', q('استخدام "المجموعة" (Set) ضروري جداً؛ لأن البحث فيها سريع (O(1))، وهي تمنع الزاحف من زيارة نفس الصفحة مرتين، مما يحميه من الحلقات اللانهائية (Infinite Loops).') + dl([['O(1)', 'يعني السؤال «هل هالرابط موجود؟» بياخد نفس الوقت تقريباً، مهما كبرت المجموعة.'], ['الحلقة اللانهائية', 'بمثالنا site2 فيها رابط لـ example. لولا visited، كان الزاحف رجع لـ example، ومنها لـ site2، ومنها لـ example... وما بيخلص.']])],
+    ['<code>popleft()</code>', q('هذا هو سر الـ BFS، فنحن نأخذ أول عنصر تمت إضافته (الأقدم)، مما يضمن أننا ننهي "المستوى" الأول من الروابط قبل الانتقال للروابط العميقة.') + dl([['بالبسيط', 'لو كنا منسحب من الآخر (pop) بدل الأول، كان صار الزاحف يغوص لعمق (DFS) بدل ما يتوسّع بالعرض.']])]
+  ], 'p3');
+
+  const REAL = ['import requests', 'from bs4 import BeautifulSoup', 'from collections import deque', 'from urllib.parse import urljoin, urlparse', '', 'def real_bfs_crawler(seed_url, max_pages=10):', '    visited = set()', '    queue = deque([seed_url])', '    pages_crawled = 0', '', '    print(f"--- بدء الزحف الحقيقي من: {seed_url} ---\\n")', '', '    while queue and pages_crawled < max_pages:', '        current_url = queue.popleft()'];
+  gid('real').innerHTML = REAL.map((l, i) => `<span class="${i < 4 ? 'box' : ''}"><i>${i + 1}</i>${esc(l) || ' '}</span>`).join('');
+  const rx = (c, t) => `<p style="margin:0 0 8px"><code>${esc(c)}</code></p>${t}`;
+  group('realx', [
+    ['<bdi dir="ltr">'+'import requests'+'</bdi>', rx(REAL[0], 'مكتبة <b>Requests</b>: بتبعت طلبات HTTP وبتجيب محتوى الصفحة الحقيقي. هي خطوة <b>Fetching</b>.')],
+    ['<bdi dir="ltr">'+'from bs4 import BeautifulSoup'+'</bdi>', rx(REAL[1], 'مكتبة <b>BeautifulSoup</b>: بتحلل كود HTML، ومنها منطلّع الروابط من وسم <code>&lt;a&gt;</code>. هي خطوة <b>Parsing</b>.')],
+    ['<bdi dir="ltr">'+'from collections import deque'+'</bdi>', rx(REAL[2], 'نفس الطابور اللي استخدمناه بالمثال المبسط.')],
+    ['<bdi dir="ltr">'+'from urllib.parse import urljoin, urlparse'+'</bdi>', rx(REAL[3], '<b>urljoin</b>: بتحوّل الرابط الناقص (متل <bdi dir="ltr">/about</bdi>) لرابط كامل (<bdi dir="ltr">https://example.com/about</bdi>). و<b>urlparse</b>: بتقسم الرابط لأجزائه (البروتوكول، اسم النطاق، المسار)، يعني نفس «قراءة الرابط» اللي فوق.')],
+    ['<bdi dir="ltr">'+'def real_bfs_crawler(seed_url, max_pages=10)'+'</bdi>', rx(REAL[5], 'نفس الزاحف، بس مع حد أقصى <b>10 صفحات</b>. هاد هو «الحد المطلوب» بخطوة التكرار. لأنه بالإنترنت الحقيقي الطابور ما بيخلص أبداً.')],
+    ['<bdi dir="ltr">'+'pages_crawled = 0'+'</bdi>', rx(REAL[8], 'عدّاد للصفحات اللي زحفنا عليها.')],
+    ['<bdi dir="ltr">'+'while queue and pages_crawled < max_pages'+'</bdi>', rx(REAL[12], 'منكمل بشرطين مع بعض: الطابور مو فاضي، ولسا ما وصلنا للحد الأقصى.')],
+    ['<bdi dir="ltr">'+'current_url = queue.popleft()'+'</bdi>', rx(REAL[13], 'نفس فكرة FIFO: منسحب أقدم رابط.<br><br><small>بقية الكود مو موجودة بالشرائح. بس حسب الشرح، الخطوات الجاية بتكون: نجيب الصفحة بـ requests، ونحللها بـ BeautifulSoup، ونطلّع روابط <code>&lt;a&gt;</code>، ونكمّلها بـ urljoin، ونضيفها للطابور، ونزيد العدّاد.</small>')]
+  ], 'rx');
+
+  group('why4', [
+    ['الموقع جديد', q('لا يزال الموقع الإلكتروني أو صفحات الويب هذه جديدة ولم يتمّ الزحف إليها/ العثور عليها بعد.') + dl([['بالبسيط', 'الزاحف لسا ما وصله الدور. الإنترنت ضخم، والزحف بياخد وقت.']])],
+    ['ما في روابط للموقع', q('لم يتمّ الإشارة إلى الموقع من قبل أيّ مواقع إلكترونية خارجية.') + dl([['بالبسيط', 'الزاحف بيكتشف الصفحات عن طريق الروابط. إذا ما في ولا موقع حاطط رابط لموقعك، فالزاحف ما بيعرف يوصله. متل الدائرة البيضا برسمة الدوائر المتراكزة.']])],
+    ['بنية الموقع صعبة', q('بنية (هيكلة) الموقع الإلكتروني تجعل من عملية استكشافه وجمع المحتوى أمرًا صعبًا على زاحف الويب Crawler وبالتالي غير فعّالة.') + dl([['بالبسيط', 'إذا صفحات الموقع مو مربوطة ببعض بروابط واضحة، الزاحف بيضيع وما بيلاقيها.']])],
+    ['<span class="k2">Crawler Directives</span> كود بيمنع', q('يحتوي الموقع على كود خاص اسمه Crawler Directives والذي يعيق عمل محرّكات البحث.') + dl([['بالبسيط', 'تعليمات للزواحف بتمنعها من الزحف أو الفهرسة. وأشهر مثال عليها ملف <b>robots.txt</b> اللي جاي.']])]
+  ], 'w4');
+
+  // ---------- robots.txt ----------
+  {
+    const F = ['User-agent: *', 'Disallow: /search', 'Disallow: /index.html', 'Disallow: /scholar', 'Disallow: /citations?', 'Allow: /citations?user=', 'Disallow: /citations?*cstart=', 'Disallow: /citations?user=*%40', 'Disallow: /citations?user=*@', 'Allow: /citations?view_op=list_classic_articles', 'Allow: /citations?view_op=mandates_leaderboard', 'Allow: /citations?view_op=metrics_intro', 'Allow: /citations?view_op=new_profile', 'Allow: /citations?view_op=sitemap', 'Allow: /citations?view_op=top_venues', '', 'User-agent: Twitterbot', 'Disallow:', '', 'User-agent: facebookexternalhit', 'Disallow:', '', 'User-agent: PetalBot', 'Disallow: /'];
+    const ex = l => {
+      const [k, ...r] = l.split(':'); const v = r.join(':').trim();
+      if (k === 'User-agent') return v === '*' ? '<b>User-agent: *</b> يعني القواعد اللي تحته لـ <b>كل الزواحف</b> (النجمة = الكل)، إلا اللي إلهن مجموعة خاصة فيهن تحت.' : `بداية مجموعة قواعد خاصة بالزاحف <b>${esc(v)}</b>. القواعد اللي تحت هالسطر إله هو بس.`;
+      if (k === 'Disallow' && !v) return '<b>Disallow فاضي</b> يعني ما في شي ممنوع: الزاحف مسموح يزحف على <b>كل</b> الموقع.';
+      if (k === 'Disallow' && v === '/') return '<b>Disallow: /</b> يعني ممنوع كل الموقع، لأن كل المسارات بتبدأ بـ /. نفس مثال discobot.';
+      if (k === 'Disallow') return `ممنوع يزحف على أي رابط مساره بيبدأ بـ <code>${esc(v)}</code>.${v.includes('*') ? ' والنجمة * يعني «أي شي» بهالمكان.' : ''}${v.includes('%40') ? ' و%40 هي علامة @ بشكلها المشفّر بالروابط.' : ''}`;
+      if (k === 'Allow') return `<b>استثناء:</b> مسموح يزحف على الروابط اللي بتبدأ بـ <code>${esc(v)}</code>، حتى لو في قاعدة Disallow أعم منها (متل <code>Disallow: /citations?</code>).`;
+      return '';
+    };
+    gid('rob').innerHTML = F.map((l, i) => l ? `<button type="button" data-i="${i}">${esc(l)}</button>` : '<span class="gap"></span>').join('');
+    gid('rob').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      gid('rob').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      gid('sbrob').innerHTML = `<b dir="ltr" style="text-align:left">${esc(F[+b.dataset.i])}</b><span>${ex(F[+b.dataset.i])}</span>`;
+    });
+  }
+
+  group('nobey', [
+    ['مش كل الزواحف نواياها حسنة', q('ليست جميع زواحف الويب برامج ذات نوايا حسنة. قد يلجأ البعض من قراصنة الإنترنت لبناء زواحف ويب تخالف هذه التعليمات.') + dl([['بالبسيط', 'ملف robots.txt هو «طلب» مو «قفل». الزاحف المحترم (متل Googlebot) بيلتزم، بس أي حدا بيقدر يكتب زاحف بيتجاهله.']])],
+    ['ممكن يستخدموه ليلاقوا الصفحات المهمة', q('قد يستخدمها البعض للعثور على المكان الذي تخفي فيه المحتوى الهامّ والخاصّ، ومن ثمّ سرقته.') + dl([['بالبسيط', 'لما تكتب «ممنوع تزور هالصفحة»، إنت عم تقول للكل وين هي هالصفحة.']])],
+    ['الحل: لا تكشف أماكن الصفحات الخاصة', q('من المنطقي أن تمنع وصول الـ Crawlers إلى بعض الصفحات الخاصّة، مثل صفحات الملف الشخصي التي تحتاج إلى تسجيل دخول، أو صفحات مدير الموقع، لكن توضيح مكان هذه الصفحات من خلال وضع عنوان الـ URL في ملف robots.txt متاح للجميع على شبكة الإنترنت يتيح المجال أمام أصحاب النوايا السيئة للعثور على هذه الصفحات بسهولة أكبر.') + dl([['بالبسيط', 'ملف robots.txt <b>متاح للجميع</b> (أي حدا بيكتب yourdomain.com/robots.txt بيشوفه). فإذا حطيت فيه رابط صفحة المدير، صرت دلّيت القراصنة عليها.']])]
+  ], 'nb');
+
+}
+</script>
+</body>
+</html>
