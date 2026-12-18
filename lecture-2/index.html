@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظم البحث عن المعلومات - المحاضرة الثانية</title>
+<meta name="claude:search" content="موقع دراسة تفاعلي للمحاضرة الثانية من مادة نظم البحث عن المعلومات: مكونات نظم المعلومات، الذكاء الاصطناعي في البحث، المفردات الأساسية، والنموذج البولياني. صفحة عربية فيها أزرار شرح ورسومات بأسهم ومصفوفة وثيقة-حد تفاعلية وتمارين. أشبه بدرس جامعي تفاعلي.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181c);--ink:light-dark(#1a1817,#f2f2f2);--teal:light-dark(#0d7680,#4fc3cc);--line:light-dark(#e3e3e3,#33363c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+
+.title{min-height:100svh;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 28px;padding:24px 16px;text-align:center}
+.title h1{margin:0;font-size:clamp(32px,6vw,52px);font-weight:800;line-height:1.15}
+.title .sep{width:2px;align-self:stretch;background:var(--line)}
+.title p{margin:0;font-size:clamp(20px,3.4vw,28px);font-weight:600;line-height:1.4}
+.title p b{display:block;color:var(--teal);font-weight:800}
+@media(max-width:640px){.title .sep{display:none}.title{flex-direction:column}}
+
+
+.sec{max-width:820px;margin:0 auto;padding:140px 20px 80px}
+.sec h2{margin:0 0 36px;font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--teal);text-align:center}
+.idea{margin:0 0 28px}
+.idea p{margin:0 0 14px;font-size:clamp(19px,2.6vw,22px);font-weight:600}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 28px;padding:0;list-style:none}
+.two li{padding:20px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:24px;font-weight:800;color:var(--teal)}
+.so{margin:0;padding:18px 20px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:clamp(18px,2.4vw,21px);font-weight:600}
+.so b{color:var(--teal)}
+
+
+  .def{margin:90px 0 0}
+  .quote{margin:0 0 26px;padding:22px;border:2px solid var(--line);border-radius:12px;font-size:clamp(20px,2.8vw,24px);font-weight:800;line-height:1.7}
+  .lead{margin:0 0 6px;font-size:20px;font-weight:700}
+  .tip{margin:0 0 16px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .parts{display:grid;gap:12px}
+  .part button{width:100%;min-height:56px;display:flex;align-items:center;gap:12px;padding:12px 18px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 19px Cairo,sans-serif;text-align:start;cursor:pointer}
+  .part button span{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;font-size:16px}
+  .part button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .part button[aria-expanded=true]{background:var(--teal);color:#fff}
+  .part button[aria-expanded=true] span{background:#fff;color:var(--teal)}
+  .part>div{display:none;margin:8px 0 4px;padding:14px 18px;border-inline-start:5px solid var(--teal);background:light-dark(#eef7f8,#1d2a2d);font-size:18px;font-weight:600}
+  .part>div.open{display:block}
+  .cycle-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal);text-align:center}
+  .cycle{display:flex;align-items:stretch;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
+  .cycle li{flex:1;display:grid;place-items:center;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+  .cycle li.arr{flex:none;align-self:center;padding:0;border:0;font-size:26px;color:var(--teal)}
+  @media(max-width:600px){.cycle{flex-direction:column}.cycle li.arr{transform:rotate(-90deg)}}
+  
+
+  .goal{margin:90px 0 0}
+  .rel{color:var(--claret,#990f3d);font-weight:900}
+  :root{--claret:light-dark(#990f3d,#ff6f9b)}
+  .gl{display:grid;gap:10px;margin:0 0 18px;padding:18px 20px;border:2px solid var(--teal);border-radius:12px}
+  .gl p{margin:0;font-size:clamp(19px,2.6vw,22px);font-weight:700}
+  .gl b{color:var(--teal);font-weight:800}
+  .note{margin:0 0 30px;font-size:17px;font-weight:600}
+  .note b{color:var(--claret)}
+  
+
+  .kinds{margin:90px 0 0}
+  .sub2{margin:-8px 0 26px;font-size:18px;font-weight:600}
+  .part dl{margin:0;display:grid;gap:6px}
+  .part dt{display:inline;font-weight:800;color:var(--teal)}
+  .part dd{display:inline;margin:0}
+  .scope-t{margin:44px 0 14px;font-size:22px;font-weight:800;color:var(--teal)}
+  .bars{display:grid;gap:12px;margin:0 0 30px}
+  .bar{display:grid;gap:4px}
+  .bar div{height:30px;border-radius:8px;background:var(--teal)}
+  .bar p{margin:0;font-size:18px;font-weight:700}
+  .bar p b{font-weight:800}
+  
+
+  .jobs{margin:90px 0 0}
+  .jobs .cycle{margin-bottom:30px}
+  .jobs .note{margin:24px 0}
+  
+
+  .minute{margin:90px 0 0;text-align:center}
+  .minute h3{margin:0 0 4px;font-size:clamp(22px,3.4vw,28px);font-weight:800}
+  .minute .yr{margin:0 0 26px;color:light-dark(#5b5f63,#a9adb3);font-size:16px}
+  .big{margin:0 0 22px;padding:26px 16px;border:3px solid var(--teal);border-radius:14px}
+  .big b{display:block;font-size:clamp(44px,9vw,72px);font-weight:900;line-height:1.1;color:var(--teal)}
+  .big span{font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .smalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px;padding:0;list-style:none}
+  .smalls li{padding:16px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+  .smalls b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--teal)}
+  @media(max-width:600px){.smalls{grid-template-columns:minmax(0,1fr)}}
+  .minute .so{text-align:start}
+  
+
+  .vs{margin:90px 0 0}
+  .vs h3{margin:0 0 24px;font-size:clamp(22px,3.4vw,28px);font-weight:800;text-align:center}
+  .vs h3 .s{color:var(--teal)}.vs h3 .r{color:var(--claret)}
+  .rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+  .rule p{margin:0;padding:22px 14px;border-radius:14px;color:#fff;text-align:center;font-size:clamp(18px,2.6vw,22px);font-weight:700}
+  .rule p b{display:block;font-size:clamp(24px,3.6vw,30px);font-weight:900}
+  .rule .s{background:var(--teal)}.rule .r{background:var(--claret)}
+  .cmp{display:grid;grid-template-columns:7em minmax(0,1fr) minmax(0,1fr);gap:8px;margin:0 0 34px}
+  .cmp div{padding:12px 14px;border-radius:10px;font-size:17px;font-weight:600}
+  .cmp .h{color:#fff;font-weight:800;text-align:center}
+  .cmp .k{display:grid;place-items:center;background:light-dark(#f0f1f2,#24272c);font-weight:800}
+  .cmp .s{border:2px solid var(--teal)}.cmp .r{border:2px solid var(--claret)}
+  .cmp .h.s{background:var(--teal)}.cmp .h.r{background:var(--claret)}
+  .cmp .blank{padding:0}
+  @media(max-width:600px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.cmp .k{grid-column:1/-1;margin-top:6px}.cmp .blank{display:none}}
+  .demo{margin:0 0 30px;padding:20px;border:2px solid var(--line);border-radius:14px}
+  .bar-s{display:flex;align-items:center;gap:10px;padding:12px 16px;border:2px solid var(--teal);border-radius:999px;font-size:18px;font-weight:600}
+  .bar-s svg{flex:none;width:22px;height:22px;color:var(--teal)}
+  .bar-s span{flex:1}
+  .demo small{display:block;margin:6px 0 14px;color:var(--teal);font-size:15px;font-weight:700;text-align:center}
+  .reveal{display:block;margin:0 auto;min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .reveal:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+  .reveal[aria-expanded=true]{background:var(--claret);color:#fff}
+  .back{display:none;margin:14px 0 0;padding:18px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+  .back.open{display:block}
+  .back p{margin:0 0 10px;font-size:17px;font-weight:700}
+  .back ul{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+  .back li{padding:6px 16px;border-radius:999px;background:#fff;color:var(--claret,#990f3d);font-size:18px;font-weight:800}
+  
+
+.sec2{padding-top:200px}
+.blk{margin:90px 0 0}
+.blk:first-of-type{margin-top:0}
+.h3{margin:0 0 22px;font-size:clamp(24px,3.6vw,30px);font-weight:800;color:var(--teal)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.duo>div{padding:18px;border:2px solid var(--teal);border-radius:12px}
+.duo b{display:block;margin:0 0 4px;font-size:21px;font-weight:800;color:var(--teal)}
+.duo p{margin:0;font-size:17px;font-weight:600}
+.duo .r{border-color:var(--claret)}.duo .r b{color:var(--claret)}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}}
+.ask{margin:26px 0 0;padding:24px 16px;border:3px dashed var(--claret);border-radius:14px;text-align:center}
+.ask b{display:block;font-size:clamp(22px,3.4vw,28px);font-weight:900;color:var(--claret)}
+.ask span{font-size:16px;font-weight:600}
+.hl{color:var(--claret);font-weight:900}
+.side{margin:-12px 0 26px;font-size:17px;font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.three li{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:19px;font-weight:800}
+.three small{display:block;font-size:14px;font-weight:600}
+.pair-t{margin:30px 0 12px;font-size:20px;font-weight:800}
+.ex{display:block;margin-top:8px;font-size:15px;font-weight:600;opacity:.85}
+.cls{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.cls button{min-height:48px;padding:8px 16px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:700 17px Cairo,sans-serif;cursor:pointer;text-align:start}
+.cls button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.cls button small{display:none;font-size:15px;font-weight:600}
+.cls button.q{border-color:var(--teal);background:var(--teal);color:#fff}
+.cls button.c{border-color:var(--claret);background:var(--claret);color:#fff}
+.cls button.q small,.cls button.c small{display:block}
+.stu{width:100%;margin:0 0 8px;border-collapse:separate;border-spacing:6px;font-size:17px;text-align:center}
+.stu th{padding:8px;border-radius:8px;color:#fff;font-weight:800}
+.stu th small{display:block;font-size:14px;font-weight:600}
+.stu th.n{background:var(--claret)}.stu th.g{background:var(--teal)}
+.stu td{padding:8px;border:2px solid var(--line);border-radius:8px;font-weight:600}
+.mini{margin:0 0 10px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.eq{margin:26px 0 0;padding:26px 14px;border-radius:14px;background:var(--teal);color:#fff;text-align:center;font-size:clamp(22px,4vw,34px);font-weight:900;line-height:1.5}
+.eq span{color:light-dark(#ffe3dc,#ffd0dd)}
+
+
+  .flow{display:grid;gap:10px}
+  .st{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+  .st>b{display:grid;place-items:center;min-height:56px;border-radius:10px;background:var(--teal);color:#fff;font-size:18px;font-weight:800;text-align:center}
+  .st>div{padding:14px 16px;border:2px solid var(--line);border-radius:10px;font-size:18px;font-weight:700}
+  .raw{direction:ltr;text-align:left;font-size:clamp(17px,2.6vw,21px)!important;letter-spacing:.02em}
+  .st.off{display:none}
+  .st.info>b{background:var(--claret)}
+  .st.info>div{border-color:var(--claret)}
+  .big2{display:block;font-size:clamp(28px,5vw,40px);font-weight:900;color:var(--claret);line-height:1.2}
+  .calc{display:block;margin-top:6px;font-size:15px;font-weight:600;opacity:.85}
+  .go2{justify-self:center;min-height:48px;padding:0 26px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--teal);font:800 18px Cairo,sans-serif;cursor:pointer}
+  .go2:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+  .go2.red{border-color:var(--claret);color:var(--claret)}
+  .go2[hidden]{display:none}
+  .down2{justify-self:center;color:var(--teal);font-size:24px;font-weight:800;line-height:1}
+  .down2[hidden]{display:none}
+  @media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}.st>b{min-height:40px}}
+  .again{justify-self:center;border:0;background:none;color:var(--teal);font:700 16px Cairo,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+  .again[hidden]{display:none}
+  
+
+.phases{display:grid;grid-template-columns:1fr 4fr 1fr;gap:10px;margin:0 0 12px}
+.ph{display:grid;gap:8px;align-content:start}
+.ph>p{margin:0;padding:6px;border-radius:8px;background:light-dark(#f0f1f2,#24272c);text-align:center;font-size:15px;font-weight:800}
+.ph ol{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0;padding:0;list-style:none}
+.ph li{flex:1 1 6em;padding:10px 6px;border:2px solid var(--teal);border-radius:10px;text-align:center;font-size:16px;font-weight:800}
+.ph li span{display:block;color:var(--teal);font-size:14px}
+@media(max-width:700px){.phases{grid-template-columns:minmax(0,1fr)}}
+.where{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.where div{padding:14px 10px;border-radius:12px;color:#fff;text-align:center;font-size:16px;font-weight:700}
+.where b{display:block;font-size:19px;font-weight:900}
+.where .r{background:var(--claret)}.where .s{background:var(--teal)}.where .g{background:light-dark(#5b5f63,#4a4e55)}
+@media(max-width:600px){.where{grid-template-columns:minmax(0,1fr)}}
+.part blockquote{margin:0 0 10px;padding:10px 14px;border-radius:8px;background:var(--bg);font-weight:700}
+
+
+.cmp small{display:block;margin-top:6px;direction:ltr;text-align:left;font-size:13px;font-weight:500;opacity:.8}
+.cut{margin:-24px 0 30px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+.acr{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:0 0 30px;padding:0;list-style:none}
+.acr li{padding:14px 10px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:15px;font-weight:700}
+.acr b{display:block;direction:ltr;font-size:22px;font-weight:900;color:var(--teal)}
+.grp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 30px}
+.grp div{padding:14px 10px;border-radius:12px;background:light-dark(#eef7f8,#1d2a2d);text-align:center;font-size:15px;font-weight:700}
+.grp b{display:block;margin-bottom:4px;font-size:19px;font-weight:900;color:var(--teal)}
+@media(max-width:700px){.grp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.part .k2{display:inline-block;direction:ltr;margin-inline-start:6px;padding:0 8px;border-radius:6px;background:var(--teal);color:#fff;font-size:15px}
+.part button[aria-expanded=true] .k2{background:#fff;color:var(--teal)}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+
+
+.def2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.def2 div{padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+.def2 b{display:block;margin-bottom:6px;color:var(--teal);font-size:15px}
+@media(max-width:600px){.def2{grid-template-columns:minmax(0,1fr)}}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:0;list-style:none;direction:ltr}
+.logos li{padding:10px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:800}
+.logos li.d{border-color:var(--teal);color:var(--teal)}
+.dg{margin:0 0 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.dg.scroll{overflow-x:auto}
+.dg svg{display:block;width:100%;height:auto;direction:ltr;font-family:Cairo,sans-serif}
+.dg.scroll svg{min-width:760px}
+.dg .band{fill:light-dark(#f6f7f8,#1c1f23);stroke:light-dark(#c9ccd0,#3a3e45);stroke-dasharray:8 6;stroke-width:2}
+.dg .bandt{fill:light-dark(#5b5f63,#a9adb3);font-size:17px;font-weight:800}
+.dg .nd{cursor:pointer}
+.dg .nd .sh{fill:var(--bg);stroke:var(--teal);stroke-width:2.5}
+.dg .nd .sh2{fill:var(--bg);stroke:var(--teal);stroke-width:2;opacity:.7}
+.dg .nd .en{fill:var(--ink);font-size:17px;font-weight:800}
+.dg .nd .ar{fill:light-dark(#5b5f63,#a9adb3);font-size:14px;font-weight:600}
+.dg .nd .num{fill:var(--teal)}.dg .nd .numt{fill:#fff;font-size:14px;font-weight:800}
+.dg .nd.on .sh,.dg .nd.on .sh2{fill:var(--claret);stroke:var(--claret)}
+.dg .nd.on .en,.dg .nd.on .ar{fill:#fff}
+.dg .nd.on .num{fill:#fff}.dg .nd.on .numt{fill:var(--claret)}
+.dg .nd.done .sh{fill:light-dark(#e3f1f2,#1d2a2d)}
+.dg .nd:focus-visible .sh{stroke-width:5}
+.dg .ed{stroke-width:2.5;fill:none;transition:opacity .3s,stroke-width .3s}
+.dg .ed.i{stroke:var(--teal)}.dg .ed.q{stroke:var(--claret)}
+.dg .mki{fill:var(--teal)}.dg .mkq{fill:var(--claret)}
+.dg .edl{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.dg .edl.i{fill:var(--teal)}.dg .edl.q{fill:var(--claret)}
+.dg.sel .ed{opacity:.18}.dg.sel .edl{opacity:.25}
+.dg.sel .ed.on{opacity:1;stroke-width:4.5}.dg.sel .edl.on{opacity:1}
+.dg.sel .ed.done{opacity:.6}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;font-size:15px;font-weight:700}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{display:inline-block;width:30px;height:4px;border-radius:2px}
+.swipe{display:none;margin:0 0 8px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+@media(max-width:820px){.swipe{display:block}}
+.stepbox{min-height:110px;margin:0 0 12px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:18px;font-weight:600}
+.stepbox>b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
+.ctr{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.ctr button{min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 17px Cairo,sans-serif;cursor:pointer}
+.ctr button.main{background:var(--claret);color:#fff}
+.ctr button:disabled{opacity:.4;cursor:default}
+.ctr button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.map2 .k{direction:ltr}
+.path{display:grid;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.path li{padding:12px 16px;border:2px solid var(--line);border-radius:10px;font-size:17px;font-weight:600}
+.path b{color:var(--teal)}
+.path code{direction:ltr;unicode-bidi:isolate;font:700 15px Cairo,sans-serif;color:var(--claret)}
+
+.sec{padding-top:140px}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 20px;padding:0;list-style:none}
+.five li{padding:16px 6px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.five b{display:block;font-size:19px;font-weight:800;color:var(--teal)}
+.five small{font-size:14px;font-weight:600}
+@media(max-width:700px){.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shift{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.shift>div{flex:1;padding:18px 12px;border:2px solid var(--teal);border-radius:12px;text-align:center}
+.shift>div.r{border-color:var(--claret);background:var(--claret);color:#fff}
+.shift small{display:block;font-size:14px;font-weight:700;opacity:.8}
+.shift b{font-size:clamp(19px,2.8vw,24px);font-weight:900}
+.shift>span{font-size:28px;font-weight:900;color:var(--teal)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.chips button{min-height:48px;padding:8px 16px;border:2px solid var(--claret);border-radius:999px;background:var(--bg);color:var(--claret);font:700 16px Cairo,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--claret);color:#fff}
+.chips button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+#semq button{direction:ltr}
+.nlu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 10px}
+.nlu[hidden]{display:none}
+.nlu>div{padding:16px 10px;border-radius:12px;background:var(--claret);color:#fff;text-align:center}
+.nlu small{display:block;font-size:14px;font-weight:700;opacity:.85}
+.nlu b{font-size:24px;font-weight:900}
+.nlu .ex{display:block;margin-top:4px;font-size:14px;font-weight:600}
+@media(max-width:600px){.nlu{grid-template-columns:minmax(0,1fr)}}
+.ops{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.ops>div{padding:14px 8px;border:2px solid var(--teal);border-radius:12px;text-align:center;font-size:17px;font-weight:700}
+.ops b{display:block;direction:ltr;font-size:26px;font-weight:900;color:var(--teal)}
+.ops span{display:block;font-size:15px;opacity:.8}
+.ops small{display:block;font-size:14px;font-weight:600;opacity:.8}
+.nest{margin:0 0 20px;padding:14px;border:3px solid var(--teal);border-radius:16px}
+.nest>span{display:block;margin:0 0 10px;font-size:18px;font-weight:800;color:var(--teal)}
+.nest>div{margin:0 auto;max-width:360px;padding:16px;border-radius:12px;background:var(--claret);color:#fff;text-align:center;font-size:19px;font-weight:800}
+.nest small{display:block;font-size:14px;font-weight:600}
+.four{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:700px){.four{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.qt{display:grid;gap:10px;margin:0 0 24px}
+.qt>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 16px;border:2px solid var(--line);border-radius:12px}
+.qt p{margin:0;font-size:17px;font-weight:700}
+code{direction:ltr;unicode-bidi:isolate;font:700 15px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--claret)}
+.qt code{padding:4px 10px;border-radius:8px;background:light-dark(#fbeef2,#2c1d22)}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 10px;direction:ltr}
+.cards>div{padding:12px 10px;border:2px solid #e8964a;border-radius:10px 10px 22px 10px;text-align:center;font-size:15px;line-height:1.5;transition:background .3s}
+.cards b{display:block;margin-bottom:4px;font-size:15px;text-decoration:underline}
+.cards>div.hit{background:#ffe34d;border-color:#1a1817;color:#1a1817}
+.cards mark{background:none;color:var(--claret);font-weight:900}
+.cards>div.hit mark{color:#990f3d}
+.cards>div.dim{opacity:.45}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mx{width:100%;min-width:560px;border-collapse:collapse;margin:0 0 10px;font-size:15px;text-align:center;direction:ltr}
+.mx th,.mx td{padding:7px 6px;border:1px solid var(--line)}
+.mx thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800;font-size:14px}
+.mx tbody th{background:light-dark(#e3f1f2,#1d2a2d);font-weight:800;text-align:left}
+.mx td.one{font-weight:900;color:var(--teal)}
+.mx tr.sel th,.mx tr.sel td{outline:3px solid var(--claret);outline-offset:-3px}
+.mx tr.res td,.mx tr.res th{background:var(--claret);color:#fff;font-weight:900}
+.mx td.hitc{background:#ffe34d;color:#1a1817}
+.qb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.qb label{display:grid;gap:4px;font-size:15px;font-weight:700}
+.qb select{min-height:48px;padding:6px 10px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:700 16px Cairo,sans-serif;direction:ltr}
+.qb select:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(max-width:600px){.qb{grid-template-columns:minmax(0,1fr)}}
+.calc2{min-height:90px;margin:0 0 14px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:17px;font-weight:600}
+.calc2 .line{display:block;margin:4px 0;direction:ltr;text-align:left;font:700 16px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.calc2 .line em{font-style:normal;color:var(--claret);font-weight:900}
+.formula{margin:0 0 18px;padding:18px;border-radius:12px;background:var(--teal);color:#fff;text-align:center;direction:ltr;font:700 clamp(20px,3.6vw,28px) "Times New Roman",serif}
+.vennw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:16px;align-items:start;margin:0 0 24px}
+@media(max-width:800px){.vennw{grid-template-columns:minmax(0,1fr)}}
+.vennw .dg{margin:0}
+.dg .vc{fill:none;stroke:var(--ink);stroke-width:2}
+.dg .vf{fill:#8db734}
+.dg .vl{font-size:15px;font-weight:800;fill:var(--ink)}
+.dg .vk{font-size:20px;font-weight:900;fill:var(--ink)}
+.dg .vhl{fill:var(--claret);opacity:0;transition:opacity .3s}
+.dg .vhl.on{opacity:.55}
+.tt{width:100%;border-collapse:collapse;font-size:15px;text-align:center}
+.tt th,.tt td{padding:6px;border:1px solid var(--line)}
+.tt thead th{background:light-dark(#f0f1f2,#24272c);font-weight:800}
+.tt tbody tr{cursor:pointer}
+.tt tbody tr:focus-visible{outline:3px solid var(--claret);outline-offset:-3px}
+.tt tr.y td:last-child{background:#8db734;color:#fff;font-weight:900}
+.tt tr.on td{background:light-dark(#fbeef2,#2c1d22)}
+.tt tr.on.y td:last-child{background:#8db734}
+.tt .why{text-align:left;direction:ltr;font:600 14px ui-monospace,Menlo,monospace;white-space:nowrap}
+.sim{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 14px;direction:ltr;font-size:18px;font-weight:700}
+.sim>div{padding-left:14px;border-left:3px solid var(--claret)}
+.sim p{margin:4px 0}
+.sim b{color:var(--claret);font-size:22px}
+.sim small{display:block;direction:rtl;text-align:left;font-size:14px;font-weight:600;opacity:.8}
+.given{margin:0 0 16px;padding:16px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:700}
+.given p{margin:4px 0}
+.steps2{display:grid;gap:10px;margin:0 0 20px;padding-inline-start:24px;font-size:17px;font-weight:600}
+.steps2 code{display:inline-block;margin-top:4px;overflow-wrap:anywhere}
+.dchk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.dchk>div{display:grid;gap:8px}
+.dchk button{min-height:56px;padding:8px;border:2px solid var(--teal);border-radius:12px;background:var(--bg);color:var(--ink);font:800 17px Cairo,sans-serif;cursor:pointer}
+.dchk button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.dchk button small{display:block;direction:ltr;font:700 15px ui-monospace,Menlo,monospace;color:var(--teal)}
+.dchk .ok button{border-color:#5c8a1c;background:#8db734;color:#fff}.dchk .ok button small{color:#fff}
+.dchk .no button{border-color:var(--claret);background:var(--claret);color:#fff}.dchk .no button small{color:#fff}
+.dchk .why{font-size:15px;font-weight:600}
+.dchk .why[hidden]{display:none}
+@media(max-width:600px){.dchk{grid-template-columns:minmax(0,1fr)}}
+.quiz{margin:0 0 20px;padding:16px 18px;border:2px solid var(--line);border-radius:14px}
+.quiz>p{margin:0 0 10px;font-size:17px;font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+.opts button{min-height:48px;border:2px solid var(--teal);border-radius:10px;background:var(--bg);color:var(--ink);font:800 18px Cairo,sans-serif;cursor:pointer}
+.opts button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.opts button.ok{background:#8db734;border-color:#5c8a1c;color:#fff}
+.opts button.no{background:var(--claret);border-color:var(--claret);color:#fff}
+@media(max-width:500px){.opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fb{margin-top:10px;font-size:17px;font-weight:600}
+.fb b{color:var(--claret)}
+#exm[hidden]{display:none}
+.space .wd{font-size:20px;font-weight:700}
+.space .pt{fill:var(--teal)}
+.space .cl{fill:none;stroke-width:2;stroke-dasharray:6 5}
+.space .cl.a{stroke:var(--teal)}.space .cl.b{stroke:#5c8a1c}
+.space .qp{fill:var(--claret);transition:transform .6s}
+.space .ql{font-size:15px;font-weight:900;fill:var(--claret)}
+.space .ax{stroke:var(--line);stroke-width:2}
+.part button span.k2{display:inline-block;flex:none;width:auto;height:auto;padding:1px 8px;border-radius:6px;font-size:15px;line-height:1.5}
+.part button bdi{direction:ltr;unicode-bidi:isolate}
+.cut{margin:8px 0 24px!important}
+.duo p b{display:inline;margin:0;font-size:inherit}
+.scroll{overflow-x:auto;max-width:100%}
+
+</style>
+</head>
+<body>
+<section class="title">
+  <h1>نظم البحث عن المعلومات</h1>
+  <span class="sep" aria-hidden="true"></span>
+  <p><b>المحاضرة رقم 2</b>النموذج البولياني</p>
+</section>
+
+<!-- ===================== القسم 1 ===================== -->
+<section class="sec" id="is">
+  <h2>نظم البحث عن المعلومات</h2>
+
+  <div class="blk">
+    <p class="h3">نظم المعلومات (Information System)</p>
+    <p class="lead">أبرز مكونات نظم المعلومات، 5 مكونات:</p>
+    <ul class="five">
+      <li><b>الأشخاص</b><small>People</small></li>
+      <li><b>الأجهزة</b><small>Hardware</small></li>
+      <li><b>البرمجيات</b><small>Software</small></li>
+      <li><b>البيانات</b><small>Data</small></li>
+      <li><b>الشبكات</b><small>Networks</small></li>
+    </ul>
+    <p class="note"><b>لتحفظها:</b> فكّر بنظام الجامعة: في <b>ناس</b> بيستخدموه، شغّال على <b>أجهزة</b>، فيه <b>برامج</b>، بيخزّن <b>بيانات</b>، وكل هالشي مربوط بـ <b>شبكة</b>.</p>
+    <p class="tip">اضغط على كل مكوّن لتعرف شرحه</p>
+    <div class="parts" id="iscomp"></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">أنواع نظم البحث عن المعلومات</p>
+    <p class="tip">اضغط على كل نوع لتعرف شرحه</p>
+    <div class="parts" id="types2"></div>
+    <p class="note" style="margin-top:20px"><b>ربط مع المحاضرة الأولى:</b> هناك كانوا 4 أنواع (الويب، المؤسسية، التجارة الإلكترونية، الموزعة). هون <b>الويب</b> و<b>المؤسسات</b> رجعوا، وانضاف 3 جداد: <b>المكتبات الرقمية</b>، و<b>الوسائط المتعددة</b>، و<b>الذكاء الاصطناعي (RAG)</b>.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">استخدام الذكاء الاصطناعي في نظم البحث عن المعلومات</p>
+    <p class="quote">لقد نقل الذكاء الاصطناعي نظم البحث من مجرد "مطابقة كلمات" إلى "فهم المعنى والسياق"، وأبرز هذه التقنيات هي:</p>
+    <div class="shift"><div><small>قبل</small><b>مطابقة كلمات</b></div><span aria-hidden="true">←</span><div class="r"><small>بعد الذكاء الاصطناعي</small><b>فهم المعنى والسياق</b></div></div>
+    <ol class="cycle" style="margin-bottom:10px">
+      <li>1. البحث الدلالي والتمثيل الشعاعي</li>
+      <li>2. التوليد المعزز بالاسترجاع (RAG)</li>
+      <li>3. فهم اللغات الطبيعية (NLU)</li>
+    </ol>
+  </div>
+
+  <div class="blk">
+    <p class="pair-t">1. البحث الدلالي (Semantic Search) والتمثيل الشعاعي (Embeddings)</p>
+    <p class="quote">بدلاً من البحث عن كلمة "بنك" كمجرد أحرف، يفهم النظام ما إذا كنت تقصد "مؤسسة مالية" أو "ضفة نهر" بناءً على الكلمات المحيطة.</p>
+    <p class="quote">كيف تعمل: يتم تحويل النصوص إلى أرقام (متجهات رياضيّة). الوثائق ذات المعاني المتشابهة توضع قريبة من بعضها في "فضاء رياضي"، مما يسمح للنظام بالعثور على نتائج ذات صلة حتى لو لم تستخدم نفس الكلمات المفتاحية.</p>
+    <p class="note"><b>ليش «بنك» و«ضفة نهر»؟</b> المثال أصله إنكليزي: كلمة <b>bank</b> بالإنكليزي إلها معنيين: «بنك» (مؤسسة مالية) و«ضفة نهر». والكلمات اللي حواليها هي اللي بتحدد المعنى.</p>
+    <p class="pair-t">جرّب: وين بتنحط جملتك بالفضاء الرياضي؟</p>
+    <p class="tip">اختار جملة، وشوف لوين بتروح النقطة الخمرية (جملتك)</p>
+    <div class="chips" id="semq">
+      <button type="button" data-q="0" aria-pressed="false">I deposited money at the bank</button>
+      <button type="button" data-q="1" aria-pressed="false">We sat on the bank of the river</button>
+    </div>
+    <div class="dg" id="space"></div>
+    <div class="stepbox" id="sbs" aria-live="polite"><b>الفضاء الرياضي</b><span>كل كلمة أو جملة صارت نقطة (متجه). والنقاط اللي معناها قريب بتكون قريبة من بعض: مجموعة المال تحت، ومجموعة النهر فوق.</span></div>
+    <p class="cut">الرسمة للتوضيح بس: الفضاء الحقيقي فيه مئات الأبعاد، مو بُعدين.</p>
+  </div>
+
+  <div class="blk">
+    <p class="pair-t">2. التوليد المعزز بالاسترجاع (RAG - Retrieval-Augmented Generation)</p>
+    <p class="quote">هذه هي التقنية الثورية التي تعتمد عليها برامج مثل (ChatGPT) عند البحث في الإنترنت.</p>
+    <p class="quote">الآلية: عند طرح سؤال، يقوم النظام أولاً باسترجاع أدق الوثائق من قاعدة بيانات ضخمة، ثم يمررها لنموذج لغوي كبير (LLM) ليولد إجابة طبيعية ودقيقة بناءً على تلك المعلومات المحددة، بدلاً من التخمين.</p>
+    <p class="note"><b>لتحفظ الاسم:</b> Retrieval = استرجاع (أول خطوة)، Augmented = معزّز (السؤال بيتعزّز بالوثائق)، Generation = توليد (النموذج بيولّد الجواب).</p>
+    <p class="tip">اضغط «الخطوة التالية» وتابع كيف بيشتغل RAG</p>
+    <div class="dg" id="rag"></div>
+    <div class="stepbox" id="sbr" aria-live="polite"><b>جاهز؟</b><span>اضغط «الخطوة التالية» لتبلّش.</span></div>
+    <div class="ctr"><button type="button" id="rpv">الخطوة السابقة</button><button type="button" class="main" id="rnx">الخطوة التالية</button></div>
+  </div>
+
+  <div class="blk">
+    <p class="pair-t">3. فهم اللغات الطبيعية (NLU)</p>
+    <p class="quote">تسمح هذه التقنية للنظام بالتعامل مع الأسئلة الطويلة والمعقدة (Long-tail queries).</p>
+    <p class="quote">مثال: بدلاً من كتابة "طقس لندن غداً"، يمكنك سؤال النظام: "هل أحتاج لمظلة في لندن صباح الثلاثاء؟". سيفهم الذكاء الاصطناعي أن المكان هو لندن، والنية هي المطر، والزمن هو الثلاثاء.</p>
+    <div class="duo">
+      <div><b>بدون NLU</b><p>«طقس لندن غداً»<span class="ex">كلمات مفتاحية قصيرة</span></p></div>
+      <div class="r"><b>مع NLU</b><p>«هل أحتاج لمظلة في لندن صباح الثلاثاء؟»<span class="ex">سؤال طويل بلغتك الطبيعية</span></p></div>
+    </div>
+    <button type="button" class="go2" id="nluB" style="display:block;margin:0 auto 14px">خلّي النظام يفهم السؤال</button>
+    <div class="nlu" id="nluR" hidden>
+      <div><small>المكان</small><b>لندن</b></div>
+      <div><small>النية</small><b>المطر</b><span class="ex">لأن «مظلة» بتعني إنك خايف من المطر</span></div>
+      <div><small>الزمن</small><b>الثلاثاء</b></div>
+    </div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">استراتيجيات للمستخدم (كيف تبحث بذكاء؟)</p>
+    <p class="quote">يمكنك تحسين نتائجك مباشرة باستخدام تقنيات البحث المتقدمة:</p>
+    <p class="tip">اضغط على كل استراتيجية لتعرف شرحها ومثالها</p>
+    <div class="parts" id="strat"></div>
+    <p class="pair-t">الروابط المنطقية بجملة وحدة لتحفظها:</p>
+    <div class="ops">
+      <div><b>AND</b><span>و</span>بيضيّق<small>لازم الكلمتين</small></div>
+      <div><b>OR</b><span>أو</span>بيوسّع<small>أي وحدة منهن</small></div>
+      <div><b>NOT</b><span>ليس</span>بيستبعد<small>بلا هالكلمة</small></div>
+    </div>
+    <p class="note"><b>انتبه:</b> هالروابط الثلاثة هنّ نفسهن أساس <b>النموذج البولياني</b> اللي رح ندرسه بآخر المحاضرة.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">استرجاع المعلومات أو استحضار المعلومات (Information Retrieval)</p>
+    <p class="quote">هو أحد النظم الفرعية في <u>نظام المعلومات</u> ووظيفته الأساسية هي تخزين واسترجاع المعلومات وفقاً لاحتياجات مجتمع المستفيدين.</p>
+    <p class="quote">ويمكن تعريفه أيضاً على أنه ((علم البحث عن الوثائق وعن <u>المعلومات</u> داخل الوثائق وعن <u>البيانات الوصفية</u> التي تصف الوثائق، بالإضافة إلى البحث في <u>قواعد البيانات</u> و<u>شبكة الانترنت</u>)).</p>
+    <div class="nest"><span>نظام المعلومات</span><div>استرجاع المعلومات<small>نظام فرعي جوّاته</small></div></div>
+    <p class="note"><b>التعريف الأول:</b> استرجاع المعلومات جزء من نظام المعلومات (اللي درسنا مكوناته فوق)، وشغلته شغلتين: <b>تخزين</b> و<b>استرجاع</b>، حسب شو بدهم المستفيدين.</p>
+    <p class="pair-t">التعريف التاني: علم البحث عن 4 أشياء</p>
+    <ul class="three four">
+      <li>الوثائق<small>نفسها</small></li>
+      <li>المعلومات<small>داخل الوثائق</small></li>
+      <li>البيانات الوصفية<small>اللي بتوصف الوثائق</small></li>
+      <li>قواعد البيانات وشبكة الإنترنت</li>
+    </ul>
+    <p class="note"><b>البيانات الوصفية (Metadata):</b> معلومات <b>عن</b> الوثيقة مو <b>من</b> محتواها. مثلاً لكتاب: العنوان، المؤلف، سنة النشر، عدد الصفحات.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">المفردات الأساسية في نظم استرجاع المعلومات</p>
+    <p class="quote">تُعتبر المفردات التالية أساسية في استرجاع المعلومات:</p>
+    <p class="tip">اضغط على كل مفردة لتعرف معناها. والمثال جوّاها من مثال الأفلام اللي رح يجي بالنموذج البولياني</p>
+    <div class="parts" id="vocab"></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الهيكلية العامة لنظام استرجاع المعلومات</p>
+    <div class="leg"><span><i style="background:var(--teal)"></i>الدخل</span><span><i style="background:var(--claret)"></i>الخرج</span></div>
+    <div class="dg" id="arch"></div>
+    <p class="quote">وحيث يكون الدخل مكنز يتألف من مجموعة من الوثائق المكتوبة باللغة الطبيعية واستعلام المستخدم بشكل نص. أما الخرج فيكون قائمة من الوثائق المرتبة والمحققة للاستعلام.</p>
+    <div class="duo">
+      <div><b>الدخل (شغلتين)</b><p>1. المكنز (Documents corpus): وثائق مكتوبة باللغة الطبيعية.<br>2. الاستعلام (Query String): سؤال المستخدم كنص.</p></div>
+      <div class="r"><b>الخرج (شغلة وحدة)</b><p>قائمة وثائق <b>مرتبة</b> (Ranked Documents) و<b>محققة للاستعلام</b>: Doc1 أول، بعدها Doc2، بعدها Doc3.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== القسم 2 ===================== -->
+<section class="sec sec2" id="models">
+  <h2>نماذج الاسترجاع التقليدية</h2>
+  <p class="quote">تستخدم نظم البحث عن المعلومات نماذج رياضية لتنفيذ عمليات البحث:</p>
+  <div class="duo">
+    <div><b>النموذج المنطقي أو البولياني<br><small style="font-size:15px">Boolean Model</small></b><p>يعتمد على معاملات (AND, OR, NOT) للمطابقة.</p></div>
+    <div class="r"><b>نموذج فضاء الأشعة<br><small style="font-size:15px">Vector Space Model</small></b><p>يمثل المستندات كأشعة رياضية لقياس درجة التشابه بينها.</p></div>
+  </div>
+  <p class="quote">تعتبر هذه النظم الأداة الأساسية لمواجهة "الإغراق المعلوماتي" في العصر الرقمي، حيث تحول الفوضى المعلوماتية إلى نتائج منظمة ومفيدة.</p>
+  <p class="note"><b>ربط:</b> «الفوضى المعلوماتية» هي نفسها أول تحدي بالمحاضرة الأولى (كمية البيانات الهائلة). وفكرة «الأشعة» قريبة من التمثيل الشعاعي (Embeddings) اللي شفناه فوق.</p>
+  <p class="so"><b>بهالمحاضرة:</b> رح ندرس النموذج البولياني بالتفصيل.</p>
+</section>
+
+<!-- ===================== القسم 3 ===================== -->
+<section class="sec sec2" id="boolean">
+  <h2>النموذج البولياني</h2>
+
+  <div class="blk">
+    <p class="quote">يُمكن أن يكون المطلوب في النموذج البولياني:</p>
+    <div class="qt">
+      <div><p>إيجاد الوثائق التي تحوي كلمة معينة.</p><code>Jack</code></div>
+      <div><p>إيجاد الوثائق التي تحوي كلمة معينة ولا تحوي كلمة معينة أخرى.</p><code>Gun AND NOT Crime</code></div>
+      <div><p>إيجاد الوثائق التي تحوي عدة كلمات معينة.</p><code>Captain AND Gun</code></div>
+    </div>
+    <p class="quote">من أبسط طرق تمثيل الوثائق في هذا النموذج هو استخدام مصفوفة وثيقة – حدّ (document-term) حيث يوضع 1 عندما تكون الكلمة موجودة في الوثيقة.</p>
+    <p class="note"><b>يعني:</b> جدول، كل <b>سطر</b> فيه كلمة (حد)، وكل <b>عمود</b> وثيقة. إذا الكلمة موجودة بالوثيقة منحط <b>1</b>، وإذا مو موجودة منحط <b>0</b>.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال: مكنز من 8 أفلام</p>
+    <p class="lead">لنبدأ بالمثال البسيط التالي: ليكن لدينا مجموعة الوثائق التالية (مكنز corpus). كل وثيقة فيلم، وجوّاها كلماتها:</p>
+    <div class="cards" id="cards"></div>
+    <p class="cut">بأول شريحة من المثال ما كانت كلمة Captain موجودة. الدكتور ضافها بالشرائح اللي بعدها (لـ The curse of the black pearl وTintin وTitanic)، فاعتمدناها هون.</p>
+
+    <p class="pair-t">مصفوفة وثيقة – حدّ (document-term)</p>
+    <div class="scroll"><table class="mx" id="mx"></table></div>
+    <p class="cut">ملاحظة: بالمصفوفة، Ocean = 1 لفيلم Black pearl، مع إنها مو مكتوبة بكلماته بالشريحة. نقلناها متل ما هي بالمحاضرة.</p>
+
+    <p class="pair-t">جرّب الاستعلام بنفسك</p>
+    <p class="tip">ابدأ بأمثلة الدكتور، أو ركّب استعلامك. الوثائق المطابقة بتتلوّن، وبيطلع الحساب تحت</p>
+    <div class="chips" id="presets">
+      <button type="button" data-p="Jack||" aria-pressed="false">Jack</button>
+      <button type="button" data-p="Captain|AND|Gun" aria-pressed="false">Captain AND Gun</button>
+      <button type="button" data-p="Ship|OR|Bond" aria-pressed="false">Ship OR Bond</button>
+      <button type="button" data-p="Gun|AND NOT|Crime" aria-pressed="false">Gun AND NOT Crime</button>
+    </div>
+    <div class="qb">
+      <label>الحد الأول<select id="qa"></select></label>
+      <label>المعامل<select id="qo"><option value="">(بدون)</option><option>AND</option><option>OR</option><option>AND NOT</option></select></label>
+      <label>الحد التاني<select id="qb"></select></label>
+    </div>
+    <div class="calc2" id="calc" aria-live="polite"></div>
+    <p class="note"><b>شو معنى <code>&amp;&amp;</code>؟</b> هو AND بين الأرقام خانة خانة: بتطلع 1 بس إذا الخانتين 1. وOR بتطلع 1 إذا وحدة منهن على الأقل 1. وNOT بتقلب 1 لـ 0 و0 لـ 1.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الاستعلام بالمعاملات المنطقية</p>
+    <p class="quote">في هذا النموذج يتم استخدام المعاملات المنطقية (AND, OR, NOT) في الاستعلام. ويتميز بالدقة والوضوح. مثلاً: يقوم الاستعلام التالي بالاستعلام عن الوثائق التي تحوي الحد a وتحوي إما الحد b أو لا تحوي الحد c.</p>
+    <p class="formula">query = k<sub>a</sub> ∧ (k<sub>b</sub> ∨ ¬k<sub>c</sub>)</p>
+    <div class="ops">
+      <div><b>∧</b>AND<small>و</small></div>
+      <div><b>∨</b>OR<small>أو</small></div>
+      <div><b>¬</b>NOT<small>ليس</small></div>
+    </div>
+    <div class="vennw">
+      <div class="dg" id="venn"></div>
+      <div>
+        <p class="lead" style="margin-top:0">كل منطقة بالرسمة إلها 3 أرقام (k<sub>a</sub>, k<sub>b</sub>, k<sub>c</sub>): 1 يعني الوثيقة فيها الحد، و0 يعني ما فيها. المناطق الخضرا هي اللي بتحقق الاستعلام.</p>
+        <p class="tip">اضغط على أي سطر لتشوف الحساب، وبتتلوّن منطقته بالرسمة</p>
+        <div class="scroll"><table class="tt" id="tt"></table></div>
+      </div>
+    </div>
+    <p class="quote">تكون قيمة التشابه بين استعلام ووثيقة إما 0 أو 1 فقط:</p>
+    <div class="sim"><span>sim(q, d<sub>j</sub>) =</span><div><p><b>1</b> if document satisfies the boolean query<small>إذا الوثيقة بتحقق الاستعلام</small></p><p><b>0</b> otherwise<small>غير هيك</small></p></div></div>
+    <p class="note"><b>يعني:</b> ما في «نص مطابقة». الوثيقة يا بتطلع بالنتائج (1) يا ما بتطلع (0).</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال 1</p>
+    <p class="lead">على نفس الاستعلام: query = k<sub>a</sub> ∧ (k<sub>b</sub> ∨ ¬k<sub>c</sub>)</p>
+    <p class="lead">وبالتالي تكون الوثائق الموافقة للاستعلام (Similar/Matching documents)، والوثائق غير الموافقة للاستعلام (Unmatched documents):</p>
+    <p class="tip">اضغط على كل وثيقة لتشوف ليش هي موافقة أو لأ</p>
+    <div class="parts" id="ex1"></div>
+    <p class="note"><b>لاحظ:</b> بالوثيقة md<sub>1</sub> الحد k<sub>a</sub> مكرر مرتين، والحدين k<sub>d</sub> وk<sub>e</sub> ما إلهن علاقة بالاستعلام. البولياني بيهتم بس <b>موجود أو لأ</b>، مو قديش مكرر.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">الفصل النظامي (شو يعني؟)</p>
+    <p class="note" style="margin-top:0"><b>الفصل النظامي</b> هو إنك تكتب الاستعلام كمجموعة حالات بينها OR (∨). كل حالة بتحدد قيمة كل حد بالترتيب: <b>1</b> لازم موجود، <b>0</b> لازم مو موجود، <b>_</b> ما بتفرق (0 أو 1). وبعدين منفكّ كل <b>_</b> لحالتين.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال 2</p>
+    <div class="given">
+      <p>ليكن لدينا: Set of index term = {k<sub>1</sub>, k<sub>2</sub>, k<sub>3</sub>, k<sub>4</sub>, k<sub>5</sub>}</p>
+      <p>D<sub>1</sub> = (0,1,1,0,0) · D<sub>2</sub> = (1,1,0,1,0) · D<sub>3</sub> = (1,1,1,1,0)</p>
+      <p>Q<sub>1</sub> = k<sub>1</sub> ∧ k<sub>3</sub> ∧ ¬k<sub>5</sub></p>
+    </div>
+    <ol class="steps2">
+      <li><b>شو بيطلب الاستعلام؟</b> k<sub>1</sub> لازم 1، وk<sub>3</sub> لازم 1، وk<sub>5</sub> لازم 0. أما k<sub>2</sub> وk<sub>4</sub> ما إلهن ذكر، فما بتفرق.</li>
+      <li><b>شكل الفصل النظامي للاستعلام:</b> <code>(1, _, 1, _, 0)</code></li>
+      <li><b>أي:</b> منفكّ الـ <b>_</b> التنتين (كل وحدة 0 أو 1)، فبيطلع 4 حالات:<br><code>Q1 = (1,0,1,0,0) ∨ (1,1,1,0,0) ∨ (1,0,1,1,0) ∨ (1,1,1,1,0)</code></li>
+    </ol>
+    <p class="tip">اضغط على كل وثيقة لتتحقق منها</p>
+    <div class="dchk" id="ex2"></div>
+    <p class="so"><b>النتيجة:</b> وبالتالي تكون الوثيقة D<sub>3</sub> فقط هي الموافقة للاستعلام.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مثال 3</p>
+    <div class="given">
+      <p>ليكن لدينا: نفس الحدود {k<sub>1</sub>, …, k<sub>5</sub>} ونفس الوثائق D<sub>1</sub> وD<sub>2</sub> وD<sub>3</sub></p>
+      <p>Q = (k<sub>1</sub> ∨ ¬k<sub>3</sub>) ∧ k<sub>5</sub></p>
+    </div>
+    <ol class="steps2">
+      <li><b>شو بيطلب الاستعلام؟</b> k<sub>5</sub> لازم 1. وبالقوس: إما k<sub>1</sub> = 1، أو k<sub>3</sub> = 0. يعني الحالات المقبولة لـ (k<sub>1</sub>, k<sub>3</sub>) هي: (1,1) و(1,0) و(0,0). والحالة الوحيدة المرفوضة هي (0,1).</li>
+      <li><b>شكل الفصل النظامي للاستعلام</b> (3 حالات):<br><code>(1,_,1,_,1) ∨ (1,_,0,_,1) ∨ (0,_,0,_,1)</code></li>
+      <li><b>أي:</b> كل حالة فيها <b>_</b> تنتين، فبتطلع 4 حالات، والمجموع 3 × 4 = 12:<br><code>Q = (1,0,1,0,1) ∨ (1,0,1,1,1) ∨ (1,1,1,0,1) ∨ (1,1,1,1,1) ∨ (1,0,0,0,1) ∨ (1,0,0,1,1) ∨ (1,1,0,0,1) ∨ (1,1,0,1,1) ∨ (0,0,0,0,1) ∨ (0,0,0,1,1) ∨ (0,1,0,0,1) ∨ (0,1,0,1,1)</code></li>
+    </ol>
+    <p class="tip">اضغط على كل وثيقة لتتحقق منها</p>
+    <div class="dchk" id="ex3"></div>
+    <p class="so"><b>النتيجة:</b> وبالتالي، لا يوجد أي وثيقة موافقة للاستعلام. والسبب الأسهل: كل الحالات بآخرها 1 (k<sub>5</sub>)، وكل الوثائق بآخرها 0.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">مساوئ النموذج البولياني</p>
+    <p class="tip">اضغط على كل نقطة لتعرف شرحها</p>
+    <div class="parts" id="cons"></div>
+    <p class="note" style="margin-top:20px"><b>ربط مع المحاضرة الأولى:</b> النموذج البولياني بيشتغل متل «البحث عن المعطيات»: <b>تطابق تام</b>، والنتيجة يا 1 يا 0. ومشان هيك ما فيه «ذو صلة» ولا ترتيب، وهنّ بالضبط الشغلتين اللي بيميزوا «البحث عن المعلومات».</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">تمارين</p>
+    <div class="given">
+      <p>لتكن الوثائق:</p>
+      <p dir="ltr" style="text-align:left">D<sub>1</sub> = "computer information retrieval"<br>D<sub>2</sub> = "computer retrieval"<br>D<sub>3</sub> = "information"<br>D<sub>4</sub> = "computer information"</p>
+    </div>
+    <div class="quiz" id="qz1" data-ans="0">
+      <p class="pair-t">تمرين 1: <bdi dir="ltr">Q<sub>1</sub> = "information ∧ retrieval"</bdi></p>
+      <p>تكون الوثائق الموافقة للاستعلام:</p>
+      <div class="opts"><button type="button">a) D<sub>1</sub></button><button type="button">b) D<sub>2</sub></button><button type="button">c) D<sub>3</sub></button><button type="button">d) D<sub>4</sub></button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <div class="quiz" id="qz2" data-ans="2">
+      <p class="pair-t">تمرين 2: <bdi dir="ltr">Q<sub>1</sub> = "information ∧ ¬computer"</bdi></p>
+      <p>تكون الوثائق الموافقة للاستعلام:</p>
+      <div class="opts"><button type="button">a) D<sub>1</sub></button><button type="button">b) D<sub>2</sub></button><button type="button">c) D<sub>3</sub></button><button type="button">d) D<sub>4</sub></button></div>
+      <div class="fb" aria-live="polite"></div>
+    </div>
+    <p class="pair-t">مصفوفة التمارين (لتتأكد من حلك)</p>
+    <button type="button" class="go2" id="exmB" style="display:block;margin:0 auto 14px">اعرض المصفوفة</button>
+    <div class="scroll" id="exm" hidden><table class="mx">
+      <thead><tr><th></th><th>D<sub>1</sub></th><th>D<sub>2</sub></th><th>D<sub>3</sub></th><th>D<sub>4</sub></th></tr></thead>
+      <tbody>
+        <tr><th>computer</th><td>1</td><td>1</td><td>0</td><td>1</td></tr>
+        <tr><th>information</th><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><th>retrieval</th><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+      </tbody>
+    </table>
+    <p class="note">تمرين 1: information AND retrieval = 1011 && 1100 = <b>1000</b> ← D<sub>1</sub><br>تمرين 2: information AND NOT computer = 1011 && NOT(1101) = 1011 && 0010 = <b>0010</b> ← D<sub>3</sub></p></div>
+  </div>
+</section>
+
+<script>
+{
+  function group(id, list, key) {
+    const box = document.getElementById(id);
+    box.innerHTML = list.map(([t, m], i) =>
+      `<div class="part"><button type="button" id="${key}${i}" aria-expanded="false" aria-controls="${key}m${i}"><span>${i + 1}</span>${t}</button><div id="${key}m${i}">${m}</div></div>`
+    ).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', open);
+      document.getElementById(b.getAttribute('aria-controls')).classList.toggle('open', open);
+    });
+  }
+
+  function diagram(box, def, onPick) {
+    let lay = null, st = { n: {}, e: {}, sel: false };
+    const P = L => id => L.n[id];
+    function clip(r, tx, ty) {
+      const [cx, cy, w, h] = r, dx = tx - cx, dy = ty - cy;
+      if (!dx && !dy) return [cx, cy];
+      const t = Math.min((w / 2 + 6) / Math.abs(dx || 1e-9), (h / 2 + 6) / Math.abs(dy || 1e-9));
+      return [cx + dx * t, cy + dy * t];
+    }
+    function render() {
+      const L = (def.tall && box.clientWidth < 620) ? def.tall : def.wide;
+      if (L === lay) return;
+      lay = L;
+      const p = P(L), [VW, VH] = L.size;
+      let h = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${def.label}"><defs>` +
+        ['i', 'q'].map(c => `<marker id="${def.id}m${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk${c}"/></marker>`).join('') + '</defs>';
+      (L.bands || []).forEach(([t, x, y, w, hh]) => {
+        h += `<rect class="band" x="${x}" y="${y}" width="${w}" height="${hh}" rx="14"/><text class="bandt" x="${x + 14}" y="${y + 26}">${t}</text>`;
+      });
+      def.edges.forEach((e, i) => {
+        const a = p(e.f), b = p(e.t);
+        let segs = [];
+        if (e.abs && L === def.wide) segs = [e.abs];
+        else {
+          const s = clip(a, b[0], b[1]), t = clip(b, a[0], a[1]);
+          const n = e.n || 1, len = Math.hypot(t[0] - s[0], t[1] - s[1]), ox = -(t[1] - s[1]) / len, oy = (t[0] - s[0]) / len;
+          for (let k = 0; k < n; k++) {
+            const off = (k - (n - 1) / 2) * 16;
+            segs.push([[s[0] + ox * off, s[1] + oy * off], [t[0] + ox * off, t[1] + oy * off]]);
+          }
+        }
+        segs.forEach(pts => {
+          h += `<path class="ed ${e.c}" data-e="${i}" d="M${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join('L')}" marker-end="url(#${def.id}m${e.c})"${e.bi ? ` marker-start="url(#${def.id}m${e.c})"` : ''}/>`;
+        });
+        if (e.lab && L === def.wide) h += `<text class="edl ${e.c}" data-e="${i}" x="${e.lab[1]}" y="${e.lab[2]}" text-anchor="middle">${e.lab[0]}</text>`;
+      });
+      def.nodes.forEach(n => {
+        const [cx, cy, w, hh] = p(n.id), x = cx - w / 2, y = cy - hh / 2;
+        let g = `<g class="nd" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.en.replace('|', ' ')} - ${n.ar}">`;
+        if (n.k === 'cloud') g += `<ellipse class="sh" cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${hh / 2}"/>`;
+        else if (n.k === 'db') {
+          const r = 11;
+          g += `<path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 1 ${x + w},${y + r}V${y + hh - r}A${w / 2},${r} 0 0 1 ${x},${y + hh - r}Z"/><path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 0 ${x + w},${y + r}" style="fill:none"/>`;
+        } else {
+          if (n.k === 'stack') g += `<rect class="sh2" x="${x + 12}" y="${y - 10}" width="${w}" height="${hh}" rx="8"/><rect class="sh2" x="${x + 6}" y="${y - 5}" width="${w}" height="${hh}" rx="8"/>`;
+          g += `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>`;
+        }
+        const lines = n.en.split('|'), tot = lines.length + 1, dy = n.k === 'db' ? 7 : 0;
+        let ty = cy - (tot - 1) * 10 + 6 + dy;
+        lines.forEach(l => { g += `<text class="en" x="${cx}" y="${ty}" text-anchor="middle">${l}</text>`; ty += 20; });
+        g += `<text class="ar" x="${cx}" y="${ty}" text-anchor="middle">${n.ar}</text>`;
+        if (n.s) g += `<circle class="num" cx="${x + w - 2}" cy="${y + 2}" r="13"/><text class="numt" x="${x + w - 2}" y="${y + 7}" text-anchor="middle">${n.s}</text>`;
+        h += g + '</g>';
+      });
+      box.innerHTML = h + '</svg>';
+      apply();
+    }
+    function apply() {
+      box.classList.toggle('sel', st.sel);
+      box.querySelectorAll('.nd').forEach(g => { g.classList.remove('on', 'done'); const c = st.n[g.dataset.id]; if (c) g.classList.add(c); });
+      box.querySelectorAll('[data-e]').forEach(g => { g.classList.remove('on', 'done'); const c = st.e[g.dataset.e]; if (c) g.classList.add(c); });
+    }
+    const pick = g => g && onPick && onPick(g.dataset.id);
+    box.addEventListener('click', e => pick(e.target.closest('.nd')));
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.nd'); if (g) { e.preventDefault(); pick(g); } } });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(render); ro.observe(box); } else addEventListener("resize", render);
+    render();
+    return { set(s) { st = s; apply(); } };
+  }
+
+
+  const gid = id => document.getElementById(id);
+  const dl = rows => `<dl>${rows.map(([k, v]) => `<div><dt>${k}: </dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  const q = t => `<blockquote>«${t}»</blockquote>`;
+
+  group('iscomp', [
+    ['الأشخاص <span class="k2">People</span>', q('الأشخاص: المستخدمون والمتخصصون.') + dl([['بالبسيط', 'الناس اللي بيتعاملوا مع النظام: <b>مستخدمين</b> بيستفيدوا منه، و<b>متخصصين</b> بيبنوه وبيشغّلوه وبيصونوه.'], ['مثال', 'الطلاب والموظفين بنظام الجامعة، ومهندسين قسم المعلوماتية.']])],
+    ['الأجهزة <span class="k2">Hardware</span>', q('الأجهزة (Hardware): الحاسبات والخوادم.') + dl([['بالبسيط', 'كل شي مادي بينلمس: الكمبيوترات اللي بيشتغل عليها المستخدمين، والخوادم (Servers) اللي شغّال عليها النظام.'], ['مثال', 'كمبيوتر الموظف، وسيرفر الجامعة.']])],
+    ['البرمجيات <span class="k2">Software</span>', q('البرمجيات (Software): التطبيقات والبرامج.') + dl([['بالبسيط', 'البرامج اللي بتشغّل النظام وبتخلّي الناس تستخدمه.'], ['مثال', 'تطبيق نظام الجامعة، ونظام التشغيل، وقاعدة البيانات.']])],
+    ['البيانات <span class="k2">Data</span>', q('البيانات (Data): المعلومات الخام المراد معالجتها.') + dl([['بالبسيط', 'نفس تعريف المعطيات بالمحاضرة الأولى: شي خام لسا ما انعالج، والنظام بيعالجه ليطلّع منه معلومات.'], ['مثال', 'أسماء الطلاب وعلاماتهم.']])],
+    ['الشبكات <span class="k2">Networks</span>', q('الشبكات (Networks): وسائل الاتصال.') + dl([['بالبسيط', 'اللي بيربط الأجهزة ببعضها وبالإنترنت، لحتى توصل البيانات من مكان لمكان.'], ['مثال', 'شبكة الجامعة الداخلية، والإنترنت.']])]
+  ], 'is');
+
+  group('types2', [
+    ['محركات البحث على الويب', q('مثل Google، التي تفهرس مليارات الصفحات لتوفير وصول سريع للمعلومات.') + dl([['بالبسيط', 'بتبحث بالإنترنت كله، وبتفهرس الصفحات مسبقاً لحتى توصلك للمعلومة بسرعة.'], ['مثال', 'Google.']])],
+    ['نظم البحث الداخلية للمؤسسات', q('أدوات مخصصة للبحث داخل وثائق الشركة، برامج دعم العملاء، أو الأنظمة القانونية.') + dl([['بالبسيط', 'بتبحث جوّا مؤسسة وحدة بس. نفسها «نظم البحث المؤسسية» بالمحاضرة الأولى.'], ['مثال', 'موظف بيدوّر على عقد قديم بوثائق الشركة، أو موظف دعم بيدوّر على شكوى زبون.']])],
+    ['فهارس المكتبات الرقمية', q('أنظمة متخصصة في استرجاع الكتب والبحوث العلمية والبيانات البيبليوجرافية.') + dl([['بالبسيط', 'بتبحث بالكتب والأبحاث العلمية. و<b>البيانات البيبليوغرافية</b> هي معلومات عن الكتاب أو البحث: عنوانه، مؤلفه، سنة نشره، الناشر.'], ['مثال', 'فهرس مكتبة الجامعة الإلكتروني، أو مواقع الأبحاث العلمية.']])],
+    ['نظم استرجاع الوسائط المتعددة', q('متخصصة في البحث عن الصور ومقاطع الفيديو بناءً على المحتوى أو الأوصاف.') + dl([['بالبسيط', 'بتبحث بالصور والفيديوهات، مو بالنصوص. وبتعتمد على شغلتين: <b>المحتوى</b> (شو في بالصورة نفسها) أو <b>الأوصاف</b> (الكلام المكتوب عن الصورة).'], ['مثال', 'البحث عن صور بـ Google Images، أو البحث بصورة بدل الكلمات.']])],
+    ['نظم الذكاء الاصطناعي <span class="k2">RAG</span>', q('Retrieval-Augmented Generation (RAG): أنظمة حديثة تجمع بين الاسترجاع التقليدي ونماذج اللغة الضخمة لتقديم إجابات دقيقة ومباشرة.') + dl([['بالبسيط', 'بتجيب الوثائق المناسبة أول (استرجاع)، وبعدين نموذج لغة ضخم بيكتبلك جواب مباشر منها. بدل ما يعطيك قائمة روابط، بيعطيك الجواب.'], ['مثال', 'ChatGPT لما يبحث بالإنترنت. وإلها شرح أكتر تحت.']])]
+  ], 'ty');
+
+  group('strat', [
+    ['استخدام الروابط المنطقية <span class="k2">Boolean Operators</span>', q('دمج الكلمات باستخدام "و" (AND) "لتضييق البحث، أو "أو" (OR) "للتوسيعه، أو "ليس" (NOT) لاستبعاد مواضيع غير مرغوبة.') + dl([['AND (و) بيضيّق', '<code>مطاعم AND دمشق</code> ← بس النتائج اللي فيها الكلمتين.'], ['OR (أو) بيوسّع', '<code>سيارة OR عربية</code> ← النتائج اللي فيها أي وحدة منهن.'], ['NOT (ليس) بيستبعد', '<code>جاكوار NOT سيارة</code> ← بدك الحيوان، فبتستبعد نتائج السيارة.']])],
+    ['علامات الاقتباس <span class="k2">" "</span>', q('للبحث عن عبارة مطابقة تماماً بنفس ترتيب الكلمات.') + dl([['بالبسيط', 'بتحط العبارة بين علامتي اقتباس، فالنظام بيدوّر عليها كاملة وبنفس الترتيب، مو على كل كلمة لحالها.'], ['مثال', '<code>"نظم البحث عن المعلومات"</code> بيجيب بس الصفحات اللي فيها هالعبارة بالضبط.']])],
+    ['استخدام الكلمات المفتاحية المحددة', q('استبدال المصطلحات العامة بكلمات أكثر دقة ترتبط مباشرة بالموضوع.') + dl([['بالبسيط', 'بدل كلمة عامة بتجيب نتائج كتير ما إلها علاقة، استخدم كلمة دقيقة.'], ['مثال', 'بدل «مرض القلب» اكتب «ارتفاع ضغط الدم». وبدل «برمجة» اكتب «Python للمبتدئين».']])],
+    ['الفلاتر <span class="k2">Filters</span>', q('تصفية النتائج حسب التاريخ، نوع الملف، أو الموقع الجغرافي لتقليل "الضجيج" في النتائج.') + dl([['بالبسيط', 'بتحدد شروط للنتائج لتشيل اللي ما بدك ياه. و<b>«الضجيج»</b> هو النتائج اللي ما إلها علاقة بطلبك.'], ['3 أنواع فلاتر', '<b>التاريخ</b> (آخر سنة)، <b>نوع الملف</b> (PDF بس)، <b>الموقع الجغرافي</b> (نتائج من سوريا).']])]
+  ], 'st');
+
+  group('vocab', [
+    ['الوثيقة <span class="k2">Document</span>', q('الوثيقة (Document): الوحدة الأساسية للاسترجاع.') + dl([['بالبسيط', 'الشي اللي النظام بيرجّعلك ياه كنتيجة. ممكن تكون صفحة، أو مقالة، أو ملف.'], ['بمثال الأفلام', 'كل فيلم وثيقة، متل Titanic.']])],
+    ['مُعرّف الوثيقة <span class="k2">Doc Id</span>', q('يكون لكل وثيقة مُعرّف (Doc Id).') + dl([['بالبسيط', 'رقم أو اسم مميز لكل وثيقة، ما بيتكرر، لحتى النظام يميّزها عن غيرها.'], ['بمثال الأفلام', 'اسم الفيلم هو المعرّف، أو رقم خانته بالمصفوفة (Titanic هو رقم 4).']])],
+    ['المكنز <span class="k2">Corpus</span>', q('المكنز (Corpus): مجموعة الوثائق.') + dl([['بالبسيط', 'كل الوثائق اللي النظام بيبحث فيها مع بعض.'], ['بمثال الأفلام', 'الأفلام الثمانية كلها.']])],
+    ['الحاجة للمعلومات <span class="k2">Information need</span>', q('الحاجة للمعلومات (Information need): يكون لكل مستخدم حاجة معينة.') + dl([['بالبسيط', 'الشي اللي المستخدم بدو ياه فعلاً براسه. والاستعلام هو محاولة يكتب هالحاجة بكلمات.'], ['بمثال الأفلام', 'بدي فيلم فيه قبطان وفيه مسدسات ← بكتب Captain AND Gun.']])],
+    ['الحد <span class="k2">Term</span>', q('الحد (Term): الوحدة الأساسية (كلمة).') + dl([['بالبسيط', 'كلمة وحدة. والوثائق والاستعلامات كلها مبنية من حدود.'], ['بمثال الأفلام', 'Jack، Ship، Gun... كل سطر بالمصفوفة حد.']])],
+    ['الموافقة أو المناسبة <span class="k2">Relevance</span>', q('الموافقة أو المناسبة (Relevance): مطابقة نتائج الاسترجاع لحاجة المستخدم.') + dl([['بالبسيط', 'قديش النتيجة بتلبي حاجة المستخدم الحقيقية. هي نفسها «ذو الصلة» بالمحاضرة الأولى.'], ['بمثال الأفلام', 'إذا بدك فيلم فيه قبطان ومسدسات، فـ Black pearl نتيجة موافقة.']])]
+  ], 'vo');
+
+  // ---------- semantic space ----------
+  {
+    const box = gid('space');
+    box.classList.add('space');
+    const W = 640, H = 340;
+    const A = [['money', 150, 250], ['loan', 240, 280], ['account', 120, 300], ['deposit', 250, 220]];
+    const B = [['river', 450, 80], ['water', 540, 110], ['shore', 430, 140], ['fish', 560, 60]];
+    const pts = (L, c) => L.map(([w, x, y]) => `<circle class="pt" cx="${x}" cy="${y}" r="6"${c ? ` style="fill:${c}"` : ''}/><text class="wd" x="${x + 10}" y="${y + 5}">${w}</text>`).join('');
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="فضاء رياضي فيه مجموعتين من الكلمات">
+      <line class="ax" x1="30" y1="320" x2="620" y2="320"/><line class="ax" x1="30" y1="20" x2="30" y2="320"/>
+      <ellipse class="cl a" cx="190" cy="262" rx="125" ry="62"/><text class="wd" x="70" y="196" style="fill:var(--teal)">معنى «بنك» (مؤسسة مالية)</text>
+      <ellipse class="cl b" cx="495" cy="100" rx="115" ry="62"/><text class="wd" x="395" y="26" style="fill:#5c8a1c">معنى «ضفة نهر»</text>
+      ${pts(A)}${pts(B, '#5c8a1c')}
+      <g id="qp" style="transform:translate(330px,180px);transition:transform .6s"><circle class="qp" r="10"/><text class="ql" x="14" y="6">bank ?</text></g>
+    </svg>`;
+    const txt = [
+      'الجملة فيها money وdeposited، فالنظام حطّ كلمة bank قريبة من مجموعة المال. يعني فهم إنك بتقصد <b>مؤسسة مالية</b>.',
+      'الجملة فيها river، فالنظام حطّ كلمة bank قريبة من مجموعة النهر. يعني فهم إنك بتقصد <b>ضفة نهر</b>.'
+    ];
+    const pos = ['translate(215px,245px)', 'translate(500px,115px)'];
+    gid('semq').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      gid('semq').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const i = +b.dataset.q;
+      gid('qp').style.transform = pos[i];
+      gid('sbs').innerHTML = `<b>${b.textContent}</b><span>${txt[i]} ولاحظ: حتى لو بحثت بكلمات تانية متل «loan» أو «shore»، رح تلاقي نفس المجموعة، لأن البحث صار بالمعنى مو بالحروف.</span>`;
+    });
+  }
+
+  // ---------- RAG diagram ----------
+  {
+    const def = {
+      id: 'gr', label: 'رسمة آلية RAG',
+      nodes: [
+        { id: 'u', en: 'User Question', ar: 'سؤال المستخدم', s: 1 },
+        { id: 'r', en: 'Retrieval', ar: 'الاسترجاع', s: 2 },
+        { id: 'db', en: 'Database', ar: 'قاعدة بيانات ضخمة', k: 'db', s: 3 },
+        { id: 'd', en: 'Top Documents', ar: 'أدق الوثائق', k: 'stack', s: 4 },
+        { id: 'llm', en: 'LLM', ar: 'نموذج لغوي كبير', s: 5 },
+        { id: 'a', en: 'Answer', ar: 'إجابة طبيعية ودقيقة', s: 6 }
+      ],
+      edges: [
+        { f: 'u', t: 'r', c: 'q', st: 2 },
+        { f: 'r', t: 'db', c: 'i', bi: 1, st: 3 },
+        { f: 'r', t: 'd', c: 'i', st: 4 },
+        { f: 'd', t: 'llm', c: 'q', st: 5 },
+        { f: 'u', t: 'llm', c: 'q', st: 5, abs: [[110, 113], [110, 318], [640, 318], [640, 288]] },
+        { f: 'llm', t: 'a', c: 'q', st: 6 }
+      ],
+      wide: { size: [900, 340], n: { u: [110, 80, 170, 64], r: [380, 80, 160, 64], db: [380, 250, 180, 84], d: [640, 80, 170, 60], llm: [640, 250, 160, 64], a: [800, 170, 160, 70] } },
+      tall: { size: [420, 760], n: { u: [210, 60, 200, 64], r: [110, 200, 160, 64], db: [310, 200, 160, 84], d: [110, 360, 170, 60], llm: [210, 520, 170, 64], a: [210, 680, 220, 64] } }
+    };
+    const steps = [
+      ['سؤال المستخدم', 'المستخدم بيطرح سؤاله، متل ما بيصير بـ ChatGPT.'],
+      ['Retrieval (الاسترجاع)', 'أول خطوة: «يقوم النظام أولاً باسترجاع...». النظام ما بيجاوب دغري، بيروح يدوّر أول.'],
+      ['قاعدة بيانات ضخمة', 'الاسترجاع بيصير من قاعدة بيانات ضخمة (أو من الإنترنت). السهم بالاتجاهين: بيبعت السؤال، وبيرجع بالنتائج.'],
+      ['أدق الوثائق', 'النظام بياخد بس <b>أدق</b> الوثائق المرتبطة بالسؤال، مو كل شي لقاه.'],
+      ['LLM (نموذج لغوي كبير)', 'النظام «يمررها لنموذج لغوي كبير»: النموذج بياخد السؤال <b>والوثائق</b> مع بعض (لاحظ السهمين الداخلين عليه).'],
+      ['الإجابة', 'النموذج بيولّد إجابة طبيعية ودقيقة <b>بناءً على تلك المعلومات المحددة، بدلاً من التخمين</b>. هي الفكرة الأهم: الجواب مبني على وثائق حقيقية.']
+    ];
+    let cur = 0;
+    const g = diagram(gid('rag'), def, id => { cur = def.nodes.find(n => n.id === id).s; show(); });
+    function show() {
+      const n = {}, e = {};
+      def.nodes.forEach(x => { if (x.s === cur) n[x.id] = 'on'; else if (x.s < cur) n[x.id] = 'done'; });
+      def.edges.forEach((x, i) => { if (x.st === cur) e[i] = 'on'; else if (x.st < cur) e[i] = 'done'; });
+      g.set({ n, e, sel: cur > 0 });
+      gid('sbr').innerHTML = cur ? `<b>${cur}. ${steps[cur - 1][0]}</b><span>${steps[cur - 1][1]}</span>` : '<b>جاهز؟</b><span>اضغط «الخطوة التالية» لتبلّش، أو اضغط على أي قطعة بالرسمة.</span>';
+      gid('rpv').disabled = cur === 0;
+      gid('rnx').textContent = cur === steps.length ? 'أعد من الأول' : 'الخطوة التالية';
+    }
+    gid('rnx').addEventListener('click', () => { cur = cur === steps.length ? 0 : cur + 1; show(); });
+    gid('rpv').addEventListener('click', () => { if (cur > 0) { cur--; show(); } });
+    show();
+  }
+
+  gid('nluB').addEventListener('click', () => { const r = gid('nluR'); r.hidden = !r.hidden; gid('nluB').textContent = r.hidden ? 'خلّي النظام يفهم السؤال' : 'خبّي'; });
+
+  // ---------- architecture ----------
+  {
+    const def = {
+      id: 'ga', label: 'الهيكلية العامة لنظام استرجاع المعلومات',
+      nodes: [
+        { id: 'c', en: 'Documents corpus', ar: 'مكنز الوثائق (دخل)', k: 'cloud' },
+        { id: 'user', en: 'User', ar: 'المستخدم' },
+        { id: 'q', en: 'Query String', ar: 'الاستعلام (دخل)' },
+        { id: 'ir', en: 'IR System', ar: 'نظام استرجاع المعلومات' },
+        { id: 'rd', en: 'Ranked Documents', ar: 'وثائق مرتبة (خرج)', k: 'cloud' },
+        { id: 'l', en: '1. Doc1|2. Doc2|3. Doc3', ar: 'القائمة' }
+      ],
+      edges: [
+        { f: 'user', t: 'q', c: 'i' },
+        { f: 'q', t: 'ir', c: 'i' },
+        { f: 'c', t: 'ir', c: 'i' },
+        { f: 'ir', t: 'rd', c: 'q' },
+        { f: 'rd', t: 'l', c: 'q' }
+      ],
+      wide: { size: [860, 420], n: { c: [480, 60, 230, 86], user: [90, 330, 140, 60], q: [240, 205, 170, 64], ir: [480, 205, 200, 90], rd: [480, 360, 230, 86], l: [720, 360, 150, 100] } },
+      tall: { size: [420, 720], n: { c: [210, 60, 240, 86], user: [100, 210, 140, 60], q: [300, 210, 170, 64], ir: [210, 370, 220, 90], rd: [210, 530, 240, 86], l: [210, 665, 220, 90] } }
+    };
+    const g = diagram(gid('arch'), def, null);
+    g.set({ n: { c: 'done', q: 'done', rd: 'on' }, e: {}, sel: false });
+  }
+
+  // ---------- Boolean: corpus ----------
+  const docs = [
+    ['The curse of the black pearl', 'Black pearl', 'Ship Captain Jack Sparrow Caribbean Elizabeth Gun Fight'],
+    ['Finding Nemo', 'Finding Nemo', 'Ocean Fish Nemo Reef Animation'],
+    ['Tintin', 'Tintin', 'Ocean Animation Ship Captain Haddock Tintin'],
+    ['Titanic', 'Titanic', 'Ship Rose Jack Atlantic Ocean England Sink Captain'],
+    ['The Dark Knight', 'Dark Knight', 'Bruce Wayne Batman Joker Harvey Gordon Gun Fight Crime'],
+    ['Skyfall', 'Skyfall', '007 James Bond MI6 Gun Fight'],
+    ['Silence of the Lambs', 'Silence of lambs', 'Hannibal Lector FBI Crime Gun Cannibal'],
+    ['The Ghost Ship', 'Ghost ship', 'Ship Ghost Ocean Death Horror']
+  ];
+  const M = { Ship: '10110001', Jack: '10010000', Bond: '00000100', Gun: '10001110', Ocean: '11110001', Captain: '10110000', Batman: '00001000', Crime: '00001010' };
+  const terms = Object.keys(M);
+  function drawCards(hit, words) {
+    gid('cards').innerHTML = docs.map(([t, , w], i) => {
+      const ws = w.split(' ').map(x => words.includes(x) ? `<mark>${x}</mark>` : x).join(' ');
+      const c = hit ? (hit[i] === '1' ? 'hit' : 'dim') : '';
+      return `<div class="${c}"><b>${t}</b>${ws}</div>`;
+    }).join('');
+  }
+  function drawMx(sel, res, label) {
+    let h = `<thead><tr><th></th>${docs.map(d => `<th>${d[1]}</th>`).join('')}</tr></thead><tbody>`;
+    terms.forEach(t => {
+      h += `<tr class="${sel.includes(t) ? 'sel' : ''}"><th>${t}</th>${[...M[t]].map(v => `<td class="${v === '1' ? 'one' : ''}">${v}</td>`).join('')}</tr>`;
+    });
+    if (res) h += `<tr class="res"><th>${label}</th>${[...res].map(v => `<td>${v}</td>`).join('')}</tr>`;
+    gid('mx').innerHTML = h + '</tbody>';
+  }
+  ['qa', 'qb'].forEach(id => { gid(id).innerHTML = terms.map(t => `<option>${t}</option>`).join(''); });
+  gid('qb').value = 'Gun';
+  const bit = (a, b, f) => [...a].map((x, i) => f(x === '1', b[i] === '1') ? '1' : '0').join('');
+  function run() {
+    const a = gid('qa').value, o = gid('qo').value, b = gid('qb').value;
+    gid('qb').disabled = !o;
+    let res, lines = [], label;
+    const va = M[a];
+    if (!o) { res = va; label = 'النتيجة'; lines.push(`${a} = <em>${va}</em>`); }
+    else {
+      const vb = M[b];
+      if (o === 'AND') { res = bit(va, vb, (x, y) => x && y); lines.push(`${a} AND ${b}`, `${va} && ${vb} = <em>${res}</em>`); }
+      if (o === 'OR') { res = bit(va, vb, (x, y) => x || y); lines.push(`${a} OR ${b}`, `${va} || ${vb} = <em>${res}</em>`); }
+      if (o === 'AND NOT') { const nb = bit(vb, vb, x => !x); res = bit(va, nb, (x, y) => x && y); lines.push(`${a} AND NOT ${b}`, `NOT ${b} = NOT ${vb} = ${nb}`, `${va} && ${nb} = <em>${res}</em>`); }
+      label = 'النتيجة';
+    }
+    const names = docs.filter((d, i) => res[i] === '1').map(d => d[0]);
+    gid('calc').innerHTML = lines.map(l => `<span class="line">${l}</span>`).join('') +
+      `<span>${names.length ? `الوثائق المطابقة (كل 1 بالنتيجة): <b>${names.join('، ')}</b>` : 'ما في ولا وثيقة مطابقة (النتيجة كلها أصفار).'}</span>`;
+    drawCards(res, o ? [a, b] : [a]);
+    drawMx(o ? [a, b] : [a], res, label);
+    gid('presets').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x.dataset.p === `${a}|${o}|${o ? b : ''}`));
+  }
+  ['qa', 'qo', 'qb'].forEach(id => gid(id).addEventListener('change', run));
+  gid('presets').addEventListener('click', e => {
+    const p = e.target.closest('button'); if (!p) return;
+    const [a, o, b] = p.dataset.p.split('|');
+    gid('qa').value = a; gid('qo').value = o; if (b) gid('qb').value = b;
+    run();
+  });
+  gid('qa').value = 'Jack'; gid('qo').value = ''; run();
+
+  // ---------- Venn + truth table ----------
+  {
+    const box = gid('venn');
+    const A = [150, 140], B = [260, 140], C = [205, 235], R = 105;
+    const regs = { '100': [100, 115], '110': [205, 100], '111': [205, 175], '010': [310, 115], '101': [140, 235], '011': [270, 235], '001': [205, 300], '000': [370, 320] };
+    box.innerHTML = `<svg viewBox="0 0 420 360" role="img" aria-label="مخطط فن لثلاث حدود">
+      <defs><clipPath id="cA"><circle cx="${A[0]}" cy="${A[1]}" r="${R}"/></clipPath>
+      <mask id="mC"><rect width="420" height="360" fill="#fff"/><circle cx="${C[0]}" cy="${C[1]}" r="${R}" fill="#000"/></mask></defs>
+      <g clip-path="url(#cA)"><rect class="vf" width="420" height="360" mask="url(#mC)"/><circle class="vf" cx="${B[0]}" cy="${B[1]}" r="${R}"/></g>
+      <g id="vh"></g>
+      <circle class="vc" cx="${A[0]}" cy="${A[1]}" r="${R}"/><circle class="vc" cx="${B[0]}" cy="${B[1]}" r="${R}"/><circle class="vc" cx="${C[0]}" cy="${C[1]}" r="${R}"/>
+      <text class="vk" x="22" y="40">Ka</text><text class="vk" x="360" y="40">Kb</text><text class="vk" x="290" y="350">Kc</text>
+      ${Object.entries(regs).map(([k, [x, y]]) => `<text class="vl" x="${x}" y="${y}" text-anchor="middle">(${[...k].join(',')})</text>`).join('')}
+    </svg>`;
+    const rows = ['100', '110', '111', '101', '010', '011', '001', '000'];
+    const ev = k => { const [a, b, c] = [...k].map(Number); return a && (b || !c) ? 1 : 0; };
+    gid('tt').innerHTML = `<thead><tr><th>k<sub>a</sub></th><th>k<sub>b</sub></th><th>k<sub>c</sub></th><th>الحساب</th><th>النتيجة</th></tr></thead><tbody>` +
+      rows.map(k => { const [a, b, c] = [...k]; const nc = c === '1' ? 0 : 1; return `<tr tabindex="0" data-k="${k}" class="${ev(k) ? 'y' : ''}"><td>${a}</td><td>${b}</td><td>${c}</td><td class="why">${a} ∧ (${b} ∨ ¬${c}) = ${a} ∧ (${b} ∨ ${nc}) = ${a} ∧ ${+b || nc ? 1 : 0}</td><td>${ev(k)}</td></tr>`; }).join('') + '</tbody>';
+    const pick = tr => {
+      gid('tt').querySelectorAll('tr').forEach(x => x.classList.toggle('on', x === tr));
+      const [x, y] = regs[tr.dataset.k];
+      gid('vh').innerHTML = `<circle class="vhl on" cx="${x}" cy="${y - 5}" r="22"/>`;
+    };
+    gid('tt').addEventListener('click', e => { const tr = e.target.closest('tbody tr'); if (tr) pick(tr); });
+    gid('tt').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const tr = e.target.closest('tbody tr'); if (tr) { e.preventDefault(); pick(tr); } } });
+  }
+
+  // ---------- Example 1 ----------
+  const ex1 = (vec, words, ok) => {
+    const [a, b, c] = vec;
+    const nc = c ? 0 : 1, inner = b || nc ? 1 : 0, r = a && inner ? 1 : 0;
+    return dl([['الحدود بالوثيقة', words], ['المتجه (k<sub>a</sub>, k<sub>b</sub>, k<sub>c</sub>)', `(${vec.join(',')})`], ['الحساب', `<code>${a} ∧ (${b} ∨ ¬${c}) = ${a} ∧ (${b} ∨ ${nc}) = ${a} ∧ ${inner} = ${r}</code>`], ['النتيجة', ok ? '<b style="color:#5c8a1c">موافقة (1)</b>' : '<b style="color:var(--claret)">غير موافقة (0)</b>']]);
+  };
+  group('ex1', [
+    ['<bdi>md<sub>1</sub> = [k<sub>a</sub> k<sub>a</sub> k<sub>d</sub> k<sub>e</sub>] : (1,0,0)</bdi> ✓ موافقة', ex1([1, 0, 0], 'k<sub>a</sub> موجود، k<sub>b</sub> مو موجود، k<sub>c</sub> مو موجود (k<sub>d</sub> وk<sub>e</sub> مو بالاستعلام)', 1)],
+    ['<bdi>md<sub>2</sub> = [k<sub>a</sub> k<sub>b</sub> k<sub>c</sub>] : (1,1,1)</bdi> ✓ موافقة', ex1([1, 1, 1], 'التلاتة موجودين', 1)],
+    ['<bdi>ud<sub>1</sub> = [k<sub>a</sub> k<sub>c</sub>] : (1,0,1)</bdi> ✗ غير موافقة', ex1([1, 0, 1], 'k<sub>a</sub> وk<sub>c</sub> موجودين، k<sub>b</sub> لأ', 0)],
+    ['<bdi>ud<sub>2</sub> = [k<sub>d</sub>] : (0,0,0)</bdi> ✗ غير موافقة', ex1([0, 0, 0], 'ولا حد من التلاتة موجود (k<sub>d</sub> بس، ومو بالاستعلام)', 0)]
+  ], 'e1');
+
+  // ---------- Examples 2 & 3 ----------
+  const D = { 'D1': [0, 1, 1, 0, 0], 'D2': [1, 1, 0, 1, 0], 'D3': [1, 1, 1, 1, 0] };
+  function checker(id, pats, explain) {
+    const box = gid(id);
+    box.innerHTML = Object.entries(D).map(([k, v]) => `<div><button type="button" data-d="${k}" aria-expanded="false">D<sub>${k[1]}</sub><small>(${v.join(',')})</small></button><p class="why" hidden></p></div>`).join('');
+    box.addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const v = D[b.dataset.d], w = b.nextElementSibling;
+      const match = pats.some(p => p.every((x, i) => x === '_' || +x === v[i]));
+      b.parentElement.className = match ? 'ok' : 'no';
+      b.setAttribute('aria-expanded', 'true');
+      w.hidden = false;
+      w.innerHTML = explain(v, match);
+    });
+  }
+  checker('ex2', [['1', '_', '1', '_', '0']], (v, m) => {
+    const bad = [];
+    if (v[0] !== 1) bad.push('k<sub>1</sub> = 0 (لازم 1)');
+    if (v[2] !== 1) bad.push('k<sub>3</sub> = 0 (لازم 1)');
+    if (v[4] !== 0) bad.push('k<sub>5</sub> = 1 (لازم 0)');
+    return m ? 'موافقة: k<sub>1</sub> = 1 وk<sub>3</sub> = 1 وk<sub>5</sub> = 0، وهي نفسها الحالة (1,1,1,1,0) من الحالات الأربعة.' : `غير موافقة، لأن ${bad.join(' و')}.`;
+  });
+  checker('ex3', [['1', '_', '1', '_', '1'], ['1', '_', '0', '_', '1'], ['0', '_', '0', '_', '1']], (v, m) => {
+    const inner = v[0] === 1 || v[2] === 0;
+    return m ? 'موافقة.' : `غير موافقة، لأن k<sub>5</sub> = ${v[4]} (لازم 1).${inner ? ' مع إن القوس (k<sub>1</sub> ∨ ¬k<sub>3</sub>) متحقق.' : ' وكمان القوس (k<sub>1</sub> ∨ ¬k<sub>3</sub>) مو متحقق، لأن k<sub>1</sub> = 0 وk<sub>3</sub> = 1.'}`;
+  });
+
+  // ---------- Disadvantages ----------
+  group('cons', [
+    ['لا يوفر أي مطابقة جزئية', q('لا يوفر أي مطابقة جزئية فمثلاً: إذا لم تتوفر أي وثيقة تحوي كلاً من الحدين K<sub>x</sub> وK<sub>y</sub> فلن يُعيد الاستعلام التالي: q = K<sub>x</sub> AND K<sub>y</sub> أي نتيجة ولو توفرت وثائق تحوي أحد هذين الحدين فقط.') + dl([['بالبسيط', 'يا الوثيقة فيها <b>كل</b> اللي طلبته، يا ما بتطلع أبداً. وثيقة فيها نص طلبك ما إلها مكان.'], ['من مثال الأفلام', 'جرّب <code>Batman AND Jack</code> فوق: النتيجة صفر وثائق، مع إن The Dark Knight فيه Batman، وTitanic فيه Jack.']])],
+    ['لا يوفر أي ترتيب للنتائج', q('لا يوفر أي ترتيب للنتائج.') + dl([['بالبسيط', 'كل الوثائق المطابقة إلها نفس القيمة (1)، فما في وحدة أهم من التانية. ما بيعرف مين يحط أول.'], ['ربط', 'بالمحاضرة الأولى، «الترتيب» كان من مكونات نظم البحث ومن مكونات محركات البحث. البولياني ما فيه هالشي.']])],
+    ['لا يسمح بتوزين الحدود', q('لا يسمح بتوزين الحدود (إعطاء وزن يُعبّر عن الأهمية).') + dl([['بالبسيط', 'كل الكلمات بالاستعلام إلها نفس الأهمية. ما فيك تقول «Captain أهم من Gun».'], ['وكمان', 'الكلمة المكررة 10 مرات بالوثيقة متل الكلمة المذكورة مرة وحدة: الاتنين 1.']])],
+    ['صعوبة تركيب الاستعلام', q('قد يجد المستخدم صعوبة في تركيب الاستعلام البولياني مما يجعله يلجأ لاستعلامات بسيطة. وبالتالي تكون نتائج الاستعلام البولياني إما محدودة جداً أو كثيرة.') + dl([['بالبسيط', 'المستخدم العادي ما بيعرف يكتب استعلامات بأقواس وAND وNOT، فبيكتب استعلامات بسيطة.'], ['والنتيجة', 'استعلام فيه AND كتير ← نتائج <b>محدودة جداً</b> (أو صفر). استعلام فيه OR ← نتائج <b>كثيرة</b> كتير.']])]
+  ], 'co');
+
+  // ---------- quizzes ----------
+  const qfb = [
+    ['information موجودة بـ D1 وD3 وD4، وretrieval موجودة بـ D1 وD2. والاتنين مع بعض (AND) بس بـ D1.'],
+    ['information موجودة بـ D1 وD3 وD4. وcomputer موجودة بـ D1 وD2 وD4، فـ NOT computer بتترك بس D3. والتقاطع: D3 بس.']
+  ];
+  ['qz1', 'qz2'].forEach((id, qi) => {
+    const box = gid(id), ans = +box.dataset.ans;
+    box.querySelector('.opts').addEventListener('click', e => {
+      const b = e.target.closest('button'); if (!b) return;
+      const bs = [...box.querySelectorAll('.opts button')], i = bs.indexOf(b);
+      bs.forEach(x => x.classList.remove('ok', 'no'));
+      b.classList.add(i === ans ? 'ok' : 'no');
+      if (i !== ans) bs[ans].classList.add('ok');
+      box.querySelector('.fb').innerHTML = (i === ans ? '<b style="color:#5c8a1c">صح!</b> ' : '<b>مو هي.</b> الجواب الصح باللون الأخضر. ') + qfb[qi][0];
+    });
+  });
+  gid('exmB').addEventListener('click', () => { const m = gid('exm'); m.hidden = !m.hidden; gid('exmB').textContent = m.hidden ? 'اعرض المصفوفة' : 'خبّي المصفوفة'; });
+
+}
+</script>
+</body>
+</html>
