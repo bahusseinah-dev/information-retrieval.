@@ -554,6 +554,140 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
   </div>
 </section>
 
+<section class="sec sec2" id="challenges">
+  <h2>تحديات نظم البحث عن المعلومات</h2>
+  <p class="lead">3 تحديات، كل واحد إله اسم وسؤال:</p>
+  <p class="tip">اضغط على كل تحدي لتعرف شرحه</p>
+  <div class="parts" id="chal"></div>
+  <p class="so" style="margin-top:30px"><b>نستنتج:</b> أول تحديين مرتبطين بشروط الهدف: كمية البيانات بتصعّب <b>السرعة والكفاءة</b>، ودقة النتائج هي مشكلة <span class="rel">الصلة</span>. والتالت (الخصوصية والأمان) مرتبط بحماية المستخدم نفسه.</p>
+</section>
+
+<style>
+.def2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.def2 div{padding:14px 16px;border:2px solid var(--line);border-radius:12px;font-size:16px;font-weight:600}
+.def2 b{display:block;margin-bottom:6px;color:var(--teal);font-size:15px}
+@media(max-width:600px){.def2{grid-template-columns:minmax(0,1fr)}}
+.logos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:0;list-style:none;direction:ltr}
+.logos li{padding:10px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:800}
+.logos li.d{border-color:var(--teal);color:var(--teal)}
+.arch{direction:ltr;display:grid;gap:10px;margin:0 0 14px}
+.band{position:relative;display:grid;gap:10px;padding:34px 12px 12px;border:2px dashed var(--line);border-radius:14px}
+.band>span{position:absolute;top:8px;left:12px;font-size:14px;font-weight:800;color:light-dark(#5b5f63,#a9adb3)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nd{position:relative;display:grid;place-items:center;min-height:56px;padding:8px;border:2px solid var(--teal);border-radius:10px;text-align:center;font-size:16px;font-weight:800;transition:background .3s,color .3s}
+.nd i{position:absolute;top:-10px;right:-8px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:13px}
+.nd.db{border-radius:10px 10px 22px 22px}
+.nd.on{background:var(--claret);border-color:var(--claret);color:#fff}
+.nd.on i{background:#fff;color:var(--claret)}
+.nd.done{background:light-dark(#eef7f8,#1d2a2d)}
+.nd.wide{grid-column:span 2}
+.stepbox{min-height:110px;margin:0 0 12px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:18px;font-weight:600}
+.stepbox b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
+.ctr{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
+.ctr button{min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 17px Cairo,sans-serif;cursor:pointer}
+.ctr button.main{background:var(--claret);color:#fff}
+.ctr button:disabled{opacity:.4;cursor:default}
+.ctr button:focus-visible{outline:3px solid var(--claret);outline-offset:3px}
+.map2 .k{direction:ltr}
+.path{display:grid;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.path li{padding:12px 16px;border:2px solid var(--line);border-radius:10px;font-size:17px;font-weight:600}
+.path b{color:var(--teal)}
+.path code{direction:ltr;unicode-bidi:isolate;font:700 15px Cairo,sans-serif;color:var(--claret)}
+</style>
+<section class="sec sec2" id="engines">
+  <h2>محركات البحث</h2>
+
+  <div class="blk">
+    <p class="quote">محركات البحث هي أدوات أو برامج مصممة لاسترجاع المعلومات من الإنترنت أو من قواعد بيانات معينة بناءً على استعلامات المستخدم.</p>
+    <p class="quote">تعمل محركات البحث على فهرسة المحتوى المتاح على الويب، مما يسمح للمستخدمين بالبحث عن معلومات محددة بسهولة وسرعة.</p>
+    <p class="note"><b>لتحفظ التعريف:</b> هو نفس تعريف نظم البحث عن المعلومات بالمقدمة تقريباً، بس بكلمات تانية:</p>
+    <div class="def2">
+      <div><b>تعريف نظم البحث (المقدمة)</b>تقنيات أو أنظمة ← مصممة لاسترجاع المعلومات ← من قواعد البيانات أو الإنترنت ← بناءً على استفسارات المستخدمين</div>
+      <div><b>تعريف محركات البحث</b>أدوات أو برامج ← مصممة لاسترجاع المعلومات ← من الإنترنت أو من قواعد بيانات معينة ← بناءً على استعلامات المستخدم</div>
+    </div>
+    <p class="note"><b>والجملة التانية:</b> محركات البحث بتفهرس محتوى الويب (المكوّن الأول اللي درسناه)، والنتيجة إن البحث بيصير <b>بسهولة وسرعة</b>.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">أشهر محركات البحث</p>
+    <p class="tip">اضغط على كل محرك لتعرف عنه، وكل واحد إله كلمة مفتاحية لتحفظه</p>
+    <div class="parts" id="famous"></div>
+
+    <p class="pair-t" style="margin-top:30px">ومحركات بحث تانية بالمحاضرة:</p>
+    <ul class="logos">
+      <li class="d">Google</li><li class="d">Bing</li><li class="d">Baidu</li><li>Ask</li><li>Yandex</li><li class="d">Yahoo</li><li class="d">DuckDuckGo</li><li>Aol</li><li>Ecosia</li><li>Internet Archive</li>
+    </ul>
+    <p class="cut" style="margin:0">الملوّنين هنّ الخمسة اللي شرحهم الدكتور. الباقي ذكر أسماءهم بس، بشريحة الشعارات.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">كيف بيشتغل محرك البحث؟ (الشكل الأول)</p>
+    <p class="lead">المحرك مقسوم لقسمين، متل ما تعلمنا بالمقدمة: <b>Frontend</b> اللي بتشوفه، و<b>Backend</b> اللي ما بتشوفه.</p>
+    <p class="tip">اضغط «الخطوة التالية» وتابع الرحلة خطوة خطوة</p>
+    <div class="arch" id="arch1">
+      <div class="band"><span>Frontend</span>
+        <div class="row3"><div class="nd wide" data-s="1"><i>1</i>Internet</div><div class="nd" data-s="6"><i>6</i>User Interface</div></div>
+      </div>
+      <div class="band"><span>Backend</span>
+        <div class="row3"><div class="nd" data-s="2"><i>2</i>Spiders</div><div class="nd" data-s="4"><i>4</i>Indexer</div><div class="nd" data-s="7"><i>7</i>Retrieval &amp; Ranking</div></div>
+        <div class="row3"><div class="nd db" data-s="3"><i>3</i>Webpages</div><div class="nd db" data-s="5"><i>5</i>Database</div><div></div></div>
+      </div>
+    </div>
+    <div class="stepbox" id="sb1" aria-live="polite"><b>جاهز؟</b>اضغط «الخطوة التالية» لتبلّش.</div>
+    <div class="ctr"><button type="button" id="pv1">الخطوة السابقة</button><button type="button" class="main" id="nx1">الخطوة التالية</button></div>
+  </div>
+
+  <div class="blk">
+    <p class="h3">نفس الفكرة بشكل تفصيلي (الشكل التاني)</p>
+    <p class="lead">الشكل التاني هو نفس الأول، بس كل قطعة صارت أكتر من قطعة. لتحفظه، اربط كل اسم جديد بالاسم القديم:</p>
+    <div class="cmp map2">
+      <div class="blank"></div><div class="h s">بالشكل الأول</div><div class="h r">بالشكل التاني</div>
+      <div class="k">الإنترنت</div><div class="s">Internet</div><div class="r">WWW</div>
+      <div class="k">الزحف</div><div class="s">Spiders</div><div class="r">Crawler</div>
+      <div class="k">تخزين الصفحات</div><div class="s">Webpages</div><div class="r">Page Repository</div>
+      <div class="k">الفهرسة</div><div class="s">Indexer</div><div class="r">Indexer Module + Collection Analysis Module</div>
+      <div class="k">قاعدة البيانات</div><div class="s">Database</div><div class="r">Text + Structure + Utility</div>
+      <div class="k">الاسترجاع والترتيب</div><div class="s">Retrieval &amp; Ranking</div><div class="r">Query Engine + Ranking</div>
+      <div class="k">الواجهة</div><div class="s">User Interface</div><div class="r">User Interface</div>
+      <div class="k">المستخدم</div><div class="s">(مو مرسوم)</div><div class="r">Client</div>
+    </div>
+
+    <p class="pair-t">الطريقين بالشكل التاني:</p>
+    <ol class="path">
+      <li><b>طريق تجهيز الفهرس (قبل البحث):</b> <code>WWW → Crawler → Page Repository</code>، ومن المخزن بتروح الصفحات على <code>Indexer Module</code> اللي بيعمل فهارس <code>Text</code> و<code>Structure</code>، وعلى <code>Collection Analysis Module</code> اللي بيحلل هالفهارس وبيطلّع فهرس <code>Utility</code>.</li>
+      <li><b>طريق السؤال (وقت البحث):</b> <code>Client ↔ User Interface</code>، والواجهة بتبعت <code>Query</code> لـ <code>Query Engine</code>، وهو بيبعت النتائج لـ <code>Ranking</code> اللي بيستعين بفهرس <code>Utility</code>، وبيرجّع <code>Ranked Pages</code> للواجهة. وكمان في سهم من <code>Page Repository</code> لـ <code>Query Engine</code>، يعني المحرك بيقدر يرجع للصفحات المخزّنة نفسها.</li>
+    </ol>
+
+    <p class="tip">اضغط على كل قطعة جديدة لتعرف شو بتعمل</p>
+    <div class="parts" id="arch2"></div>
+    <p class="cut" style="margin-top:14px">الشرح جوّا الأزرار مني لتوضيح الرسمة، لأن الشريحة فيها الرسمة بس بدون كلام.</p>
+  </div>
+
+  <div class="blk">
+    <p class="h3">المكونات الرئيسية لمحركات البحث</p>
+    <p class="lead">5 مكونات، وهنّ نفس ترتيب الرحلة اللي بالرسمة:</p>
+    <ol class="cycle" style="flex-wrap:wrap">
+      <li>1. الزواحف</li><li class="arr" aria-hidden="true">←</li>
+      <li>2. الفهرسة</li><li class="arr" aria-hidden="true">←</li>
+      <li>3. استرجاع المعلومات</li><li class="arr" aria-hidden="true">←</li>
+      <li>4. خوارزميات الترتيب</li><li class="arr" aria-hidden="true">←</li>
+      <li>5. واجهة المستخدم</li>
+    </ol>
+
+    <p class="pair-t">قارنها بمكونات نظم البحث عن المعلومات (القسم التالت):</p>
+    <div class="duo">
+      <div><b>نظم البحث عن المعلومات (6)</b><p>الفهرسة، معالجة الاستعلامات، التصنيف، الاسترجاع، واجهة المستخدم، التغذية الراجعة</p></div>
+      <div class="r"><b>محركات البحث (5)</b><p>الزواحف، الفهرسة، استرجاع المعلومات، خوارزميات الترتيب، واجهة المستخدم</p></div>
+    </div>
+    <p class="note"><b>الفرق:</b> محركات البحث عندها شي جديد هو <b>الزواحف</b>، لأنها لازم تجيب الصفحات من الإنترنت أول. و«التصنيف» صار اسمه <b>خوارزميات الترتيب</b>. و«معالجة الاستعلامات» صارت جوّا <b>استرجاع المعلومات</b> (لأنه «يتم تحليل هذا الاستعلام»).</p>
+
+    <p class="tip">اضغط على كل مكوّن لتعرف شرحه</p>
+    <div class="parts" id="engc"></div>
+
+    <p class="so" style="margin-top:30px"><b>نستنتج:</b> محرك البحث بيزحف على الويب وبيجمع الصفحات، وبيفهرسها بقاعدة بيانات ضخمة، ولما تسأل بيحلل سؤالك وبيدوّر بالفهرس، وبيرتّب النتائج حسب الصلة، وبيعرضها بواجهة بسيطة.</p>
+  </div>
+</section>
+
 <script>
 {
   const parts = [
@@ -701,6 +835,97 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
       'بيجمع خبرات الموظفين ومعرفتهم بمكان واحد، لحتى ما تضيع وتستفيد منها كل المؤسسة. ولاحظ إنه بيرجعنا لفكرة إن المعلومات أساس «اتخاذ القرار».',
       'حل مشكلة صارت قبل، أو دليل لطريقة شغل.')]
   ], 'e');
+
+  const ch = (doc, simple, link) =>
+    `<blockquote>«${doc}»</blockquote><dl><div><dt>بالبسيط: </dt><dd>${simple}</dd></div><div><dt>ربط مع اللي درسناه: </dt><dd>${link}</dd></div></dl>`;
+  group('chal', [
+    ['كمية البيانات الهائلة', ch(
+      'كمية البيانات الهائلة: كيفية التعامل مع الفوضى المعلوماتية.',
+      'كل يوم في معلومات جديدة بكميات ضخمة، ومو مرتبة. والتحدي: كيف النظام بيلحق ينظّم كل هالفوضى ويلاقي فيها شي؟',
+      'صفحة «دقيقة على الإنترنت»: 3.8 مليون بحث و188 مليون إيميل بالدقيقة الوحدة.')],
+    ['دقة النتائج', ch(
+      'دقة النتائج: أهمية تحسين خوارزميات البحث.',
+      'مو كفاية النظام يجيب نتائج، لازم تكون هي اللي بدك ياها فعلاً. وهالشي بيحتاج تحسين الخوارزميات بشكل دائم.',
+      'جدول البحث عن المعطيات والمعلومات: دقة البحث عن المعلومات «أقل من 100%»، ومشان هيك دايماً في مجال للتحسين.')],
+    ['الخصوصية والأمان', ch(
+      'الخصوصية والأمان: كيفية حماية معلومات المستخدمين.',
+      'النظام بيعرف كتير عن المستخدم: شو بيبحث، شو بيكبس، قديش بيضل بالصفحة. والتحدي: كيف يحمي هالمعلومات؟',
+      'مكوّن «التغذية الراجعة» بيجمع النقرات ومدة البقاء. ومحرك DuckDuckGo مشهور لأنه ما بيتتبّع بيانات المستخدمين.')]
+  ], 'h');
+
+  const fm = (doc, key) => `<blockquote>«${doc}»</blockquote><dl><div><dt>الكلمة المفتاحية: </dt><dd>${key}</dd></div></dl>`;
+  group('famous', [
+    ['Google', fm('Google الأكثر شعبية واستخدامًا، يعتمد على خوارزميات معقدة لتقديم نتائج دقيقة.', 'الأشهر')],
+    ['Bing', fm('Bing محرك بحث تابع لشركة مايكروسوفت، يقدم ميزات مثل البحث عن الصور والفيديو.', 'مايكروسوفت (وبحث الصور والفيديو)')],
+    ['Baidu', fm('Baidu محرك بحث شائع في الصين.', 'الصين')],
+    ['Yahoo', fm('Yahoo كان من بين أولى محركات البحث، ويقدم أيضًا خدمات بريد إلكتروني وأخبار.', 'من الأوائل (وبريد وأخبار)')],
+    ['DuckDuckGo', fm('DuckDuckGo يركز على الخصوصية ولا يتتبع بيانات المستخدمين.', 'الخصوصية')]
+  ], 'f');
+
+  const gid = id => document.getElementById(id);
+  const steps = [
+    ['Internet', 'الإنترنت: مصدر كل الصفحات. كل شي بيبلّش من هون.'],
+    ['Spiders (العناكب)', 'برامج بتزور صفحات الإنترنت وبتجيب محتواها. السهم بين الإنترنت والعناكب بالاتجاهين: بتروح تطلب الصفحة، وبترجع فيها.'],
+    ['Webpages', 'الصفحات اللي جابتها العناكب بتتخزّن هون، بقاعدة بيانات للصفحات.'],
+    ['Indexer (المفهرس)', 'بياخد الصفحات المخزّنة، وبيقرأها، وبيعمل منها فهرس: كل كلمة بأي صفحات موجودة.'],
+    ['Database', 'الفهرس بيتخزّن بقاعدة البيانات. ولحد هون، كل شي صار <b>قبل</b> ما حدا يسأل.'],
+    ['User Interface', 'هون بيبلّش دور المستخدم: بيكتب استعلامه بالواجهة، وهي موجودة بالـ Frontend.'],
+    ['Retrieval & Ranking', 'بياخد الاستعلام من الواجهة، بيدوّر بالفهرس اللي بقاعدة البيانات، بيرتّب النتائج حسب الصلة، وبيرجّعها للواجهة لتنعرض للمستخدم.']
+  ];
+  let cur = 0;
+  const nodes = [...document.querySelectorAll('#arch1 .nd')];
+  function show() {
+    nodes.forEach(n => {
+      const s = +n.dataset.s;
+      n.classList.toggle('on', s === cur);
+      n.classList.toggle('done', s < cur);
+    });
+    const sb = gid('sb1');
+    if (cur === 0) sb.innerHTML = '<b>جاهز؟</b>اضغط «الخطوة التالية» لتبلّش.';
+    else sb.innerHTML = `<b>${cur}. ${steps[cur - 1][0]}</b>${steps[cur - 1][1]}`;
+    gid('pv1').disabled = cur === 0;
+    gid('nx1').textContent = cur === steps.length ? 'أعد من الأول' : 'الخطوة التالية';
+  }
+  gid('nx1').addEventListener('click', () => { cur = cur === steps.length ? 0 : cur + 1; show(); });
+  gid('pv1').addEventListener('click', () => { if (cur > 0) { cur--; show(); } });
+  show();
+
+  const a2 = t => `<dl><div><dt>شو بيعمل؟ </dt><dd>${t}</dd></div></dl>`;
+  group('arch2', [
+    ['Crawler', a2('هو نفسه Spiders بالشكل الأول. بياخد صفحات من WWW، والأسهم التلاتة بالرسمة بتعني إنه بيجيب صفحات كتير بنفس الوقت.')],
+    ['Page Repository', a2('مخزن الصفحات، نفسه Webpages بالشكل الأول. مرسوم كذا قاعدة بيانات، لأن الصفحات كتير.')],
+    ['Indexer Module', a2('وحدة الفهرسة. بتقرأ الصفحات من المخزن وبتعمل فهرسين: <b>Text</b> (فهرس الكلمات: كل كلمة بأي صفحات) و<b>Structure</b> (فهرس البنية: أي صفحة بترتبط بأي صفحة بالروابط).')],
+    ['Collection Analysis Module', a2('وحدة تحليل المجموعة. ما بتشوف كل صفحة لحالها، بتحلل كل الصفحات مع بعض (مثلاً الروابط بيناتها)، وبتطلّع فهرس <b>Utility</b> بيساعد بالترتيب.')],
+    ['Text · Structure · Utility', a2('هنّ قاعدة البيانات بالشكل الأول، بس مقسومة لتلات فهارس: الكلمات، والبنية، وفهرس مساعد للترتيب.')],
+    ['Query Engine', a2('محرك الاستعلام. بياخد سؤال المستخدم من الواجهة، وبيدوّر على الصفحات اللي إلها صلة.')],
+    ['Ranking', a2('بيرتّب الصفحات اللي لقاها Query Engine، وبيستعين بفهرس Utility، وبيطلّع <b>Ranked Pages</b> (صفحات مرتبة) للواجهة.')],
+    ['Client', a2('المستخدم أو جهازه. هو اللي بيتعامل مع الواجهة، والسهم بينهن بالاتجاهين: بيبعت سؤال، وبيستلم نتائج.')]
+  ], 'a');
+
+  const ec = (doc, simple, where) =>
+    `<blockquote>«${doc}»</blockquote><dl><div><dt>بالبسيط: </dt><dd>${simple}</dd></div><div><dt>وين بالرسمة؟ </dt><dd>${where}</dd></div></dl>`;
+  group('engc', [
+    ['الزواحف <span class="k2">Crawling</span>', ec(
+      'عملية جمع المعلومات من صفحات الويب المختلفة باستخدام برامج تُسمى "زواحف الويب" أو "العناكب". تقوم هذه الزواحف بزيارة الصفحات وتسجيل محتواها.',
+      'برامج بتلفّ على صفحات الإنترنت، بتزورها وبتسجّل شو فيها. واسمها «زواحف» أو «عناكب» لأنها بتمشي من صفحة لصفحة عن طريق الروابط، متل العنكبوت على الشبكة (والويب معناه شبكة).',
+      'Spiders بالشكل الأول، وCrawler بالشكل التاني.')],
+    ['الفهرسة <span class="k2">Indexing</span>', ec(
+      'بعد الزحف، يتم تنظيم المحتوى الذي تم جمعه في قاعدة بيانات ضخمة تُعرف بالفهرس. الفهرس يسهل استرجاع المعلومات بسرعة.',
+      'الصفحات اللي جابتها الزواحف بتنرتّب بقاعدة بيانات ضخمة اسمها <b>الفهرس</b>. والفهرس هو السبب إن البحث سريع.',
+      'Indexer وDatabase بالشكل الأول، وIndexer Module والفهارس بالشكل التاني.')],
+    ['استرجاع المعلومات <span class="k2">Information Retrieval</span>', ec(
+      'عندما يقوم المستخدم بإدخال استعلام في محرك البحث، يتم تحليل هذا الاستعلام واستخدامه للبحث في الفهرس لاسترجاع النتائج الأكثر صلة.',
+      'لما تكتب سؤالك، المحرك بيحلله (يعني بيفهمه)، وبيدوّر فيه بالفهرس، وبيجيب النتائج <span class="rel">الأكثر صلة</span>. لاحظ إنه بيدوّر بالفهرس، مو بالإنترنت مباشرة.',
+      'Retrieval بالشكل الأول، وQuery Engine بالشكل التاني.')],
+    ['خوارزميات الترتيب <span class="k2">Ranking Algorithm</span>', ec(
+      'تستخدم محركات البحث خوارزميات معقدة لتحديد ترتيب النتائج المسترجعة. تأخذ هذه الخوارزميات في الاعتبار عوامل مثل الكلمات الرئيسية، جودة المحتوى، الروابط الخلفية، وتجربة المستخدم.',
+      'بتقرر أي نتيجة بتطلع أول. وبتعتمد على 4 عوامل: <b>الكلمات الرئيسية</b> (قديش بتطابق سؤالك)، <b>جودة المحتوى</b>، <b>الروابط الخلفية</b> (Backlinks: قديش في صفحات تانية بتحط رابط لهالصفحة، وكل ما زادوا بتعتبر أهم)، و<b>تجربة المستخدم</b>.',
+      'Ranking بالشكلين.')],
+    ['واجهة المستخدم <span class="k2">User Interface</span>', ec(
+      'توفر محركات البحث واجهة بسيطة تسمح للمستخدمين بإدخال استعلاماتهم واستعراض النتائج. تشمل هذه الواجهة عادةً خيارات لتصفية النتائج أو البحث المتقدم.',
+      'الصفحة اللي بتكتب فيها سؤالك وبتشوف فيها النتائج. وفيها عادةً خيارات <b>لتصفية النتائج</b> (صور، أخبار، تاريخ...) و<b>للبحث المتقدم</b>.',
+      'User Interface بالشكلين، وهي الوحيدة بالـ Frontend.')]
+  ], 'g');
 
   const words = [
     ['العمر', 1, 'رقم، وفيك تاخد متوسط الأعمار'],
