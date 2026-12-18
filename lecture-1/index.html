@@ -570,19 +570,38 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
 .logos{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px;padding:0;list-style:none;direction:ltr}
 .logos li{padding:10px 18px;border:2px solid var(--line);border-radius:12px;font-size:18px;font-weight:800}
 .logos li.d{border-color:var(--teal);color:var(--teal)}
-.arch{direction:ltr;display:grid;gap:10px;margin:0 0 14px}
-.band{position:relative;display:grid;gap:10px;padding:34px 12px 12px;border:2px dashed var(--line);border-radius:14px}
-.band>span{position:absolute;top:8px;left:12px;font-size:14px;font-weight:800;color:light-dark(#5b5f63,#a9adb3)}
-.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.nd{position:relative;display:grid;place-items:center;min-height:56px;padding:8px;border:2px solid var(--teal);border-radius:10px;text-align:center;font-size:16px;font-weight:800;transition:background .3s,color .3s}
-.nd i{position:absolute;top:-10px;right:-8px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-style:normal;font-size:13px}
-.nd.db{border-radius:10px 10px 22px 22px}
-.nd.on{background:var(--claret);border-color:var(--claret);color:#fff}
-.nd.on i{background:#fff;color:var(--claret)}
-.nd.done{background:light-dark(#eef7f8,#1d2a2d)}
-.nd.wide{grid-column:span 2}
+.dg{margin:0 0 12px;border:2px solid var(--line);border-radius:14px;background:var(--bg)}
+.dg.scroll{overflow-x:auto}
+.dg svg{display:block;width:100%;height:auto;direction:ltr;font-family:Cairo,sans-serif}
+.dg.scroll svg{min-width:760px}
+.dg .band{fill:light-dark(#f6f7f8,#1c1f23);stroke:light-dark(#c9ccd0,#3a3e45);stroke-dasharray:8 6;stroke-width:2}
+.dg .bandt{fill:light-dark(#5b5f63,#a9adb3);font-size:17px;font-weight:800}
+.dg .nd{cursor:pointer}
+.dg .nd .sh{fill:var(--bg);stroke:var(--teal);stroke-width:2.5}
+.dg .nd .sh2{fill:var(--bg);stroke:var(--teal);stroke-width:2;opacity:.7}
+.dg .nd .en{fill:var(--ink);font-size:17px;font-weight:800}
+.dg .nd .ar{fill:light-dark(#5b5f63,#a9adb3);font-size:14px;font-weight:600}
+.dg .nd .num{fill:var(--teal)}.dg .nd .numt{fill:#fff;font-size:14px;font-weight:800}
+.dg .nd.on .sh,.dg .nd.on .sh2{fill:var(--claret);stroke:var(--claret)}
+.dg .nd.on .en,.dg .nd.on .ar{fill:#fff}
+.dg .nd.on .num{fill:#fff}.dg .nd.on .numt{fill:var(--claret)}
+.dg .nd.done .sh{fill:light-dark(#e3f1f2,#1d2a2d)}
+.dg .nd:focus-visible .sh{stroke-width:5}
+.dg .ed{stroke-width:2.5;fill:none;transition:opacity .3s,stroke-width .3s}
+.dg .ed.i{stroke:var(--teal)}.dg .ed.q{stroke:var(--claret)}
+.dg .mki{fill:var(--teal)}.dg .mkq{fill:var(--claret)}
+.dg .edl{font-size:14px;font-weight:800;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.dg .edl.i{fill:var(--teal)}.dg .edl.q{fill:var(--claret)}
+.dg.sel .ed{opacity:.18}.dg.sel .edl{opacity:.25}
+.dg.sel .ed.on{opacity:1;stroke-width:4.5}.dg.sel .edl.on{opacity:1}
+.dg.sel .ed.done{opacity:.6}
+.leg{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0 0 10px;font-size:15px;font-weight:700}
+.leg span{display:inline-flex;align-items:center;gap:8px}
+.leg i{display:inline-block;width:30px;height:4px;border-radius:2px}
+.swipe{display:none;margin:0 0 8px;font-size:14px;color:light-dark(#5b5f63,#a9adb3)}
+@media(max-width:820px){.swipe{display:block}}
 .stepbox{min-height:110px;margin:0 0 12px;padding:16px 18px;border-inline-start:5px solid var(--claret);background:light-dark(#fbeef2,#2c1d22);font-size:18px;font-weight:600}
-.stepbox b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
+.stepbox>b{display:block;margin-bottom:4px;color:var(--claret);font-size:19px}
 .ctr{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 30px}
 .ctr button{min-height:48px;padding:0 22px;border:2px solid var(--claret);border-radius:12px;background:var(--bg);color:var(--claret);font:800 17px Cairo,sans-serif;cursor:pointer}
 .ctr button.main{background:var(--claret);color:#fff}
@@ -624,15 +643,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
     <p class="h3">كيف بيشتغل محرك البحث؟ (الشكل الأول)</p>
     <p class="lead">المحرك مقسوم لقسمين، متل ما تعلمنا بالمقدمة: <b>Frontend</b> اللي بتشوفه، و<b>Backend</b> اللي ما بتشوفه.</p>
     <p class="tip">اضغط «الخطوة التالية» وتابع الرحلة خطوة خطوة</p>
-    <div class="arch" id="arch1">
-      <div class="band"><span>Frontend</span>
-        <div class="row3"><div class="nd wide" data-s="1"><i>1</i>Internet</div><div class="nd" data-s="6"><i>6</i>User Interface</div></div>
-      </div>
-      <div class="band"><span>Backend</span>
-        <div class="row3"><div class="nd" data-s="2"><i>2</i>Spiders</div><div class="nd" data-s="4"><i>4</i>Indexer</div><div class="nd" data-s="7"><i>7</i>Retrieval &amp; Ranking</div></div>
-        <div class="row3"><div class="nd db" data-s="3"><i>3</i>Webpages</div><div class="nd db" data-s="5"><i>5</i>Database</div><div></div></div>
-      </div>
-    </div>
+    <div class="leg"><span><i style="background:var(--teal)"></i>تجهيز الفهرس (قبل البحث)</span><span><i style="background:var(--claret)"></i>السؤال والنتائج (وقت البحث)</span></div>
+    <div class="dg" id="d1"></div>
     <div class="stepbox" id="sb1" aria-live="polite"><b>جاهز؟</b>اضغط «الخطوة التالية» لتبلّش.</div>
     <div class="ctr"><button type="button" id="pv1">الخطوة السابقة</button><button type="button" class="main" id="nx1">الخطوة التالية</button></div>
   </div>
@@ -651,6 +663,13 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
       <div class="k">الواجهة</div><div class="s">User Interface</div><div class="r">User Interface</div>
       <div class="k">المستخدم</div><div class="s">(مو مرسوم)</div><div class="r">Client</div>
     </div>
+
+    <p class="pair-t">الرسمة التفصيلية:</p>
+    <p class="tip">اضغط على أي قطعة بالرسمة لتعرف شو بتعمل، وبتتلوّن الأسهم اللي إلها علاقة فيها</p>
+    <div class="leg"><span><i style="background:var(--teal)"></i>تجهيز الفهرس (قبل البحث)</span><span><i style="background:var(--claret)"></i>السؤال والنتائج (وقت البحث)</span></div>
+    <p class="swipe">الرسمة عريضة، اسحبها يمين ويسار لتشوفها كلها</p>
+    <div class="dg scroll" id="d2"></div>
+    <div class="stepbox" id="sb2" aria-live="polite"><b>اختار قطعة</b>اضغط على أي مربع أو قاعدة بيانات بالرسمة.</div>
 
     <p class="pair-t">الطريقين بالشكل التاني:</p>
     <ol class="path">
@@ -863,26 +882,119 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
   ], 'f');
 
   const gid = id => document.getElementById(id);
+  function diagram(box, def, onPick) {
+    let lay = null, st = { n: {}, e: {}, sel: false };
+    const P = L => id => L.n[id];
+    function clip(r, tx, ty) {
+      const [cx, cy, w, h] = r, dx = tx - cx, dy = ty - cy;
+      if (!dx && !dy) return [cx, cy];
+      const t = Math.min((w / 2 + 6) / Math.abs(dx || 1e-9), (h / 2 + 6) / Math.abs(dy || 1e-9));
+      return [cx + dx * t, cy + dy * t];
+    }
+    function render() {
+      const L = (def.tall && box.clientWidth < 620) ? def.tall : def.wide;
+      if (L === lay) return;
+      lay = L;
+      const p = P(L), [VW, VH] = L.size;
+      let h = `<svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="${def.label}"><defs>` +
+        ['i', 'q'].map(c => `<marker id="${def.id}m${c}" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="mk${c}"/></marker>`).join('') + '</defs>';
+      (L.bands || []).forEach(([t, x, y, w, hh]) => {
+        h += `<rect class="band" x="${x}" y="${y}" width="${w}" height="${hh}" rx="14"/><text class="bandt" x="${x + 14}" y="${y + 26}">${t}</text>`;
+      });
+      def.edges.forEach((e, i) => {
+        const a = p(e.f), b = p(e.t);
+        let segs = [];
+        if (e.abs && L === def.wide) segs = [e.abs];
+        else {
+          const s = clip(a, b[0], b[1]), t = clip(b, a[0], a[1]);
+          const n = e.n || 1, len = Math.hypot(t[0] - s[0], t[1] - s[1]), ox = -(t[1] - s[1]) / len, oy = (t[0] - s[0]) / len;
+          for (let k = 0; k < n; k++) {
+            const off = (k - (n - 1) / 2) * 16;
+            segs.push([[s[0] + ox * off, s[1] + oy * off], [t[0] + ox * off, t[1] + oy * off]]);
+          }
+        }
+        segs.forEach(pts => {
+          h += `<path class="ed ${e.c}" data-e="${i}" d="M${pts.map(q => q.map(v => v.toFixed(1)).join(',')).join('L')}" marker-end="url(#${def.id}m${e.c})"${e.bi ? ` marker-start="url(#${def.id}m${e.c})"` : ''}/>`;
+        });
+        if (e.lab && L === def.wide) h += `<text class="edl ${e.c}" data-e="${i}" x="${e.lab[1]}" y="${e.lab[2]}" text-anchor="middle">${e.lab[0]}</text>`;
+      });
+      def.nodes.forEach(n => {
+        const [cx, cy, w, hh] = p(n.id), x = cx - w / 2, y = cy - hh / 2;
+        let g = `<g class="nd" data-id="${n.id}" tabindex="0" role="button" aria-label="${n.en.replace('|', ' ')} - ${n.ar}">`;
+        if (n.k === 'cloud') g += `<ellipse class="sh" cx="${cx}" cy="${cy}" rx="${w / 2}" ry="${hh / 2}"/>`;
+        else if (n.k === 'db') {
+          const r = 11;
+          g += `<path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 1 ${x + w},${y + r}V${y + hh - r}A${w / 2},${r} 0 0 1 ${x},${y + hh - r}Z"/><path class="sh" d="M${x},${y + r}A${w / 2},${r} 0 0 0 ${x + w},${y + r}" style="fill:none"/>`;
+        } else {
+          if (n.k === 'stack') g += `<rect class="sh2" x="${x + 12}" y="${y - 10}" width="${w}" height="${hh}" rx="8"/><rect class="sh2" x="${x + 6}" y="${y - 5}" width="${w}" height="${hh}" rx="8"/>`;
+          g += `<rect class="sh" x="${x}" y="${y}" width="${w}" height="${hh}" rx="10"/>`;
+        }
+        const lines = n.en.split('|'), tot = lines.length + 1, dy = n.k === 'db' ? 7 : 0;
+        let ty = cy - (tot - 1) * 10 + 6 + dy;
+        lines.forEach(l => { g += `<text class="en" x="${cx}" y="${ty}" text-anchor="middle">${l}</text>`; ty += 20; });
+        g += `<text class="ar" x="${cx}" y="${ty}" text-anchor="middle">${n.ar}</text>`;
+        if (n.s) g += `<circle class="num" cx="${x + w - 2}" cy="${y + 2}" r="13"/><text class="numt" x="${x + w - 2}" y="${y + 7}" text-anchor="middle">${n.s}</text>`;
+        h += g + '</g>';
+      });
+      box.innerHTML = h + '</svg>';
+      apply();
+    }
+    function apply() {
+      box.classList.toggle('sel', st.sel);
+      box.querySelectorAll('.nd').forEach(g => { g.classList.remove('on', 'done'); const c = st.n[g.dataset.id]; if (c) g.classList.add(c); });
+      box.querySelectorAll('[data-e]').forEach(g => { g.classList.remove('on', 'done'); const c = st.e[g.dataset.e]; if (c) g.classList.add(c); });
+    }
+    const pick = g => g && onPick && onPick(g.dataset.id);
+    box.addEventListener('click', e => pick(e.target.closest('.nd')));
+    box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const g = e.target.closest('.nd'); if (g) { e.preventDefault(); pick(g); } } });
+    if (window.ResizeObserver) { const ro = new ResizeObserver(render); ro.observe(box); } else addEventListener("resize", render);
+    render();
+    return { set(s) { st = s; apply(); } };
+  }
+
+  const d1def = {
+    id: 'g1', label: 'رسمة عمل محرك البحث',
+    nodes: [
+      { id: 'internet', en: 'Internet', ar: 'الإنترنت', k: 'cloud', s: 1 },
+      { id: 'spiders', en: 'Spiders', ar: 'العناكب', s: 2 },
+      { id: 'webpages', en: 'Webpages', ar: 'صفحات الويب', k: 'db', s: 3 },
+      { id: 'indexer', en: 'Indexer', ar: 'المفهرس', s: 4 },
+      { id: 'database', en: 'Database', ar: 'قاعدة البيانات', k: 'db', s: 5 },
+      { id: 'ui', en: 'User Interface', ar: 'واجهة المستخدم', s: 6 },
+      { id: 'rr', en: 'Retrieval &amp;|Ranking', ar: 'الاسترجاع والترتيب', s: 7 }
+    ],
+    edges: [
+      { f: 'internet', t: 'spiders', c: 'i', bi: 1, st: 2 },
+      { f: 'spiders', t: 'webpages', c: 'i', st: 3 },
+      { f: 'webpages', t: 'indexer', c: 'i', st: 4 },
+      { f: 'indexer', t: 'database', c: 'i', st: 5 },
+      { f: 'rr', t: 'ui', c: 'q', bi: 1, st: 6 },
+      { f: 'database', t: 'rr', c: 'q', st: 7 }
+    ],
+    wide: { size: [900, 470], bands: [['Frontend', 10, 10, 880, 152], ['Backend', 10, 176, 880, 284]],
+      n: { internet: [330, 86, 400, 100], ui: [720, 90, 190, 64], spiders: [150, 252, 170, 64], indexer: [450, 252, 160, 64], rr: [745, 252, 190, 84], webpages: [300, 388, 170, 84], database: [600, 388, 170, 84] } },
+    tall: { size: [420, 840], bands: [['Frontend', 8, 8, 404, 232], ['Backend', 8, 252, 404, 580]],
+      n: { internet: [120, 140, 196, 100], ui: [318, 150, 172, 64], spiders: [120, 335, 180, 64], webpages: [120, 475, 180, 84], indexer: [120, 615, 180, 64], database: [120, 760, 180, 84], rr: [320, 600, 172, 92] } }
+  };
   const steps = [
     ['Internet', 'الإنترنت: مصدر كل الصفحات. كل شي بيبلّش من هون.'],
     ['Spiders (العناكب)', 'برامج بتزور صفحات الإنترنت وبتجيب محتواها. السهم بين الإنترنت والعناكب بالاتجاهين: بتروح تطلب الصفحة، وبترجع فيها.'],
     ['Webpages', 'الصفحات اللي جابتها العناكب بتتخزّن هون، بقاعدة بيانات للصفحات.'],
     ['Indexer (المفهرس)', 'بياخد الصفحات المخزّنة، وبيقرأها، وبيعمل منها فهرس: كل كلمة بأي صفحات موجودة.'],
-    ['Database', 'الفهرس بيتخزّن بقاعدة البيانات. ولحد هون، كل شي صار <b>قبل</b> ما حدا يسأل.'],
-    ['User Interface', 'هون بيبلّش دور المستخدم: بيكتب استعلامه بالواجهة، وهي موجودة بالـ Frontend.'],
-    ['Retrieval & Ranking', 'بياخد الاستعلام من الواجهة، بيدوّر بالفهرس اللي بقاعدة البيانات، بيرتّب النتائج حسب الصلة، وبيرجّعها للواجهة لتنعرض للمستخدم.']
+    ['Database', 'الفهرس بيتخزّن بقاعدة البيانات. ولحد هون، كل شي صار <b>قبل</b> ما حدا يسأل (الأسهم التركوازية).'],
+    ['User Interface', 'هون بيبلّش دور المستخدم (الأسهم الخمرية): بيكتب استعلامه بالواجهة، وهي موجودة بالـ Frontend، والسهم بينها وبين Retrieval &amp; Ranking بالاتجاهين: بتبعت السؤال، وبتستلم النتائج.'],
+    ['Retrieval & Ranking', 'بياخد الاستعلام من الواجهة، بيدوّر بالفهرس اللي بقاعدة البيانات (السهم من Database)، بيرتّب النتائج حسب الصلة، وبيرجّعها للواجهة لتنعرض للمستخدم.']
   ];
   let cur = 0;
-  const nodes = [...document.querySelectorAll('#arch1 .nd')];
+  const g1 = diagram(gid('d1'), d1def, id => { cur = d1def.nodes.find(n => n.id === id).s; show(); });
   function show() {
-    nodes.forEach(n => {
-      const s = +n.dataset.s;
-      n.classList.toggle('on', s === cur);
-      n.classList.toggle('done', s < cur);
-    });
+    const n = {}, e = {};
+    d1def.nodes.forEach(x => { if (x.s === cur) n[x.id] = 'on'; else if (x.s < cur) n[x.id] = 'done'; });
+    d1def.edges.forEach((x, i) => { if (x.st === cur) e[i] = 'on'; else if (x.st < cur) e[i] = 'done'; });
+    g1.set({ n, e, sel: cur > 0 });
     const sb = gid('sb1');
-    if (cur === 0) sb.innerHTML = '<b>جاهز؟</b>اضغط «الخطوة التالية» لتبلّش.';
-    else sb.innerHTML = `<b>${cur}. ${steps[cur - 1][0]}</b>${steps[cur - 1][1]}`;
+    if (cur === 0) sb.innerHTML = '<b>جاهز؟</b>اضغط «الخطوة التالية» لتبلّش، أو اضغط على أي قطعة بالرسمة.';
+    else sb.innerHTML = `<b>${cur}. ${steps[cur - 1][0]}</b><span>${steps[cur - 1][1]}</span>`;
     gid('pv1').disabled = cur === 0;
     gid('nx1').textContent = cur === steps.length ? 'أعد من الأول' : 'الخطوة التالية';
   }
@@ -901,6 +1013,70 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Cairo,Tahoma,s
     ['Ranking', a2('بيرتّب الصفحات اللي لقاها Query Engine، وبيستعين بفهرس Utility، وبيطلّع <b>Ranked Pages</b> (صفحات مرتبة) للواجهة.')],
     ['Client', a2('المستخدم أو جهازه. هو اللي بيتعامل مع الواجهة، والسهم بينهن بالاتجاهين: بيبعت سؤال، وبيستلم نتائج.')]
   ], 'a');
+
+  const d2def = {
+    id: 'g2', label: 'الرسمة التفصيلية لمحرك البحث',
+    nodes: [
+      { id: 'www', en: 'WWW', ar: 'الويب', k: 'cloud' },
+      { id: 'crawler', en: 'Crawler', ar: 'الزاحف', k: 'stack' },
+      { id: 'repo', en: 'Page Repository', ar: 'مخزن الصفحات', k: 'db' },
+      { id: 'qe', en: 'Query Engine', ar: 'محرك الاستعلام' },
+      { id: 'idx', en: 'Indexer Module', ar: 'وحدة الفهرسة' },
+      { id: 'cam', en: 'Collection Analysis|Module', ar: 'وحدة تحليل المجموعة' },
+      { id: 'rank', en: 'Ranking', ar: 'الترتيب' },
+      { id: 'text', en: 'Text', ar: 'فهرس الكلمات', k: 'db' },
+      { id: 'struct', en: 'Structure', ar: 'فهرس البنية', k: 'db' },
+      { id: 'util', en: 'Utility', ar: 'فهرس مساعد', k: 'db' },
+      { id: 'ui', en: 'User Interface', ar: 'واجهة المستخدم' },
+      { id: 'client', en: 'Client', ar: 'المستخدم' }
+    ],
+    edges: [
+      { f: 'www', t: 'crawler', c: 'i', n: 3 },
+      { f: 'crawler', t: 'repo', c: 'i' },
+      { f: 'repo', t: 'idx', c: 'i' },
+      { f: 'repo', t: 'cam', c: 'i' },
+      { f: 'repo', t: 'qe', c: 'q' },
+      { f: 'idx', t: 'text', c: 'i' },
+      { f: 'idx', t: 'struct', c: 'i' },
+      { f: 'text', t: 'cam', c: 'i' },
+      { f: 'struct', t: 'cam', c: 'i' },
+      { f: 'cam', t: 'util', c: 'i' },
+      { f: 'util', t: 'rank', c: 'q' },
+      { f: 'qe', t: 'rank', c: 'q' },
+      { f: 'rank', t: 'ui', c: 'q', abs: [[770, 387], [770, 489]], lab: ['Ranked Pages', 690, 444] },
+      { f: 'ui', t: 'qe', c: 'q', abs: [[912, 525], [940, 525], [940, 210], [913, 210]], lab: ['Query', 940, 372] },
+      { f: 'ui', t: 'client', c: 'q', bi: 1 }
+    ],
+    wide: { size: [970, 680],
+      n: { www: [140, 78, 210, 92], crawler: [470, 80, 170, 60], repo: [470, 212, 230, 86], qe: [810, 210, 190, 64],
+        idx: [240, 357, 190, 64], cam: [520, 357, 230, 84], rank: [810, 357, 170, 60],
+        text: [130, 527, 140, 86], struct: [310, 527, 150, 86], util: [540, 527, 140, 86], ui: [810, 525, 200, 64], client: [810, 636, 170, 54] } }
+  };
+  const d2txt = {
+    www: ['WWW', 'الويب (World Wide Web): مصدر كل الصفحات.'],
+    crawler: ['Crawler', 'هو نفسه Spiders بالشكل الأول. بياخد صفحات من WWW، والأسهم التلاتة بتعني إنه بيجيب صفحات كتير بنفس الوقت. ومرسوم كذا ورقة فوق بعض لأنه في كذا زاحف شغّالين مع بعض.'],
+    repo: ['Page Repository', 'مخزن الصفحات، نفسه Webpages بالشكل الأول. منه بتطلع 3 أسهم: لـ Indexer Module، ولـ Collection Analysis Module، ولـ Query Engine.'],
+    qe: ['Query Engine', 'محرك الاستعلام. بيستلم سؤال المستخدم (Query) من الواجهة، وبيدوّر على الصفحات اللي إلها صلة، وبيقدر يرجع لمخزن الصفحات نفسه. وبعدين بيبعت اللي لقاه لـ Ranking.'],
+    idx: ['Indexer Module', 'وحدة الفهرسة. بتقرأ الصفحات من المخزن وبتعمل فهرسين: Text و Structure.'],
+    cam: ['Collection Analysis Module', 'وحدة تحليل المجموعة. ما بتشوف كل صفحة لحالها، بتحلل كل الصفحات مع بعض من خلال فهرسي Text و Structure (مثلاً الروابط بين الصفحات)، وبتطلّع فهرس Utility.'],
+    rank: ['Ranking', 'بيرتّب الصفحات اللي لقاها Query Engine، وبيستعين بفهرس Utility، وبيرجّع Ranked Pages (صفحات مرتبة) للواجهة.'],
+    text: ['Text', 'فهرس الكلمات: كل كلمة بأي صفحات موجودة. بتعمله Indexer Module.'],
+    struct: ['Structure', 'فهرس البنية: أي صفحة بترتبط بأي صفحة بالروابط. بتعمله Indexer Module.'],
+    util: ['Utility', 'فهرس مساعد بتطلّعه Collection Analysis Module، وبيستخدمه Ranking ليرتّب النتائج.'],
+    ui: ['User Interface', 'واجهة المستخدم: بتبعت Query لـ Query Engine، وبتستلم Ranked Pages من Ranking لتعرضها.'],
+    client: ['Client', 'المستخدم أو جهازه. بيتعامل مع الواجهة، والسهم بينهن بالاتجاهين: بيبعت سؤال، وبيستلم نتائج.']
+  };
+  let sel2 = null;
+  const g2 = diagram(gid('d2'), d2def, id => {
+    sel2 = sel2 === id ? null : id;
+    const n = {}, e = {};
+    if (sel2) {
+      n[sel2] = 'on';
+      d2def.edges.forEach((x, i) => { if (x.f === sel2 || x.t === sel2) e[i] = 'on'; });
+      gid('sb2').innerHTML = `<b>${d2txt[sel2][0]}</b><span>${d2txt[sel2][1]}</span>`;
+    } else gid('sb2').innerHTML = '<b>اختار قطعة</b>اضغط على أي مربع أو قاعدة بيانات بالرسمة.';
+    g2.set({ n, e, sel: !!sel2 });
+  });
 
   const ec = (doc, simple, where) =>
     `<blockquote>«${doc}»</blockquote><dl><div><dt>بالبسيط: </dt><dd>${simple}</dd></div><div><dt>وين بالرسمة؟ </dt><dd>${where}</dd></div></dl>`;
